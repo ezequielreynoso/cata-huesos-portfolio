@@ -1,0 +1,23 @@
+{
+  "slug": "hora-del-te",
+  "title": {
+    "es": "La hora del té",
+    "en": "Tea time"
+  },
+  "description": {
+    "es": "Una naturaleza muerta imaginaria. Flores, cerámica y pequeños rituales cotidianos en una composición de formas recortadas.",
+    "en": "An imaginary still life of flowers, ceramics, and everyday rituals composed from cut-paper shapes."
+  },
+  "category": "illustration",
+  "year": 2026,
+  "cover": {
+    "src": "../../assets/projects/hora-del-te.webp",
+    "alt": {
+      "es": "Una tetera y tazas de cerámica azul entre flores negras y rosas sobre un fondo coral.",
+      "en": "A blue-painted teapot and cups among black and pink flowers on a coral background."
+    }
+  },
+  "featured": true,
+  "placeholder": true,
+  "order": 3
+}
