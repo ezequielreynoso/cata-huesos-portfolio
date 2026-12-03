@@ -39,6 +39,7 @@ const projects = defineCollection({
       gallery: z.array(projectImage).optional(),
       layout: z.enum(['single', 'gallery', 'video']).optional(),
       video: z.union([vimeoVideo, localVideo]).optional(),
+      previewVideo: z.string().regex(/^\/(?!\/)[^?#\\]+\.(?:mp4|webm)$/i).optional(),
       tools: z.array(z.string().min(1)).optional(),
       client: z.string().trim().min(1).optional(),
       credits: z.array(z.object({

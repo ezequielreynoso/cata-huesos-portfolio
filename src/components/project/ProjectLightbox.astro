@@ -11,8 +11,10 @@ const t = copy[locale];
   <div class="lightbox-toolbar">
     <p data-lightbox-counter aria-live="polite" aria-atomic="true"></p>
     <form method="dialog">
-      <button class="lightbox-button" type="submit" aria-label={t.closeLightbox} autofocus>
-        <span class="lightbox-close-icon" aria-hidden="true"></span>
+      <button class="lightbox-button lightbox-close" type="submit" aria-label={t.closeLightbox} autofocus>
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m4 4 20 20M24 4 4 24" />
+        </svg>
       </button>
     </form>
   </div>
@@ -77,8 +79,14 @@ const t = copy[locale];
       });
     }
 
+    dialog.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (event.target instanceof Element && event.target.closest('button')) return;
+      event.preventDefault();
+      dialog.close();
+    });
+
     dialog.addEventListener('close', () => {
-      preview.removeAttribute('src');
       trigger?.focus({ preventScroll: true });
       trigger = undefined;
     });
