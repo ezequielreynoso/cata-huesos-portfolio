@@ -46,7 +46,7 @@ export const copy = {
     provisionalProject: 'Proyecto ficticio · Arte provisional',
     reelTitle: 'Demo reel',
     reelLink: 'Ver animación',
-    invitation: '¿Hacemos algo juntas?',
+    invitation: '¿Hacemos algo juntxs?',
     contactLink: 'Hablemos',
     backToWork: 'Volver a la galería',
     year: 'Año',
