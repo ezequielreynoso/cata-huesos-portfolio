@@ -31,7 +31,7 @@
 ## Imágenes y video
 
 - **Portadas e imágenes.** WebP, JPEG o PNG son buenas opciones. Para una imagen que se muestre grande, usa como referencia entre 1400 y 2200 px en el lado largo. Ajusta la compresión al nivel de detalle. Astro genera versiones WebP de distintos tamaños. Conserva la relación de aspecto original.
-- **Galerías y proceso.** Agrega imágenes a `gallery` con los mismos campos básicos que `cover`. `span: "full"` hace que una imagen ocupe ambas columnas en escritorio y `span: "half"` le asigna una columna. En una ficha Single, `cover.span: "full"` extiende la portada. Usa `gallery` para los fotogramas o imágenes principales. Para separar diseño de personajes, storyboard o bocetos, crea entradas en `process` con títulos bilingües como «Storyboard» o «Bocetos». Cada sección puede incluir `description`, `images` o ambas. El lightbox admite imágenes de la galería y del proceso.
+- **Galerías y proceso.** Agrega imágenes a `gallery` con los mismos campos básicos que `cover`. `span: "full"` hace que una imagen ocupe ambas columnas en escritorio y `span: "half"` le asigna una columna. En una ficha Single, `cover.span: "full"` extiende la portada. Usa `gallery` para los fotogramas o imágenes principales. Para separar diseño de personajes, storyboard o bocetos, crea entradas en `process` con títulos bilingües como «Storyboard» o «Bocetos». Cada sección puede incluir `description`, `images`, `video` o cualquier combinación. `title` es opcional y el orden de `process` se conserva en la ficha. El lightbox admite imágenes de la galería y del proceso.
 - **Vimeo.** Cuando tengas el video oficial de la obra, agrega `video.url` con la URL HTTPS que te dio Vimeo. Se admiten enlaces públicos, enlaces no listados con su hash y enlaces de `player.vimeo.com`. Si el video tiene otra proporción, indica `video.width` y `video.height` como enteros positivos. El reproductor usa 16:9 por defecto. En Vimeo, verifica que el dominio del portfolio esté habilitado para insertar el video.
 - **Video local completo.** Coloca el MP4 en `public/videos/`. Usa `video.src` con una ruta como `/videos/mi-obra.mp4` y `video.captions` con las rutas a subtítulos WebVTT para `es` y `en` (por ejemplo, `/videos/mi-obra-es.vtt` y `/videos/mi-obra-en.vtt`).
 - **Previsualizaciones.** Coloca un MP4 (H.264) o WebM (VP8 o VP9) en `public/previews/` y agrega `"previewVideo": "/previews/mi-obra.webm"`, con la extensión del archivo que exportaste. Como referencia, una duración de 2 a 6 segundos, 480 a 720 px de ancho y un peso inferior a 2 MB ayudan a que arranque rápido. Exporta el clip sin pista de audio y conserva una portada estática para la tarjeta. El clip se carga en tarjetas de animación cuando el visitante pasa el mouse con un dispositivo compatible. La portada estática sigue disponible al quitar el puntero, con movimiento reducido o si falla la reproducción.
@@ -125,7 +125,7 @@ Los siguientes bloques son ejemplos documentales con imágenes provisionales que
 
 ### Video
 
-Esta ficha es válida mientras se espera el video. Muestra la portada y el material visual provisional. Añade `video.url` al recibir la URL oficial de la obra y `previewVideo` al publicar un archivo local. Una animación puede publicarse con su descripción y video sin agregar galerías, proceso, roles o créditos que todavía no tengas confirmados.
+Este ejemplo usa identificadores ficticios de Vimeo. Sustituye ambas URLs por las de tus videos autorizados y coloca el preview en `public/previews/ritmo-de-papel.mp4` antes de publicar. Mientras preparas el material puedes omitir el video principal, el clip o las secciones sin contenido. Cada video de proceso admite los mismos campos que el video principal.
 
 ```json
 {
@@ -148,32 +148,80 @@ Esta ficha es válida mientras se espera el video. Muestra la portada y el mater
       "en": "Two cut-paper figures dance beneath the stars."
     }
   },
-  "role": {
-    "es": "Animación 2D (ejemplo ficticio)",
-    "en": "2D animation (fictional example)"
+  "previewVideo": "/previews/ritmo-de-papel.mp4",
+  "video": {
+    "url": "https://vimeo.com/000000000"
   },
-  "gallery": [
-    {
-      "src": "../../assets/projects/ritmo-variante.webp",
-      "alt": {
-        "es": "Variante cuadrada con figuras que bailan.",
-        "en": "Square variation with dancing figures."
-      }
-    }
-  ],
   "process": [
     {
-      "title": { "es": "Storyboard", "en": "Storyboard" },
-      "description": {
-        "es": "La secuencia ficticia explora un gesto de giro.",
-        "en": "The fictional sequence explores a turning gesture."
+      "title": {
+        "es": "Concept Art",
+        "en": "Concept Art"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/ritmo-de-papel.webp",
+          "alt": {
+            "es": "Dos figuras de papel bailan bajo las estrellas.",
+            "en": "Two cut-paper figures dance beneath the stars."
+          }
+        },
+        {
+          "src": "../../assets/projects/ritmo-variante.webp",
+          "alt": {
+            "es": "Variante cuadrada con figuras que bailan.",
+            "en": "Square variation with dancing figures."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Animatic",
+        "en": "Animatic"
+      },
+      "video": {
+        "url": "https://vimeo.com/000000001"
       }
+    },
+    {
+      "title": {
+        "es": "Storyboard",
+        "en": "Storyboard"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/ritmo-variante.webp",
+          "alt": {
+            "es": "Dos figuras danzantes en una composición cuadrada.",
+            "en": "Two dancers in a square composition."
+          }
+        }
+      ]
     }
   ],
   "placeholder": true,
   "order": 30
 }
 ```
+
+### Animatic en MP4 local
+
+Guarda el MP4 en `public/videos/ritmo-animatic.mp4` y coloca los dos archivos WebVTT de subtítulos en la misma carpeta. Usa esta entrada en el arreglo `process`.
+
+```json
+{
+  "title": { "es": "Animatic", "en": "Animatic" },
+  "video": {
+    "src": "/videos/ritmo-animatic.mp4",
+    "captions": {
+      "es": "/videos/ritmo-animatic-es.vtt",
+      "en": "/videos/ritmo-animatic-en.vtt"
+    }
+  }
+}
+```
+
 
 ## Reemplazar contenido provisional
 

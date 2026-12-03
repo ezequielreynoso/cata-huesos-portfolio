@@ -59,11 +59,12 @@ const hasImages = !leadVideo || project.gallery?.length || project.process?.some
     {project.process?.length ? (
       <section class="project-section project-process" aria-labelledby="project-process-title">
         <h2 id="project-process-title">{t.process}</h2>
-        {project.process.map(({ title: sectionTitle, description: sectionDescription, images }) => (
+        {project.process.map(({ title: sectionTitle, description: sectionDescription, images, video }, index) => (
           <div class="process-part">
             {sectionTitle && <h3>{sectionTitle[locale]}</h3>}
             {sectionDescription && <p>{sectionDescription[locale]}</p>}
             {images?.length ? <ProjectImages {locale} {images} /> : null}
+            {video && <ProjectVideo {locale} title={`${title} — ${sectionTitle?.[locale] ?? `${t.process} ${index + 1}`}`} {video} defer />}
           </div>
         ))}
       </section>
