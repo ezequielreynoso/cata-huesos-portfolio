@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import workspaceIllustration from '../assets/about/espacio-de-trabajo.webp';
+import autorretrato from '../assets/about/autorretrato.jpg';
 import type { Locale } from '../lib/i18n';
 
 type LocalizedText = Record<Locale, string>;
@@ -29,12 +29,12 @@ interface ArtistProfile {
 
 export const profile: ArtistProfile = {
   portrait: {
-    src: workspaceIllustration,
+    src: autorretrato,
     alt: {
-      es: 'Ilustración de un espacio de trabajo con lápiz, tijeras y recortes de papel.',
-      en: 'Illustration of a workspace with a pencil, scissors, and paper cutouts.',
+      es: 'Autorretrato de Cata Huesos.',
+      en: 'Cata Huesos self-portrait.',
     },
-    provisional: true,
+    provisional: false,
   },
   biography: {
     es: {
