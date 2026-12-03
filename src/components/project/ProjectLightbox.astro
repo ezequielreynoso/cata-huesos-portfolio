@@ -1,0 +1,86 @@
+---
+import { copy, type Locale } from '../../lib/i18n';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const t = copy[locale];
+---
+<dialog class="project-lightbox" aria-labelledby="lightbox-title" data-project-lightbox data-position={t.imagePosition}>
+  <h2 id="lightbox-title" class="sr-only">{t.lightbox}</h2>
+  <div class="lightbox-toolbar">
+    <p data-lightbox-counter aria-live="polite" aria-atomic="true"></p>
+    <form method="dialog">
+      <button class="lightbox-button" type="submit" aria-label={t.closeLightbox} autofocus>
+        <span class="lightbox-close-icon" aria-hidden="true"></span>
+      </button>
+    </form>
+  </div>
+  <div class="lightbox-stage">
+    <img data-lightbox-preview alt="" />
+  </div>
+  <div class="lightbox-controls" data-lightbox-controls hidden>
+    <button class="lightbox-button" type="button" data-lightbox-previous aria-label={t.previousImage}>
+      <span class="arrow-icon arrow-back" aria-hidden="true"></span>
+    </button>
+    <button class="lightbox-button" type="button" data-lightbox-next aria-label={t.nextImage}>
+      <span class="arrow-icon arrow-forward" aria-hidden="true"></span>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-project-lightbox]');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-project-zoom]'));
+  const preview = dialog?.querySelector<HTMLImageElement>('[data-lightbox-preview]');
+  const counter = dialog?.querySelector<HTMLElement>('[data-lightbox-counter]');
+  const controls = dialog?.querySelector<HTMLElement>('[data-lightbox-controls]');
+
+  if (dialog && preview && counter && controls && links.length && typeof dialog.showModal === 'function') {
+    let index = 0;
+    let trigger: HTMLAnchorElement | undefined;
+
+    const show = (position: number) => {
+      index = (position + links.length) % links.length;
+      const link = links[index];
+      preview.alt = link.querySelector('img')?.alt ?? '';
+      preview.src = link.href;
+
+      if (links.length > 1) {
+        counter.textContent = (dialog.dataset.position ?? '')
+          .replace('{current}', String(index + 1))
+          .replace('{total}', String(links.length));
+      }
+    };
+
+    links.forEach((link, position) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        show(position);
+        dialog.showModal();
+      });
+    });
+
+    if (links.length > 1) {
+      controls.hidden = false;
+      dialog.querySelector('[data-lightbox-previous]')?.addEventListener('click', () => show(index - 1));
+      dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+      dialog.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+      });
+    }
+
+    dialog.addEventListener('close', () => {
+      preview.removeAttribute('src');
+      trigger?.focus({ preventScroll: true });
+      trigger = undefined;
+    });
+  }
+</script>

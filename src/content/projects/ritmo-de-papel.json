@@ -9,6 +9,7 @@
     "en": "An imaginary study in movement with cut-paper figures, sweeping gestures, and a three-ink palette."
   },
   "category": "animation",
+  "layout": "gallery",
   "year": 2026,
   "cover": {
     "src": "../../assets/projects/ritmo-de-papel.webp",
@@ -23,6 +24,22 @@
       "alt": {
         "es": "Variante cuadrada en la que dos figuras de papel bailan entre estrellas.",
         "en": "Square variation with two paper cutout figures dancing among stars."
+      },
+      "caption": {
+        "es": "Variante de composición en formato cuadrado.",
+        "en": "A square variation of the composition."
+      }
+    }
+  ],
+  "process": [
+    {
+      "title": {
+        "es": "Del gesto a la silueta",
+        "en": "From gesture to silhouette"
+      },
+      "description": {
+        "es": "Las dos versiones de este estudio ficticio usan diagonales y siluetas recortadas para sugerir movimiento.",
+        "en": "Both versions of this fictional study use diagonals and cutout silhouettes to suggest motion."
       }
     }
   ],

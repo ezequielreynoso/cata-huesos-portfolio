@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { getVimeoVideo } from './lib/vimeo';
 
 const localized = z.object({ es: z.string().min(1), en: z.string().min(1) });
 const projectSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -8,7 +9,26 @@ const projectSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.json' }),
   schema: ({ image }) => {
-    const projectImage = z.object({ src: image(), alt: localized });
+    const projectImage = z.object({
+      src: image(),
+      alt: localized,
+      caption: localized.optional(),
+      span: z.enum(['half', 'full']).optional(),
+    });
+    const localVideo = z.object({
+      src: z.string().regex(/^\/(?!\/)[^?#]+\.mp4$/i),
+      captions: localized,
+    });
+    const vimeoVideo = z.object({
+      url: z.string().refine((url) => getVimeoVideo(url) !== null, 'Use a supported Vimeo video URL'),
+      width: z.number().int().positive().default(16),
+      height: z.number().int().positive().default(9),
+    });
+    const processSection = z.object({
+      title: localized.optional(),
+      description: localized.optional(),
+      images: z.array(projectImage).optional(),
+    }).refine(({ description, images }) => description || images?.length, 'Add a description or images');
     return z.object({
       slug: projectSlug,
       title: localized,
@@ -17,11 +37,15 @@ const projects = defineCollection({
       year: z.number().int(),
       cover: projectImage,
       gallery: z.array(projectImage).optional(),
-      video: z.object({
-        src: z.string().regex(/^\/(?!\/)[^?#]+\.mp4$/i),
-        captions: localized,
-      }).optional(),
+      layout: z.enum(['single', 'gallery', 'video']).optional(),
+      video: z.union([vimeoVideo, localVideo]).optional(),
       tools: z.array(z.string().min(1)).optional(),
+      client: z.string().trim().min(1).optional(),
+      credits: z.array(z.object({
+        role: localized,
+        name: z.string().trim().min(1),
+      })).optional(),
+      process: z.array(processSection).optional(),
       featured: z.boolean().default(false),
       featuredVariant: z.enum(['narrow', 'wide']).optional(),
       placeholder: z.boolean().default(false),

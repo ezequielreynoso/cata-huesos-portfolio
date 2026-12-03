@@ -1,0 +1,30 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  width: number;
+  height: number;
+  class?: string;
+}
+
+const { src, title, width, height, class: className } = Astro.props;
+---
+<div class:list={['vimeo-player', className]} style={`aspect-ratio: ${width} / ${height}`}>
+  <iframe
+    {src}
+    {title}
+    loading="lazy"
+    allow="fullscreen; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</div>
+
+<style>
+  .vimeo-player { background: var(--color-sand); }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
