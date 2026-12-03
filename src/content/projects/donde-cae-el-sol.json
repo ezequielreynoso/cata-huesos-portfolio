@@ -17,7 +17,8 @@
       "en": "A dark horse stands on ochre and red hills beneath a yellow sun."
     }
   },
-  "featured": false,
+  "featured": true,
+  "featuredVariant": "narrow",
   "placeholder": true,
   "order": 4
 }

@@ -1,5 +1,9 @@
 ---
-import { copy, languageNames, locales, pageUrl, type Locale, type Page } from '../lib/i18n';
+import HeaderIcon from './HeaderIcon.astro';
+import HeaderNavigation from './HeaderNavigation.astro';
+import SocialLinks from './SocialLinks.astro';
+import Wordmark from './Wordmark.astro';
+import { copy, type Locale, type Page } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
@@ -8,30 +12,34 @@ interface Props {
 }
 
 const { locale, page, slug } = Astro.props;
-const t = copy[locale];
-const links = ['home', 'animation', 'about', 'contact'] as const;
 ---
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="wordmark" href={pageUrl(locale, 'home')}>
-      <span class="asterisk" aria-hidden="true"></span>
-      Cata Huesos
-    </a>
-    <nav class="site-nav" aria-label={t.navigation}>
-      {links.map((link) => (
-        <a href={pageUrl(locale, link)} aria-current={link === page ? 'page' : undefined}>{t[link]}</a>
-      ))}
-    </nav>
-    <nav class="languages" aria-label={t.language}>
-      {locales.map((language) => (
-        <a
-          href={pageUrl(language, page, slug)}
-          aria-current={language === locale ? 'page' : undefined}
-          lang={language}
-          hreflang={language}
-          aria-label={languageNames[language]}
-        >{language.toUpperCase()}</a>
-      ))}
-    </nav>
+    <SocialLinks {locale} class="header-contacts" showContact />
+    <Wordmark {locale} />
+    <div class="header-navigation">
+      <HeaderNavigation {locale} {page} {slug} />
+    </div>
+    <details class="header-menu">
+      <summary class="icon-link">
+        <HeaderIcon name="menu" />
+        <span class="sr-only">{copy[locale].menu}</span>
+      </summary>
+      <div class="menu-panel">
+        <HeaderNavigation {locale} {page} {slug} />
+        <SocialLinks {locale} class="menu-socials" />
+      </div>
+    </details>
   </div>
 </header>
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('.header-menu')) {
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

@@ -27,6 +27,7 @@
     }
   ],
   "featured": true,
+  "featuredVariant": "wide",
   "placeholder": true,
-  "order": 1
+  "order": 2
 }

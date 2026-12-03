@@ -1,0 +1,63 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { Locale } from '../lib/i18n';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const rows = Array.from({ length: Math.ceil(projects.length / 2) }, (_, rowIndex) => {
+  const pair = projects.slice(rowIndex * 2, rowIndex * 2 + 2);
+  const cards = pair.map(({ data }, columnIndex) => ({
+    data,
+    variant: data.featuredVariant ?? (rowIndex % 2 === columnIndex ? 'narrow' : 'wide'),
+  }));
+  const [first, second] = cards;
+  let firstShare = first.variant === 'narrow' ? 0.38 : 0.62;
+
+  if (second) {
+    if (first.variant === second.variant) {
+      firstShare = 0.5;
+    } else {
+      const firstImage = first.data.cover.src;
+      const secondImage = second.data.cover.src;
+      const firstRatio = firstImage.width / firstImage.height;
+      const secondRatio = secondImage.width / secondImage.height;
+      const naturalShare = firstRatio / (firstRatio + secondRatio);
+      // Allow four percentage points of adjustment to keep the artwork in each row close in height.
+      const adjustment = Math.max(-0.04, Math.min(0.04, (naturalShare - firstShare) / 2));
+      firstShare += adjustment;
+    }
+  }
+
+  return {
+    columns: `minmax(0, ${firstShare}fr) minmax(0, ${1 - firstShare}fr)`,
+    cards: cards.map(({ data }, index) => {
+      const share = index === 0 ? firstShare : 1 - firstShare;
+      const sizes = `(min-width: 1484px) ${Math.ceil(1360 * share)}px, (min-width: 640px) ${Math.ceil(92 * share)}vw, 94vw`;
+      return { data, sizes };
+    }),
+  };
+});
+---
+<div class="featured-gallery">
+  {rows.map(({ columns, cards }, rowIndex) => (
+    <ul class="featured-row" role="list" style={`--featured-columns: ${columns}`}>
+      {cards.map(({ data, sizes }, columnIndex) => (
+        <li>
+          <ProjectCard
+            {locale}
+            project={data}
+            {sizes}
+            featured
+            eager={rowIndex === 0}
+            priority={rowIndex === 0 && columnIndex === 0}
+          />
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>

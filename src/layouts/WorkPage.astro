@@ -1,0 +1,21 @@
+---
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { copy, type Locale } from '../lib/i18n';
+import { getProjects } from '../lib/projects';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const projects = await getProjects();
+---
+<BaseLayout {locale} page="work" title={t.work} description={t.workDescription}>
+  <div class="shell interior work-index">
+    <div class="work-index-heading">
+      <h1>{t.work}</h1>
+      {projects.some(({ data }) => data.placeholder) && <p class="art-note">{t.provisionalGallery}</p>}
+    </div>
+    <ProjectGrid {locale} {projects} />
+  </div>
+</BaseLayout>

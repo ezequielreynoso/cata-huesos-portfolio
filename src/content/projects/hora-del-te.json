@@ -18,6 +18,7 @@
     }
   },
   "featured": true,
+  "featuredVariant": "wide",
   "placeholder": true,
   "order": 3
 }

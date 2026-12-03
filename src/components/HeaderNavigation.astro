@@ -1,0 +1,29 @@
+---
+import { copy, languageNames, locales, pageUrl, type Locale, type Page } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+  slug?: string;
+}
+
+const { locale, page, slug } = Astro.props;
+const t = copy[locale];
+const links = ['work', 'animation', 'about', 'contact'] as const;
+---
+<nav class="site-nav" aria-label={t.navigation}>
+  {links.map((link) => (
+    <a href={pageUrl(locale, link)} aria-current={link === page ? 'page' : undefined}>{t[link]}</a>
+  ))}
+</nav>
+<nav class="languages" aria-label={t.language}>
+  {locales.map((language) => (
+    <a
+      href={pageUrl(language, page, slug)}
+      aria-current={language === locale ? 'page' : undefined}
+      lang={language}
+      hreflang={language}
+      aria-label={languageNames[language]}
+    >{language.toUpperCase()}</a>
+  ))}
+</nav>

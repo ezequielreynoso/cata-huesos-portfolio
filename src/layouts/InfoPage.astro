@@ -20,7 +20,7 @@ const animationProjects = page === 'animation'
 ---
 <BaseLayout {locale} {page} {title} {description}>
   <div class="shell interior">
-    <a class="text-link" href={pageUrl(locale, 'home')}><span class="arrow-icon arrow-back" aria-hidden="true"></span> {t.backToWork}</a>
+    <a class="text-link" href={pageUrl(locale, 'work')}><span class="arrow-icon arrow-back" aria-hidden="true"></span> {t.backToWork}</a>
     <h1 class="interior-title">{title}<span>.</span></h1>
     {page === 'animation' ? (
       <>
