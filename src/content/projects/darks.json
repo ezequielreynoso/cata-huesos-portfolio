@@ -1,0 +1,25 @@
+{
+  "slug": "darks",
+  "title": {
+    "es": "Darks",
+    "en": "Darks"
+  },
+  "description": {
+    "es": "Ilustración digital de un personaje.",
+    "en": "Digital illustration of a character."
+  },
+  "category": "illustration",
+  "year": 2026,
+  "layout": "single",
+  "cover": {
+    "src": "../../assets/projects/darks/portada.png",
+    "alt": {
+      "es": "Un personaje extraño.",
+      "en": "A strange character."
+    }
+  },
+  "featured": true,
+  "featuredVariant": "narrow",
+  "placeholder": false,
+  "order": 4
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "luciente",
+  "title": {
+    "es": "Luciente",
+    "en": "Luciente"
+  },
+  "description": {
+    "es": "Ilustración digital de un personaje.",
+    "en": "Digital illustration of a character."
+  },
+  "category": "illustration",
+  "year": 2026,
+  "layout": "single",
+  "cover": {
+    "src": "../../assets/projects/luciente/portada.jpg",
+    "alt": {
+      "es": "Une niñe mirando a las estrellas.",
+      "en": "A small kid gazing at the stars."
+    }
+  },
+  "featured": true,
+  "featuredVariant": "wide",
+  "placeholder": false,
+  "order": 1
+}

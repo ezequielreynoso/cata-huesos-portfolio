@@ -68,6 +68,10 @@
   display: block;
   width: 100%;
   height: auto;
+  /*aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background-color: #342B26;
+  Esto es para formatear videos anchos, por ahora comentado*/
 }
 
 .project-image-link img { background: var(--color-sand); }
@@ -101,7 +105,7 @@
   font-size: 0.85rem;
 }
 
-.project-video { width: min(100%, 1000px); }
+.project-video { width: min(100%, var(--video-max-width, 1000px)); }
 .project-video .text-link { margin-block-start: 0.65rem; }
 
 .project-detail > .project-video,

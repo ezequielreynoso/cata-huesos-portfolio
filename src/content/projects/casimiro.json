@@ -1,0 +1,25 @@
+{
+  "slug": "casimiro",
+  "title": {
+    "es": "Casimiro",
+    "en": "Casimiro"
+  },
+  "description": {
+    "es": "Ilustración digital de un personaje.",
+    "en": "Digital illustration of a character."
+  },
+  "category": "illustration",
+  "year": 2026,
+  "layout": "single",
+  "cover": {
+    "src": "../../assets/projects/casimiro/portada.jpg",
+    "alt": {
+      "es": "Un pequeño vampiro hablándole a una planta.",
+      "en": "A small vampire talking to a plant."
+    }
+  },
+  "featured": true,
+  "featuredVariant": "narrow",
+  "placeholder": false,
+  "order": 2
+}

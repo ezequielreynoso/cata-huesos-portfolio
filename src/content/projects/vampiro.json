@@ -1,0 +1,25 @@
+{
+  "slug": "vampiros",
+  "title": {
+    "es": "Vampiros",
+    "en": "Vampires"
+  },
+  "description": {
+    "es": "Ilustración digital de un personaje.",
+    "en": "Digital illustration of a character."
+  },
+  "category": "illustration",
+  "year": 2026,
+  "layout": "single",
+  "cover": {
+    "src": "../../assets/projects/vampiro/portada.jpg",
+    "alt": {
+      "es": "Dos personajes extraños.",
+      "en": "Two strange characters."
+    }
+  },
+  "featured": true,
+  "featuredVariant": "narrow",
+  "placeholder": false,
+  "order": 3
+}

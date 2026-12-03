@@ -1,0 +1,68 @@
+
+{
+  "slug": "jijiji",
+  "title": {
+    "es": "Jijiji",
+    "en": "Jijiji"
+  },
+  "description": {
+    "es": "Proyecto de animación 2D musicalizado con Jijiji.",
+    "en": "A 2D animation project set to Jijiji."
+  },
+  "category": "animation",
+  "year": 2026,
+  "layout": "video",
+  "cover": {
+    "src": "../../assets/projects/jijiji/portada.png",
+    "alt": {
+      "es": "Fotograma de la animación.",
+      "en": "Frame from the animation."
+    }
+  },
+  "video": {
+    "url": "https://vimeo.com/1236581506?fl=pl&fe=vl",
+    "width": 1,
+    "height": 1,
+    "maxWidth": 650
+  },
+  "previewVideo": "/previews/jijiji.mp4",
+  "process": [
+    {
+      "title": {
+        "es": "Concept Art",
+        "en": "Concept Art"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/jijiji/concept-01.jpg",
+          "alt": {
+            "es": "Primer estudio conceptual del proyecto.",
+            "en": "First concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/jijiji/concept-02.jpg",
+          "alt": {
+            "es": "Segundo estudio conceptual del proyecto.",
+            "en": "Second concept study for the project."
+          },
+          "span": "half"
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Animatic",
+        "en": "Animatic"
+      },
+      "video": {
+        "src": "/videos/jijiji-animatic.mp4",
+        "maxWidth": 550
+      }
+    }
+  ],
+  "featured": false,
+  "placeholder": false,
+  "order": 4
+}
