@@ -1,45 +1,32 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import DemoReel from '../components/DemoReel.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
+import FeaturedGallery from '../components/FeaturedGallery.astro';
 import { copy, pageUrl, type Locale } from '../lib/i18n';
-import { categories, getProjects } from '../lib/projects';
+import { getProjects } from '../lib/projects';
 
 interface Props { locale: Locale }
 
 const { locale } = Astro.props;
 const t = copy[locale];
-const projects = await getProjects();
+const highlighted = (await getProjects()).filter(({ data }) => data.featured);
 ---
 <BaseLayout {locale} page="home" title={t.discipline} description={t.homeDescription}>
-  <div class="shell">
-    <section class="work" aria-labelledby="work-title">
-      <div class="work-heading">
-        <div>
-          <p class="eyebrow">{t.discipline}</p>
-          <h1 id="work-title">{t.selected}<span>.</span></h1>
-        </div>
-        <p class="work-intro">{t.introduction}</p>
-      </div>
+  <div class="shell home">
+    <h1 class="sr-only">{t.selected}</h1>
+    <FeaturedGallery {locale} projects={highlighted} />
 
-      <div class="gallery-toolbar">
-        <div class="category-list" role="group" aria-label={t.categories}>
-          <span class="category-all">{t.all}</span>
-          {categories.map((category) => (
-            <button type="button" disabled title={t.filtersPending}>{t.categoryLabel[category]}</button>
-          ))}
-          <span class="sr-only">{t.filtersPending}</span>
-        </div>
-        {projects.some(({ data }) => data.placeholder) && <p class="art-note">{t.provisionalGallery}</p>}
-      </div>
-      <ProjectGrid {locale} {projects} />
-    </section>
+    <div class="work-index-link">
+      <a class="text-link" href={pageUrl(locale, 'work')}>
+        {t.allWork} <span class="arrow-icon" aria-hidden="true"></span>
+      </a>
+    </div>
 
     <DemoReel {locale} showLink />
 
     <section class="invitation" aria-labelledby="invitation-title">
       <h2 id="invitation-title">{t.invitation}</h2>
-      <a class="contact-link" href={pageUrl(locale, 'contact')}>{t.contactLink} <span class="arrow-icon" aria-hidden="true"></span></a>
+      <a class="text-link" href={pageUrl(locale, 'contact')}>{t.contactLink} <span class="arrow-icon" aria-hidden="true"></span></a>
     </section>
   </div>
 </BaseLayout>

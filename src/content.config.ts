@@ -23,6 +23,7 @@ const projects = defineCollection({
       }).optional(),
       tools: z.array(z.string().min(1)).optional(),
       featured: z.boolean().default(false),
+      featuredVariant: z.enum(['narrow', 'wide']).optional(),
       placeholder: z.boolean().default(false),
       order: z.number().int().nonnegative(),
     });

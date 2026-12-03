@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { copy, pageUrl, type Locale } from '../lib/i18n';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  locale: Locale;
+  project: Project['data'];
+  sizes: string;
+  eager?: boolean;
+  priority?: boolean;
+  featured?: boolean;
+}
+
+const { locale, project, sizes, eager = false, priority = false, featured = false } = Astro.props;
+const t = copy[locale];
+const source = project.cover.src;
+const widths = [400, 650, 900].filter((width) => width < source.width).concat(source.width);
+---
+<a class:list={['project-card', { 'project-card--featured': featured }]} href={pageUrl(locale, 'project', project.slug)}>
+  <Image
+    class="project-cover"
+    src={source}
+    alt={project.cover.alt[locale]}
+    {widths}
+    {sizes}
+    format="webp"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+  />
+  <div class="project-caption">
+    <div>
+      <h2>{project.title[locale]}</h2>
+      {!featured && <p>{t.categoryLabel[project.category]}</p>}
+      {featured && project.placeholder && <span class="sr-only">{t.provisionalProject}</span>}
+    </div>
+    <span class="arrow-icon project-arrow" aria-hidden="true"></span>
+  </div>
+</a>

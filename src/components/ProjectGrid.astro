@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-import { copy, pageUrl, type Locale } from '../lib/i18n';
+import ProjectCard from './ProjectCard.astro';
+import type { Locale } from '../lib/i18n';
 import type { Project } from '../lib/projects';
 
 interface Props {
@@ -9,30 +9,17 @@ interface Props {
 }
 
 const { locale, projects } = Astro.props;
-const t = copy[locale];
 ---
 <ul class="project-grid" data-masonry>
   {projects.map(({ data: project }, index) => (
     <li class="project-item" data-category={project.category}>
-      <a class="project-card" href={pageUrl(locale, 'project', project.slug)}>
-        <Image
-          class="project-cover"
-          src={project.cover.src}
-          alt={project.cover.alt[locale]}
-          widths={[400, 650, 900].filter((width) => width < project.cover.src.width).concat(project.cover.src.width)}
-          sizes="(min-width: 1440px) 425px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
-          format="webp"
-          loading={index < 3 ? 'eager' : 'lazy'}
-          fetchpriority={index === 0 ? 'high' : undefined}
-        />
-        <div class="project-caption">
-          <div>
-            <h2>{project.title[locale]}</h2>
-            <p>{t.categoryLabel[project.category]}</p>
-          </div>
-          <span class="arrow-icon project-arrow" aria-hidden="true"></span>
-        </div>
-      </a>
+      <ProjectCard
+        {locale}
+        {project}
+        sizes="(min-width: 1440px) 425px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
+        eager={index < 3}
+        priority={index === 0}
+      />
     </li>
   ))}
 </ul>

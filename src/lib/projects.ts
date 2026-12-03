@@ -1,7 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Project = CollectionEntry<'projects'>;
-export const categories = ['illustration', 'animation', 'experiments'] as const;
 
 export async function getProjects() {
   const projects = await getCollection('projects');
