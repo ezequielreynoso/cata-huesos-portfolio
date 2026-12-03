@@ -1,0 +1,71 @@
+---
+import { formEndpoint } from '../config/contact';
+import { copy, type Locale } from '../lib/i18n';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const inputs = [
+  { name: 'name', label: t.formName, type: 'text', autocomplete: 'name', maxLength: 100 },
+  { name: 'email', label: t.email, type: 'email', autocomplete: 'email', maxLength: 254 },
+  { name: 'subject', label: t.formSubject, type: 'text', autocomplete: undefined, maxLength: 150 },
+] as const;
+---
+<section class="contact-form-panel" aria-labelledby="contact-form-title">
+  <h2 id="contact-form-title">{t.formTitle}</h2>
+  {!formEndpoint && <p class="contact-status" data-state="error">{t.formUnavailable}</p>}
+  <form
+    class="contact-form"
+    method="post"
+    action={formEndpoint}
+    aria-labelledby="contact-form-title"
+    aria-describedby={formEndpoint ? 'contact-privacy' : undefined}
+    data-contact-form
+    data-required={t.formRequired}
+    data-invalid-email={t.formInvalidEmail}
+    data-too-long={t.formTooLong}
+    data-sending={t.formSending}
+    data-success={t.formSuccess}
+    data-error={t.formError}
+  >
+    <fieldset class="contact-fields" disabled={!formEndpoint}>
+      <legend class="sr-only">{t.formRequiredFields}</legend>
+      {inputs.map(({ name, label, type, autocomplete, maxLength }) => (
+        <div class:list={['contact-field', { 'contact-field--wide': name === 'subject' }]}>
+          <label for={`contact-${name}`}>{label}</label>
+          <input
+            id={`contact-${name}`}
+            {name}
+            {type}
+            {autocomplete}
+            maxlength={maxLength}
+            required
+            aria-describedby={`contact-${name}-error`}
+            data-contact-input
+          />
+          <p class="contact-field-error" id={`contact-${name}-error`}></p>
+        </div>
+      ))}
+      <div class="contact-field contact-field--wide">
+        <label for="contact-message">{t.formMessage}</label>
+        <textarea
+          id="contact-message" name="message" rows="5" maxlength="4000" required
+          aria-describedby="contact-message-error" data-contact-input
+        ></textarea>
+        <p class="contact-field-error" id="contact-message-error"></p>
+      </div>
+      <div hidden>
+        <label for="contact-gotcha">{t.formLeaveEmpty}</label>
+        <input id="contact-gotcha" type="text" name="_gotcha" autocomplete="off" tabindex="-1" />
+      </div>
+      {formEndpoint && <p id="contact-privacy" class="contact-privacy contact-field--wide">{t.formPrivacy}</p>}
+      <button class="profile-button contact-submit" type="submit">
+        {t.formSubmit} <span class="arrow-icon" aria-hidden="true"></span>
+      </button>
+    </fieldset>
+    <p class="contact-status" data-form-status role="status" aria-atomic="true"></p>
+  </form>
+</section>
+
+<script src="../scripts/contact-form.ts"></script>

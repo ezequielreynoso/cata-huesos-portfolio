@@ -8,5 +8,8 @@
 - Mantén los tokens visuales en `src/styles/global.css`. Comprueba foco visible, teclado, movimiento reducido y ausencia de desbordamiento horizontal en móvil.
 - En fichas de proyecto, usa `layout: "single"`, `"gallery"` o `"video"` y documenta los campos opcionales en el README. Mantén la inferencia para entradas antiguas y conserva el índice y los enlaces vecinos en el orden de la colección.
 - Las imágenes ampliables de fichas deben enlazar al recurso como alternativa sin JavaScript. Valida el diálogo nativo, Escape, flechas y retorno del foco. Reutiliza el reproductor Vimeo compartido para video de proyecto.
+- Reutiliza `ProjectCard.astro` para las previsualizaciones de Home, Obras y Animación. Usa clips MP4 o WebM breves en `public/previews/` y activa la carga solo ante un puntero compatible. Mantén la portada disponible con teclado, toque, movimiento reducido y cuando no se pueda reproducir el clip.
+- Actualiza los datos de Sobre mí en `src/config/profile.ts` y el correo y redes en `src/config/social.ts`. Mantén ocultas las secciones sin datos y el CV mientras falte el PDF. Documenta el flujo de edición en `docs/gestion-de-contenido.md`.
+- Mantén el formulario como POST HTML a Formspree con mejora progresiva. Conserva los mensajes localizados y prueba los estados con respuestas interceptadas. Envía un correo real de prueba solo con autorización.
 - Marca el contenido de ejemplo con `placeholder: true`. Usa material propio o autorizado y publica datos personales, enlaces o colaboraciones solo cuando Cata los facilite.
 - Prioriza contenido local y componentes nativos. Añade una dependencia o integración solo cuando el alcance y la funcionalidad lo requieran.

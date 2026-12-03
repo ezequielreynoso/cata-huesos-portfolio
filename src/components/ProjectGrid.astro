@@ -7,18 +7,42 @@ interface Props {
   locale: Locale;
   projects: Project[];
   compact?: boolean;
+  variant?: 'animation';
 }
 
-const { locale, projects, compact } = Astro.props;
+const { locale, projects, compact, variant } = Astro.props;
+const animationGrid = variant === 'animation';
+const ratios = projects.map(({ data }) => data.cover.src.width / data.cover.src.height);
+const firstShare = ratios.length === 2
+  ? Math.min(0.65, Math.max(0.35, ratios[0] / (ratios[0] + ratios[1])))
+  : undefined;
+const singleWidth = Math.max(340, Math.min(800, Math.round((ratios[0] ?? 1) * 460)));
+const columnSizes = (index: number) => {
+  if (!animationGrid) return '(min-width: 1440px) 425px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw';
+  if (firstShare) {
+    const share = index === 0 ? firstShare : 1 - firstShare;
+    return `(min-width: 1100px) ${Math.ceil(1000 * share)}px, (min-width: 640px) ${Math.ceil(92 * share)}vw, 94vw`;
+  }
+  if (projects.length === 1) return `(min-width: ${singleWidth + 68}px) ${singleWidth}px, 94vw`;
+  return '(min-width: 1100px) 320px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 94vw';
+};
 ---
-<ul class="project-grid" data-masonry>
+<ul
+  class:list={['project-grid', { 'project-grid--animation': animationGrid }]}
+  data-masonry={animationGrid ? undefined : true}
+  style={animationGrid ? {
+    '--single-width': `${singleWidth}px`,
+    '--animation-columns': firstShare ? `minmax(0, ${firstShare}fr) minmax(0, ${1 - firstShare}fr)` : undefined,
+  } : undefined}
+>
   {projects.map(({ data: project }, index) => (
     <li class="project-item" data-category={project.category}>
       <ProjectCard
         {locale}
         {project}
         {compact}
-        sizes="(min-width: 1440px) 425px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
+        showCategory={!animationGrid}
+        sizes={columnSizes(index)}
         eager={index < 3}
         priority={index === 0}
       />

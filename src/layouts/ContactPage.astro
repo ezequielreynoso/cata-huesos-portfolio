@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { profile } from '../config/profile';
+import { contactEmail } from '../config/social';
+import { copy, type Locale } from '../lib/i18n';
+import '../styles/profile.css';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const illustration = profile.contactIllustration;
+---
+<BaseLayout {locale} page="contact" title={t.contact} description={t.contactDescription}>
+  <div class="shell interior profile-page contact-page profile-columns">
+    <div class="contact-story">
+      <h1>{t.invitation}</h1>
+      <div class="profile-copy contact-introduction">
+        <p>{t.contactIntro}</p>
+        <p>{t.contactGreeting}</p>
+      </div>
+
+      {contactEmail && (
+        <div class="contact-email" data-contact-email>
+          <p class="eyebrow" id="contact-email-title">{t.email}</p>
+          <div class="contact-email-actions" aria-labelledby="contact-email-title" role="group">
+            <a class="contact-address" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            <button type="button" class="contact-copy-button" data-copy-email data-copied={t.emailCopied} data-copy-failed={t.emailCopyFailed} hidden>
+              {t.copyEmail}
+            </button>
+          </div>
+          <p class="contact-status" data-copy-status role="status" aria-atomic="true"></p>
+        </div>
+      )}
+
+      <SocialLinks {locale} class="contact-socials" />
+      {illustration && <Image class="contact-illustration" src={illustration.src} alt={illustration.alt[locale]} format="webp" loading="lazy" />}
+    </div>
+    <ContactForm {locale} />
+  </div>
+</BaseLayout>
+
+<script src="../scripts/copy-email.ts"></script>

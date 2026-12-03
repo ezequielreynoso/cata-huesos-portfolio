@@ -72,6 +72,11 @@
 
 .project-image-link img { background: var(--color-sand); }
 
+@media (hover: hover) and (pointer: fine) {
+  .project-image-link img { transition: filter var(--motion-brief) ease; }
+  .project-image-link:hover img { filter: brightness(0.96); }
+}
+
 .project-image-expand {
   position: absolute;
   inset: auto 0.55rem 0.55rem auto;
@@ -190,10 +195,9 @@
 
 html:has(.project-lightbox[open]) { overflow: hidden; }
 
-.project-lightbox[open] {
+.project-lightbox {
   position: fixed;
   inset: 0;
-  display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 0.55rem;
   width: 100%;
@@ -207,11 +211,33 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
   overflow: hidden;
   color: var(--color-cream);
   background: var(--color-chocolate);
+  opacity: 0;
+  transition: opacity var(--motion-brief) ease,
+    display var(--motion-brief) allow-discrete,
+    overlay var(--motion-brief) allow-discrete;
 }
 
-.project-lightbox::backdrop { background: var(--color-chocolate); }
+.project-lightbox[open] { display: grid; opacity: 1; }
+
+.project-lightbox::backdrop {
+  background: var(--color-chocolate);
+  opacity: 0;
+  transition: opacity var(--motion-brief) ease,
+    display var(--motion-brief) allow-discrete,
+    overlay var(--motion-brief) allow-discrete;
+}
+.project-lightbox[open]::backdrop { opacity: 1; }
+
+.project-lightbox:not([open]),
+.project-lightbox:not([open])::backdrop { pointer-events: none; }
+
+@starting-style {
+  .project-lightbox[open], .project-lightbox[open]::backdrop { opacity: 0; }
+}
 
 .lightbox-toolbar {
+  min-height: 48px;
+  padding-inline-end: 56px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -247,20 +273,25 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
   border: 1px solid var(--color-terracotta);
   border-radius: 50%;
   cursor: pointer;
+  transition: background-color var(--motion-brief) ease;
 }
 
 .lightbox-button:hover { background: var(--color-accent); }
 .lightbox-button:focus-visible { outline-color: var(--color-cream); }
 .arrow-forward { transform: rotate(45deg); }
 
-.lightbox-close-icon::before,
-.lightbox-close-icon::after {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 1rem;
-  border-top: 1.5px solid currentColor;
-  content: '';
-  transform: translate(-50%, -50%) rotate(45deg);
+.lightbox-close {
+  position: fixed;
+  z-index: 1;
+  inset-block-start: max(0.85rem, env(safe-area-inset-top));
+  inset-inline-end: max(0.85rem, env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  color: var(--color-cream);
+  background: color-mix(in srgb, var(--color-chocolate) 84%, transparent);
 }
 
-.lightbox-close-icon::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.lightbox-close:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 3px;
+}

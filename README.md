@@ -36,11 +36,20 @@ Cada ficha comparte un slug entre idiomas. El selector cambia la ruta de la pág
 
 ## Editar proyectos
 
+Consulta la [guía de gestión de contenido](docs/gestion-de-contenido.md) para ver ejemplos completos y el procedimiento para editar Sobre mí y Contacto.
+
 1. Añade las imágenes locales a `src/assets/projects/`.
 2. Añade un JSON a `src/content/projects/`. Puedes partir de una de las entradas existentes.
 3. Conserva un `slug` único y completa `title`, `description` y `cover.alt` en español e inglés. Usa una ruta relativa al JSON para `cover.src`.
 4. Indica una categoría (`illustration`, `animation` o `experiments`), el año y el orden. `featured: true` incluye el proyecto en la portada. El campo `order` ordena tanto la selección como la galería completa. En la portada, `featuredVariant` admite `"narrow"` o `"wide"`. Al omitirlo, los anchos alternan por fila. `placeholder` identifica contenido provisional.
 5. Selecciona `layout` para la página individual. Si lo omites, Astro usa `video` cuando hay video, `gallery` cuando hay imágenes adicionales y `single` en los demás casos.
+
+### Animación y previsualizaciones
+
+- Usa `category: "animation"` para incluir la ficha automáticamente en Animación y `layout: "video"` si el video completo debe encabezarla.
+- La tarjeta usa `cover.src` y los textos bilingües de `cover.alt` como portada estática. Conserva esta portada aunque el proyecto tenga un clip.
+- Para añadir una previsualización, guarda un MP4 o WebM breve y autorizado en `public/previews/`. Indica su ruta desde la raíz con `"previewVideo": "/previews/mi-proyecto.webm"`. El clip se reproduce en silencio y en bucle al pasar el mouse. La portada sigue disponible en dispositivos táctiles, con movimiento reducido o si el clip falla.
+- Para el video completo, configura `video.url` con la URL oficial de Vimeo. Los fotogramas, storyboards y bocetos se añaden a `gallery` o `process[].images` como se detalla abajo.
 
 ### Presentación de proyectos
 
@@ -65,6 +74,10 @@ La colección valida las entradas en `src/content.config.ts`. Astro optimiza las
 
 Configura las URL oficiales en `src/config/social.ts`. Con `href: null`, el encabezado y el pie muestran el icono sin enlace en desarrollo. El build de producción lo oculta, salvo que se active `showUnconfiguredInProduction`. Define `contactEmail` para abrir el cliente de correo. Mientras esté vacío, el icono abre la página de contacto del idioma actual. El header, el pie y las páginas de contacto bilingües reutilizan esta configuración. Los perfiles se abren en una pestaña nueva. El nombre artístico se comparte entre encabezado y pie en `src/components/Wordmark.astro`, donde se puede incorporar el logotipo SVG manteniendo el enlace a la portada.
 
+## Formulario de contacto
+
+El endpoint público de Formspree se configura en `src/config/contact.ts`. Puedes reemplazarlo en el build con `PUBLIC_FORMSPREE_ENDPOINT`. Un valor vacío explícito o inválido deshabilita el envío y conserva el correo de contacto. Consulta la [configuración de Formspree](docs/gestion-de-contenido.md#configurar-formspree) para verificar el destinatario y preparar el entorno.
+
 ## Demo reel
 
 Configura la URL oficial en `src/config/showreel.ts`. El reproductor acepta un enlace HTTPS público de Vimeo, un enlace no listado con hash en la ruta, o una URL de `player.vimeo.com` con el parámetro `h`. Usa `width` y `height` para definir la proporción. Home y Animación comparten el reproductor y muestran una portada provisional mientras `url` sea `null`. Para publicar el video, Vimeo debe permitir su inserción en el dominio del sitio.
@@ -75,4 +88,4 @@ Configura `npm run build` como comando de compilación, `dist` como carpeta de s
 
 ## Pendiente
 
-La presentación de Cata y los proyectos definitivos esperan su contenido.
+Quedan pendientes el autorretrato definitivo, las obras definitivas y el CV y los datos profesionales adicionales cuando estén disponibles.

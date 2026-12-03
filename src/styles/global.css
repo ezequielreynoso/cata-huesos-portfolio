@@ -19,6 +19,7 @@
   --gutter: clamp(1rem, 4.17vw, 4.5rem);
   --gallery-gutter: clamp(1rem, 1.7vw, 1.625rem);
   --gallery-row-gap: 24;
+  --motion-brief: 150ms;
   background: var(--color-cream);
   color: var(--color-chocolate);
   font-family: var(--font-sans);
@@ -154,6 +155,15 @@ h1 > span { color: var(--color-terracotta); }
   place-items: center;
 }
 
+.icon-link,
+.site-nav a,
+.languages a,
+.text-link,
+.project-caption h2,
+.back-to-top {
+  transition: color var(--motion-brief) ease;
+}
+
 a.icon-link:hover,
 a.icon-link:focus-visible,
 summary.icon-link:hover { color: var(--color-accent); }
@@ -214,12 +224,20 @@ span.icon-link { color: inherit; }
 .menu-socials { display: none; }
 
 @media (width < 68rem) {
+  .site-header { position: relative; z-index: 3; }
   .header-inner { min-height: 66px; }
   .header-navigation { display: none; }
   .header-menu { display: block; justify-self: end; }
   .header-menu summary { cursor: pointer; list-style: none; }
   .header-menu summary::-webkit-details-marker { display: none; }
   .header-menu[open] summary { color: var(--color-accent); }
+
+  .header-menu::details-content {
+    opacity: 0;
+    transition: opacity var(--motion-brief) ease, content-visibility var(--motion-brief) allow-discrete;
+  }
+  .header-menu[open]::details-content { opacity: 1; }
+  .header-menu:not([open]) .menu-panel { pointer-events: none; }
 
   .menu-panel {
     position: absolute;
@@ -334,6 +352,52 @@ span.icon-link { color: inherit; }
 
 .project-item { align-self: start; }
 .project-card { display: block; }
+.project-card-media { position: relative; }
+
+.project-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  background: var(--color-chocolate);
+  pointer-events: none;
+  transition: opacity var(--motion-brief) ease;
+}
+
+[data-preview-playing] .project-preview { opacity: 1; }
+
+.project-preview-indicator {
+  position: absolute;
+  inset: auto 0.5rem 0.5rem auto;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-chocolate);
+  color: var(--color-cream);
+  pointer-events: none;
+}
+
+.project-preview-indicator::before {
+  content: '';
+  width: 0;
+  height: 0;
+  margin-inline-start: 2px;
+  border-block: 4px solid transparent;
+  border-inline-start: 6px solid currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-preview-playing] .project-preview { opacity: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-cover { transition: filter var(--motion-brief) ease; }
+  .project-card:hover .project-cover { filter: brightness(0.96); }
+}
 .project-cover {
   display: block;
   width: 100%;
@@ -482,14 +546,43 @@ span.icon-link { color: inherit; }
   padding-block: clamp(1.45rem, 3.2vw, 2.7rem) clamp(2.5rem, 6vw, 5rem);
 }
 .interior-title { margin-block: clamp(1.25rem, 3vw, 2.4rem) 1rem; }
-.interior-copy {
-  max-width: 42ch;
-  color: var(--color-muted);
-  font-size: clamp(1.12rem, 2vw, 1.55rem);
+.animation-page {
+  width: min(calc(100% - 2 * var(--gutter)), 1000px);
+  padding-block-start: clamp(1.1rem, 2.5vw, 2.2rem);
 }
-.interior .reel { margin-block-start: clamp(1.5rem, 4vw, 3rem); }
-.animation-work { margin-block-start: clamp(2rem, 5vw, 4rem); }
-.animation-work .art-note { margin-block-end: 0.9rem; }
+
+.animation-page .interior-title {
+  margin-block: 0 0.85rem;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+}
+
+.animation-work { margin-block-start: clamp(1.65rem, 4vw, 3.15rem); }
+
+.animation-work > h2 {
+  margin-block-end: 0.45rem;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 550;
+}
+
+.animation-work .art-note { margin-block-end: 0.85rem; }
+
+.project-grid--animation > :only-child {
+  width: min(100%, var(--single-width));
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+@media (min-width: 640px) {
+  .project-grid--animation {
+    grid-template-columns: var(--animation-columns, repeat(2, minmax(0, 1fr)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-grid--animation {
+    grid-template-columns: var(--animation-columns, repeat(3, minmax(0, 1fr)));
+  }
+}
 
 @media (max-width: 639px) {
   .invitation { align-items: start; flex-direction: column; }
