@@ -10,24 +10,32 @@
    | --- | --- |
    | `slug` | Un identificador único en minúsculas, con números y guiones si hacen falta, como `mi-obra`. Produce `/proyecto/mi-obra/` y `/en/project/mi-obra/`. Consérvalo al editar una obra publicada para mantener sus enlaces. |
    | `title` y `description` | Un objeto con `es` y `en`, cada uno con su texto. Usa un título breve y una descripción concreta de la pieza. |
-   | `category` | `illustration` para ilustración, `animation` para animación o `experiments` para trabajos experimentales. Obras permite filtrar por categoría. Animación muestra la segunda categoría automáticamente. |
+   | `category` | `illustration` para ilustración, `animation` para animación o `experiments` para trabajos experimentales. Ilustraciones muestra `illustration` y Animación muestra `animation` automáticamente. `experiments` conserva su ficha individual. |
    | `year` | El año como número entero. |
    | `cover` | Un objeto con `src`, la ruta relativa al JSON, y `alt` con `es` y `en`. Desde la carpeta principal de proyectos la ruta suele empezar con `../../assets/projects/`. |
-   | `order` | Un entero igual o superior a cero. Los números menores van primero tanto en Obras como en la selección de Home y en los enlaces entre fichas. |
+   | `order` | Un entero igual o superior a cero. Los números menores van primero. Cada galería y los enlaces anterior y siguiente siguen el orden dentro de la categoría de la ficha. |
 
 4. Describe en `alt.es` y `alt.en` lo que aporta la imagen, por ejemplo «Un zorro mira la luna entre helechos». Evita repetir el título o usar el nombre del archivo. Añade `caption` bilingüe si necesitas un texto visible debajo de la pieza.
-5. Para mostrar una obra en Home, usa `"featured": true`. La selección sigue `order`. Con `"featuredVariant": "narrow"` o `"wide"` eliges su ancho relativo en escritorio. Al omitirlo, los anchos se alternan. En móvil, las obras se disponen en una columna.
+5. Para destacar una ilustración en Home, combina `"category": "illustration"` con `"featured": true`. Define el `order` de tus favoritas. Home muestra hasta las cuatro primeras elegibles y puede mostrar menos cuando hay menos destacadas. En escritorio, `"featuredVariant": "narrow"` o `"wide"` define el ancho relativo de su bloque. Si omites este campo, los anchos se alternan. En móvil, las ilustraciones se apilan en una columna.
 6. Elige la presentación con `"layout": "single"`, `"gallery"` o `"video"`. Si omites el campo, la ficha elige video cuando hay uno, galería cuando hay imágenes adicionales, o imagen individual.
 7. En la terminal del proyecto ejecuta `npm ci` y luego `npm run dev`. Revisa la ficha en ambos idiomas y usa `npm run check` y `npm run build` antes de publicar.
+
+## Ilustraciones y animaciones
+
+- **Ilustración individual.** Usa `"category": "illustration"` y `"layout": "single"`. Completa la portada y la descripción. Aparecerá en `/ilustraciones/` y `/en/illustrations/`.
+- **Varias ilustraciones.** Usa la misma categoría con `"layout": "gallery"`. Añade cada imagen a `gallery` con su `src`, texto alternativo bilingüe y, si hace falta, pie de imagen y ancho.
+- **Animación.** Usa `"category": "animation"`; una ficha con `"layout": "video"` muestra el video completo si está disponible y la portada estática mientras lo preparas. Aparecerá en `/animacion/` y `/en/animation/`. Puedes agregar un clip corto cuando tengas un archivo autorizado. Si tienes una portada panorámica, una proporción como 16:9 acompaña bien la animación. Las tarjetas mantienen las proporciones del archivo. La tarjeta abre la ficha para ver el video completo.
+- **Proyectos experimentales.** `experiments` sigue siendo válido y conserva los enlaces individuales existentes. Cuando una pieza corresponda a una de las disciplinas, cambia `category` a `illustration` o `animation` según el trabajo real. Conserva el `slug`, revisa `order` y decide si corresponde destacarla en Home.
+- **Enlaces anteriores.** Los enlaces a `/obras/` y `/en/work/` redirigen a Ilustraciones. En materiales nuevos, usa las rutas nuevas.
 
 ## Imágenes y video
 
 - **Portadas e imágenes.** WebP, JPEG o PNG son buenas opciones. Para una imagen que se muestre grande, usa como referencia entre 1400 y 2200 px en el lado largo. Ajusta la compresión al nivel de detalle. Astro genera versiones WebP de distintos tamaños. Conserva la relación de aspecto original.
-- **Galerías y proceso.** Agrega imágenes a `gallery` con los mismos campos básicos que `cover`. `span: "full"` hace que una imagen ocupe ambas columnas en escritorio y `span: "half"` le asigna una columna. En una ficha Single, `cover.span: "full"` extiende la portada. En `process`, cada sección acepta un título bilingüe y debe tener una descripción bilingüe, `images` o ambas.
+- **Galerías y proceso.** Agrega imágenes a `gallery` con los mismos campos básicos que `cover`. `span: "full"` hace que una imagen ocupe ambas columnas en escritorio y `span: "half"` le asigna una columna. En una ficha Single, `cover.span: "full"` extiende la portada. Usa `gallery` para los fotogramas o imágenes principales. Para separar diseño de personajes, storyboard o bocetos, crea entradas en `process` con títulos bilingües como «Storyboard» o «Bocetos». Cada sección puede incluir `description`, `images` o ambas. El lightbox admite imágenes de la galería y del proceso.
 - **Vimeo.** Cuando tengas el video oficial de la obra, agrega `video.url` con la URL HTTPS que te dio Vimeo. Se admiten enlaces públicos, enlaces no listados con su hash y enlaces de `player.vimeo.com`. Si el video tiene otra proporción, indica `video.width` y `video.height` como enteros positivos. El reproductor usa 16:9 por defecto. En Vimeo, verifica que el dominio del portfolio esté habilitado para insertar el video.
 - **Video local completo.** Coloca el MP4 en `public/videos/`. Usa `video.src` con una ruta como `/videos/mi-obra.mp4` y `video.captions` con las rutas a subtítulos WebVTT para `es` y `en` (por ejemplo, `/videos/mi-obra-es.vtt` y `/videos/mi-obra-en.vtt`).
-- **Previsualizaciones.** Coloca un MP4 (H.264) o WebM (VP8 o VP9) en `public/previews/` y agrega `"previewVideo": "/previews/mi-obra.webm"`, con la extensión del archivo que exportaste. Como referencia, una duración de 2 a 6 segundos, 480 a 720 px de ancho y un peso inferior a 2 MB ayudan a que arranque rápido. Exporta el clip sin pista de audio y conserva una portada estática para la tarjeta. El clip se carga cuando el visitante pasa el mouse con un dispositivo compatible.
-- **Campos adicionales.** `client` admite el nombre del cliente, `tools` una lista de herramientas y `credits` una lista de objetos con `name` y `role` bilingüe. `placeholder: true` identifica material provisional.
+- **Previsualizaciones.** Coloca un MP4 (H.264) o WebM (VP8 o VP9) en `public/previews/` y agrega `"previewVideo": "/previews/mi-obra.webm"`, con la extensión del archivo que exportaste. Como referencia, una duración de 2 a 6 segundos, 480 a 720 px de ancho y un peso inferior a 2 MB ayudan a que arranque rápido. Exporta el clip sin pista de audio y conserva una portada estática para la tarjeta. El clip se carga en tarjetas de animación cuando el visitante pasa el mouse con un dispositivo compatible. La portada estática sigue disponible al quitar el puntero, con movimiento reducido o si falla la reproducción.
+- **Rol y créditos.** Usa `role: { "es": "…", "en": "…" }` para indicar qué hizo Cata en esa pieza. `client` y `studio` son los nombres confirmados del cliente y el estudio. `tools` es la lista de herramientas utilizadas. `credits` es una lista de personas o equipos con `name` y un `role` bilingüe. Los campos sin información pueden omitirse. `placeholder: true` identifica material provisional.
 
 ## Ejemplos completos
 
@@ -117,30 +125,51 @@ Los siguientes bloques son ejemplos documentales con imágenes provisionales que
 
 ### Video
 
-Esta ficha es válida mientras se espera el video. Muestra el fotograma provisional en lugar del reproductor. Añade el objeto `video` al recibir la URL de la obra, siguiendo la sección de Vimeo.
+Esta ficha es válida mientras se espera el video. Muestra la portada y el material visual provisional. Añade `video.url` al recibir la URL oficial de la obra y `previewVideo` al publicar un archivo local. Una animación puede publicarse con su descripción y video sin agregar galerías, proceso, roles o créditos que todavía no tengas confirmados.
 
 ```json
 {
   "slug": "ejemplo-animacion",
   "title": {
-    "es": "Una casa a la deriva",
-    "en": "A house adrift"
+    "es": "Ritmo de papel",
+    "en": "Paper rhythm"
   },
   "description": {
-    "es": "Un fotograma conceptual para una animación ficticia sobre una casa que flota.",
-    "en": "A concept frame for a fictional animation about a floating house."
+    "es": "Estudio ficticio de movimiento con figuras recortadas.",
+    "en": "A fictional study of movement with cut-paper figures."
   },
   "category": "animation",
   "year": 2026,
   "layout": "video",
   "cover": {
-    "src": "../../assets/projects/casa-a-la-deriva.webp",
+    "src": "../../assets/projects/ritmo-de-papel.webp",
     "alt": {
-      "es": "Una casa azul flota entre olas estampadas bajo un sol naranja.",
-      "en": "A blue house floats amid patterned waves beneath an orange sun."
+      "es": "Dos figuras de papel bailan bajo las estrellas.",
+      "en": "Two cut-paper figures dance beneath the stars."
     }
   },
-  "featured": false,
+  "role": {
+    "es": "Animación 2D (ejemplo ficticio)",
+    "en": "2D animation (fictional example)"
+  },
+  "gallery": [
+    {
+      "src": "../../assets/projects/ritmo-variante.webp",
+      "alt": {
+        "es": "Variante cuadrada con figuras que bailan.",
+        "en": "Square variation with dancing figures."
+      }
+    }
+  ],
+  "process": [
+    {
+      "title": { "es": "Storyboard", "en": "Storyboard" },
+      "description": {
+        "es": "La secuencia ficticia explora un gesto de giro.",
+        "en": "The fictional sequence explores a turning gesture."
+      }
+    }
+  ],
   "placeholder": true,
   "order": 30
 }
@@ -152,7 +181,7 @@ Identifica los JSON con `"placeholder": true`. Cuando tengas las obras definitiv
 
 ## Sobre mí y Contacto
 
-- **Autorretrato.** Guarda la ilustración definitiva en `src/assets/about/`. Abre `src/config/profile.ts`, importa el archivo y úsalo en `portrait.src`. Actualiza `portrait.alt.es` y `portrait.alt.en`, y cambia `provisional` a `false` para retirar el pie de imagen provisional. La ilustración actual muestra herramientas de trabajo.
+- **Autorretrato.** Guarda la ilustración definitiva en `src/assets/about/`. Abre `src/config/profile.ts`, importa el archivo y úsalo en `portrait.src`. Actualiza `portrait.alt.es` y `portrait.alt.en`, y cambia `provisional` a `false` para retirar el pie de imagen provisional.
 - **Biografía y perfil.** Edita `biography.es` y `biography.en` con la introducción, experiencia e invitación autorizadas. En `specialties`, `software`, `education` y `awards` usa listas de pares `es`/`en`. En `brands` y `studios` usa objetos con `name` bilingüe. Cuando tengas permiso para mostrar un logotipo, impórtalo como imagen local y asígnalo a `logo` en esa entrada. Las secciones de listas vacías se ocultan.
 - **CV.** Guarda el PDF real en `src/assets/about/`. Impórtalo al comienzo de `src/config/profile.ts`, por ejemplo `import cvEs from '../assets/about/cv-cata-es.pdf?url';`. Añade `cv: { es: cvEs }` al objeto `profile`. Para inglés define `en` con el PDF correspondiente. Cada idioma muestra el enlace solo si tiene un archivo configurado.
 - **Contacto.** El correo y las redes salen de `src/config/social.ts`. Si más adelante se incorpora una ilustración decorativa en Contacto, impórtala en `src/config/profile.ts` y configúrala en `contactIllustration` con `src` y `alt` bilingüe. Usa textos alternativos vacíos si la ilustración cumple una función exclusivamente decorativa.

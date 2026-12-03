@@ -15,7 +15,9 @@ const t = copy[locale];
   {project.placeholder && <p class="art-note">{t.provisionalProject}</p>}
   <dl class="project-meta">
     <div><dt>{t.year}</dt><dd>{project.year}</dd></div>
+    {project.role && <div><dt>{t.projectRole}</dt><dd>{project.role[locale]}</dd></div>}
     {project.client && <div><dt>{t.client}</dt><dd>{project.client}</dd></div>}
+    {project.studio && <div><dt>{t.studio}</dt><dd>{project.studio}</dd></div>}
     {project.tools?.length ? <div><dt>{t.tools}</dt><dd>{project.tools.join(', ')}</dd></div> : null}
   </dl>
   {project.credits?.length ? (

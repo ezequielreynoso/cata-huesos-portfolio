@@ -42,6 +42,8 @@ const projects = defineCollection({
       previewVideo: z.string().regex(/^\/(?!\/)[^?#\\]+\.(?:mp4|webm)$/i).optional(),
       tools: z.array(z.string().min(1)).optional(),
       client: z.string().trim().min(1).optional(),
+      role: localized.optional(),
+      studio: z.string().trim().min(1).optional(),
       credits: z.array(z.object({
         role: localized,
         name: z.string().trim().min(1),

@@ -9,7 +9,7 @@ interface Props {
 
 const { locale, page, slug } = Astro.props;
 const t = copy[locale];
-const links = ['work', 'animation', 'about', 'contact'] as const;
+const links = ['illustrations', 'animation', 'about', 'contact'] as const;
 ---
 <nav class="site-nav" aria-label={t.navigation}>
   {links.map((link) => (

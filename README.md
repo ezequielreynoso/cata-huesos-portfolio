@@ -26,13 +26,13 @@ En un sandbox sin escritura en el directorio personal, usa `npm ci --cache /tmp/
 | Página | Español | Inglés |
 | --- | --- | --- |
 | Selección destacada | `/` | `/en/` |
-| Galería completa | `/obras/` | `/en/work/` |
+| Ilustraciones | `/ilustraciones/` | `/en/illustrations/` |
 | Proyecto | `/proyecto/[slug]/` | `/en/project/[slug]/` |
 | Animación | `/animacion/` | `/en/animation/` |
 | Sobre mí | `/sobre-mi/` | `/en/about/` |
 | Contacto | `/contacto/` | `/en/contact/` |
 
-Cada ficha comparte un slug entre idiomas. El selector cambia la ruta de la página actual y conserva el proyecto.
+Cada ficha comparte un slug entre idiomas. El selector cambia la ruta de la página actual y conserva el proyecto. Las rutas anteriores `/obras/` y `/en/work/` redirigen a las nuevas. Cloudflare Pages usa las reglas permanentes de `public/_redirects` y Astro genera una alternativa HTML para otros servidores estáticos.
 
 ## Editar proyectos
 
@@ -41,14 +41,14 @@ Consulta la [guía de gestión de contenido](docs/gestion-de-contenido.md) para 
 1. Añade las imágenes locales a `src/assets/projects/`.
 2. Añade un JSON a `src/content/projects/`. Puedes partir de una de las entradas existentes.
 3. Conserva un `slug` único y completa `title`, `description` y `cover.alt` en español e inglés. Usa una ruta relativa al JSON para `cover.src`.
-4. Indica una categoría (`illustration`, `animation` o `experiments`), el año y el orden. `featured: true` incluye el proyecto en la portada. El campo `order` ordena tanto la selección como la galería completa. En la portada, `featuredVariant` admite `"narrow"` o `"wide"`. Al omitirlo, los anchos alternan por fila. `placeholder` identifica contenido provisional.
+4. Indica una categoría (`illustration`, `animation` o `experiments`), el año y el orden. Home muestra hasta cuatro proyectos de `illustration` con `featured: true`, en el orden de `order`. Cada galería y la navegación entre fichas respetan ese orden dentro de su categoría. En la portada, `featuredVariant` admite `"narrow"` o `"wide"`. Al omitirlo, los anchos alternan por fila. `placeholder` identifica contenido provisional.
 5. Selecciona `layout` para la página individual. Si lo omites, Astro usa `video` cuando hay video, `gallery` cuando hay imágenes adicionales y `single` en los demás casos.
 
 ### Animación y previsualizaciones
 
 - Usa `category: "animation"` para incluir la ficha automáticamente en Animación y `layout: "video"` si el video completo debe encabezarla.
 - La tarjeta usa `cover.src` y los textos bilingües de `cover.alt` como portada estática. Conserva esta portada aunque el proyecto tenga un clip.
-- Para añadir una previsualización, guarda un MP4 o WebM breve y autorizado en `public/previews/`. Indica su ruta desde la raíz con `"previewVideo": "/previews/mi-proyecto.webm"`. El clip se reproduce en silencio y en bucle al pasar el mouse. La portada sigue disponible en dispositivos táctiles, con movimiento reducido o si el clip falla.
+- Para añadir una previsualización, guarda un MP4 o WebM breve y autorizado en `public/previews/`. Indica su ruta desde la raíz con `"previewVideo": "/previews/mi-proyecto.webm"`. En las tarjetas de animación, el clip se reproduce en silencio y en bucle al pasar el mouse. La portada sigue disponible en dispositivos táctiles, con movimiento reducido o si el clip falla.
 - Para el video completo, configura `video.url` con la URL oficial de Vimeo. Los fotogramas, storyboards y bocetos se añaden a `gallery` o `process[].images` como se detalla abajo.
 
 ### Presentación de proyectos
@@ -62,11 +62,11 @@ Consulta la [guía de gestión de contenido](docs/gestion-de-contenido.md) para 
 - Cada imagen de `gallery` o `process[].images` usa `src`, `alt` bilingüe, `caption` bilingüe opcional y `span` opcional (`"half"` o `"full"`). Las imágenes con relación ancho/alto de al menos 1.6 ocupan ambas columnas por defecto. Las demás se muestran en pares donde hay espacio.
 - Una entrada de `process` acepta `title` y `description` bilingües, además de `images`. Incluye una descripción, imágenes o ambas.
 - Para Vimeo usa `video.url` con la URL oficial y, si hace falta, `video.width` y `video.height` para cambiar la proporción inicial de 16:9. Los proyectos con MP4 local siguen usando `video.src` en `public/` y `video.captions` con rutas a subtítulos por idioma.
-- `tools` admite una lista de herramientas, `client` el nombre del cliente y `credits` una lista con `name` y `role` bilingüe. Completa estos campos cuando cuentes con los datos oficiales.
+- `role` describe el rol de Cata en español e inglés. `client` y `studio` admiten los nombres del cliente y el estudio, `tools` una lista de herramientas y `credits` una lista con `name` y `role` bilingüe. Completa estos campos cuando cuentes con los datos oficiales.
 
-Cada ficha amplía sus imágenes con el lightbox. El visor se abre con Enter, navega con las flechas y se cierra con Escape. Con JavaScript desactivado, el enlace abre la imagen directamente. Los enlaces entre proyectos siguen el campo `order` de la colección.
+Cada ficha amplía sus imágenes con el lightbox. El visor se abre con Enter, navega con las flechas y se cierra con Escape. Con JavaScript desactivado, el enlace abre la imagen directamente. Los enlaces entre proyectos siguen el campo `order` dentro de cada categoría.
 
-La portada agrupa las obras de a dos y ajusta los anchos según las proporciones de las portadas. En móvil las muestra en una columna. La galería completa ofrece filtros por categoría. Con JavaScript desactivado, se puede recorrer la colección completa.
+Home agrupa las ilustraciones destacadas de a dos y ajusta sus anchos a las proporciones de las portadas. En móvil las muestra en una columna. Ilustraciones muestra la categoría `illustration` y Animación muestra `animation`. Las fichas `experiments` conservan sus URLs individuales.
 
 La colección valida las entradas en `src/content.config.ts`. Astro optimiza las imágenes y genera sus dimensiones. Los textos de interfaz y rutas localizadas viven en `src/lib/i18n.ts`. Los tokens de color, fuentes, espaciado base y proporciones de la galería están en `src/styles/global.css`.
 
@@ -88,4 +88,4 @@ Configura `npm run build` como comando de compilación, `dist` como carpeta de s
 
 ## Pendiente
 
-Quedan pendientes el autorretrato definitivo, las obras definitivas y el CV y los datos profesionales adicionales cuando estén disponibles.
+Quedan pendientes las obras definitivas, el CV y los datos profesionales adicionales cuando estén disponibles.

@@ -1,7 +1,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { copy, pageUrl, type Locale } from './i18n';
 
 export type Project = CollectionEntry<'projects'>;
 export type ProjectImage = Project['data']['cover'];
+export type ProjectCategory = Project['data']['category'];
 export type ProjectNeighbor = Pick<Project['data'], 'title' | 'slug'>;
 
 export function getProjectImageSpan({ src, span }: ProjectImage) {
@@ -22,16 +24,24 @@ export async function getProjects() {
   return projects.toSorted((a, b) => a.data.order - b.data.order || a.data.slug.localeCompare(b.data.slug));
 }
 
-export async function getProjectPaths() {
-  const projects = await getProjects();
-  const neighbors = projects.map(({ data: { slug, title } }) => ({ slug, title }));
+export function getProjectNavigation(locale: Locale, category: ProjectCategory) {
+  const section = { illustration: 'illustrations', animation: 'animation', experiments: 'home' } as const;
+  return { href: pageUrl(locale, section[category]), ...copy[locale].projectLinks[category] };
+}
 
-  return projects.map((project, index) => ({
-    params: { slug: project.data.slug },
-    props: {
-      project,
-      previous: neighbors[index - 1],
-      next: neighbors[index + 1],
-    },
-  }));
+export async function getProjectPaths() {
+  const groups = Map.groupBy(await getProjects(), ({ data }) => data.category);
+
+  return Array.from(groups.values()).flatMap((projects) => {
+    const neighbors = projects.map(({ data: { slug, title } }) => ({ slug, title }));
+
+    return projects.map((project, index) => ({
+      params: { slug: project.data.slug },
+      props: {
+        project,
+        previous: neighbors[index - 1],
+        next: neighbors[index + 1],
+      },
+    }));
+  });
 }

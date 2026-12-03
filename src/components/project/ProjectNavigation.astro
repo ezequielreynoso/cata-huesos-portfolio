@@ -1,27 +1,28 @@
 ---
 import { copy, pageUrl, type Locale } from '../../lib/i18n';
-import type { ProjectNeighbor } from '../../lib/projects';
+import type { getProjectNavigation, ProjectNeighbor } from '../../lib/projects';
 
 interface Props {
   locale: Locale;
+  navigation: ReturnType<typeof getProjectNavigation>;
   previous?: ProjectNeighbor;
   next?: ProjectNeighbor;
 }
 
-const { locale, previous, next } = Astro.props;
+const { locale, navigation, previous, next } = Astro.props;
 const t = copy[locale];
 ---
 <nav class="project-navigation" aria-label={t.projectNavigation}>
   {previous && (
     <a class="project-neighbor project-neighbor--previous" href={pageUrl(locale, 'project', previous.slug)}>
-      <span class="project-neighbor-direction"><span class="arrow-icon arrow-back" aria-hidden="true"></span> {t.previousProject}</span>
+      <span class="project-neighbor-direction"><span class="arrow-icon arrow-back" aria-hidden="true"></span> {navigation.previous}</span>
       <span class="project-neighbor-title">{previous.title[locale]}</span>
     </a>
   )}
-  <a class="text-link project-navigation-index" href={pageUrl(locale, 'work')}>{t.allProjects}</a>
+  <a class="text-link project-navigation-index" href={navigation.href}>{navigation.back}</a>
   {next && (
     <a class="project-neighbor project-neighbor--next" href={pageUrl(locale, 'project', next.slug)}>
-      <span class="project-neighbor-direction">{t.nextProject} <span class="arrow-icon arrow-forward" aria-hidden="true"></span></span>
+      <span class="project-neighbor-direction">{navigation.next} <span class="arrow-icon arrow-forward" aria-hidden="true"></span></span>
       <span class="project-neighbor-title">{next.title[locale]}</span>
     </a>
   )}
