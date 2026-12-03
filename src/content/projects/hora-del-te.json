@@ -12,6 +12,7 @@
   "year": 2026,
   "cover": {
     "src": "../../assets/projects/hora-del-te.webp",
+    "span": "full",
     "alt": {
       "es": "Una tetera y tazas de cerámica azul entre flores negras y rosas sobre un fondo coral.",
       "en": "A blue-painted teapot and cups among black and pink flowers on a coral background."

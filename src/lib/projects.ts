@@ -1,6 +1,12 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Project = CollectionEntry<'projects'>;
+export type ProjectImage = Project['data']['cover'];
+export type ProjectNeighbor = Pick<Project['data'], 'title' | 'slug'>;
+
+export function getProjectImageSpan({ src, span }: ProjectImage) {
+  return span ?? (src.width / src.height >= 1.6 ? 'full' : 'half');
+}
 
 export async function getProjects() {
   const projects = await getCollection('projects');
@@ -18,8 +24,14 @@ export async function getProjects() {
 
 export async function getProjectPaths() {
   const projects = await getProjects();
-  return projects.map((project) => ({
+  const neighbors = projects.map(({ data: { slug, title } }) => ({ slug, title }));
+
+  return projects.map((project, index) => ({
     params: { slug: project.data.slug },
-    props: { project },
+    props: {
+      project,
+      previous: neighbors[index - 1],
+      next: neighbors[index + 1],
+    },
   }));
 }

@@ -9,6 +9,7 @@
     "en": "A concept frame for a fictional animation about a floating house, with waves formed from repeating blue ink patterns."
   },
   "category": "animation",
+  "layout": "video",
   "year": 2026,
   "cover": {
     "src": "../../assets/projects/casa-a-la-deriva.webp",

@@ -1,0 +1,15 @@
+---
+import ProjectImage from './ProjectImage.astro';
+import type { Locale } from '../../lib/i18n';
+import type { ProjectImage as ImageData } from '../../lib/projects';
+
+interface Props {
+  locale: Locale;
+  images: ImageData[];
+}
+
+const { locale, images } = Astro.props;
+---
+<div class="project-image-grid">
+  {images.map((image) => <ProjectImage {locale} {image} />)}
+</div>

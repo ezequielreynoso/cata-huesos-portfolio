@@ -40,7 +40,22 @@ Cada ficha comparte un slug entre idiomas. El selector cambia la ruta de la pág
 2. Añade un JSON a `src/content/projects/`. Puedes partir de una de las entradas existentes.
 3. Conserva un `slug` único y completa `title`, `description` y `cover.alt` en español e inglés. Usa una ruta relativa al JSON para `cover.src`.
 4. Indica una categoría (`illustration`, `animation` o `experiments`), el año y el orden. `featured: true` incluye el proyecto en la portada. El campo `order` ordena tanto la selección como la galería completa. En la portada, `featuredVariant` admite `"narrow"` o `"wide"`. Al omitirlo, los anchos alternan por fila. `placeholder` identifica contenido provisional.
-5. Opcionalmente añade `gallery` con objetos del mismo formato que la portada, `tools` con los nombres de herramientas o `video` con un MP4 local en `public/` y rutas a subtítulos por idioma.
+5. Selecciona `layout` para la página individual. Si lo omites, Astro usa `video` cuando hay video, `gallery` cuando hay imágenes adicionales y `single` en los demás casos.
+
+### Presentación de proyectos
+
+| Variante | Uso |
+| --- | --- |
+| `single` | Imagen principal junto a la ficha en pantallas amplias. Usa `cover.span: "full"` para mostrarla a ancho completo. Las imágenes panorámicas también usan ese ancho por defecto. |
+| `gallery` | Portada amplia, ficha breve e imágenes adicionales. Usa `gallery` para añadir ilustraciones, bocetos o fotogramas. |
+| `video` | Video como pieza principal. Mientras falte el video, muestra la portada y el estado pendiente. Puede incluir `gallery` y `process`. |
+
+- Cada imagen de `gallery` o `process[].images` usa `src`, `alt` bilingüe, `caption` bilingüe opcional y `span` opcional (`"half"` o `"full"`). Las imágenes con relación ancho/alto de al menos 1.6 ocupan ambas columnas por defecto. Las demás se muestran en pares donde hay espacio.
+- Una entrada de `process` acepta `title` y `description` bilingües, además de `images`. Incluye una descripción, imágenes o ambas.
+- Para Vimeo usa `video.url` con la URL oficial y, si hace falta, `video.width` y `video.height` para cambiar la proporción inicial de 16:9. Los proyectos con MP4 local siguen usando `video.src` en `public/` y `video.captions` con rutas a subtítulos por idioma.
+- `tools` admite una lista de herramientas, `client` el nombre del cliente y `credits` una lista con `name` y `role` bilingüe. Completa estos campos cuando cuentes con los datos oficiales.
+
+Cada ficha amplía sus imágenes con el lightbox. El visor se abre con Enter, navega con las flechas y se cierra con Escape. Con JavaScript desactivado, el enlace abre la imagen directamente. Los enlaces entre proyectos siguen el campo `order` de la colección.
 
 La portada agrupa las obras de a dos y ajusta los anchos según las proporciones de las portadas. En móvil las muestra en una columna. La galería completa ofrece filtros por categoría. Con JavaScript desactivado, se puede recorrer la colección completa.
 

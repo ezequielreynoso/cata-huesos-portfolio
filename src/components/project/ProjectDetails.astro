@@ -1,0 +1,29 @@
+---
+import { copy, type Locale } from '../../lib/i18n';
+import type { Project } from '../../lib/projects';
+
+interface Props {
+  locale: Locale;
+  project: Project['data'];
+}
+
+const { locale, project } = Astro.props;
+const t = copy[locale];
+---
+<div class="project-details">
+  <p class="project-description">{project.description[locale]}</p>
+  {project.placeholder && <p class="art-note">{t.provisionalProject}</p>}
+  <dl class="project-meta">
+    <div><dt>{t.year}</dt><dd>{project.year}</dd></div>
+    {project.client && <div><dt>{t.client}</dt><dd>{project.client}</dd></div>}
+    {project.tools?.length ? <div><dt>{t.tools}</dt><dd>{project.tools.join(', ')}</dd></div> : null}
+  </dl>
+  {project.credits?.length ? (
+    <div class="project-credits">
+      <h2>{t.credits}</h2>
+      <dl class="project-meta">
+        {project.credits.map(({ role, name }) => <div><dt>{role[locale]}</dt><dd>{name}</dd></div>)}
+      </dl>
+    </div>
+  ) : null}
+</div>

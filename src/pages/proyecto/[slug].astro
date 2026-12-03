@@ -3,6 +3,6 @@ import ProjectPage from '../../layouts/ProjectPage.astro';
 import { getProjectPaths } from '../../lib/projects';
 
 export const getStaticPaths = getProjectPaths;
-const { project } = Astro.props;
+const { project, previous, next } = Astro.props;
 ---
-<ProjectPage locale="es" {project} />
+<ProjectPage locale="es" {project} {previous} {next} />
