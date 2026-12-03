@@ -6,8 +6,8 @@ import ProjectImages from '../components/project/ProjectImages.astro';
 import ProjectLightbox from '../components/project/ProjectLightbox.astro';
 import ProjectNavigation from '../components/project/ProjectNavigation.astro';
 import ProjectVideo from '../components/project/ProjectVideo.astro';
-import { copy, pageUrl, type Locale } from '../lib/i18n';
-import { getProjectImageSpan, type Project, type ProjectNeighbor } from '../lib/projects';
+import { copy, type Locale } from '../lib/i18n';
+import { getProjectImageSpan, getProjectNavigation, type Project, type ProjectNeighbor } from '../lib/projects';
 import '../styles/project.css';
 
 interface Props {
@@ -19,6 +19,7 @@ interface Props {
 
 const { locale, project: { data: project }, previous, next } = Astro.props;
 const t = copy[locale];
+const navigation = getProjectNavigation(locale, project.category);
 const title = project.title[locale];
 const description = project.description[locale];
 const layout = project.layout ?? (project.video ? 'video' : project.gallery?.length ? 'gallery' : 'single');
@@ -29,7 +30,7 @@ const hasImages = !leadVideo || project.gallery?.length || project.process?.some
 ---
 <BaseLayout {locale} page="project" slug={project.slug} {title} {description}>
   <article class="shell project-detail" data-project-layout={layout}>
-    <a class="text-link project-back" href={pageUrl(locale, 'work')}><span class="arrow-icon arrow-back" aria-hidden="true"></span> {t.allProjects}</a>
+    <a class="text-link project-back" href={navigation.href}><span class="arrow-icon arrow-back" aria-hidden="true"></span> {navigation.back}</a>
     <div class:list={['project-lead', { 'project-lead--split': split, 'project-lead--gallery': layout === 'gallery' }]}>
       <header class="project-title">
         <p class="eyebrow">{t.categoryLabel[project.category]}</p>
@@ -67,7 +68,7 @@ const hasImages = !leadVideo || project.gallery?.length || project.process?.some
         ))}
       </section>
     ) : null}
-    <ProjectNavigation {locale} {previous} {next} />
+    <ProjectNavigation {locale} {navigation} {previous} {next} />
   </article>
   {hasImages && <ProjectLightbox {locale} />}
 </BaseLayout>

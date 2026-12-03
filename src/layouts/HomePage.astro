@@ -9,16 +9,18 @@ interface Props { locale: Locale }
 
 const { locale } = Astro.props;
 const t = copy[locale];
-const highlighted = (await getProjects()).filter(({ data }) => data.featured);
+const highlighted = (await getProjects())
+  .filter(({ data }) => data.category === 'illustration' && data.featured)
+  .slice(0, 4);
 ---
 <BaseLayout {locale} page="home" title={t.discipline} description={t.homeDescription}>
   <div class="shell home">
     <h1 class="sr-only">{t.selected}</h1>
-    <FeaturedGallery {locale} projects={highlighted} />
+    {highlighted.length > 0 && <FeaturedGallery {locale} projects={highlighted} />}
 
-    <div class="work-index-link">
-      <a class="text-link" href={pageUrl(locale, 'work')}>
-        {t.allWork} <span class="arrow-icon" aria-hidden="true"></span>
+    <div class="illustrations-link">
+      <a class="text-link" href={pageUrl(locale, 'illustrations')}>
+        {t.allIllustrations} <span class="arrow-icon" aria-hidden="true"></span>
       </a>
     </div>
 

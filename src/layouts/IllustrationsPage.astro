@@ -1,0 +1,23 @@
+---
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { copy, type Locale } from '../lib/i18n';
+import { getProjects } from '../lib/projects';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const illustrations = (await getProjects()).filter(({ data }) => data.category === 'illustration');
+---
+<BaseLayout {locale} page="illustrations" title={t.illustrations} description={t.illustrationsDescription}>
+  <div class="shell interior">
+    <div class="illustrations-heading">
+      <h1>{t.illustrations}</h1>
+      {illustrations.some(({ data }) => data.placeholder) && <p class="art-note">{t.provisionalGallery}</p>}
+    </div>
+    {illustrations.length > 0
+      ? <ProjectGrid {locale} projects={illustrations} compact />
+      : <p>{t.noIllustrations}</p>}
+  </div>
+</BaseLayout>

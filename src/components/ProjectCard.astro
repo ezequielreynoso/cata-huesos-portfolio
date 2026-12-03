@@ -17,10 +17,12 @@ interface Props {
 const { locale, project, sizes, eager = false, priority = false, featured = false, compact = featured, showCategory = !featured } = Astro.props;
 const t = copy[locale];
 const source = project.cover.src;
+const previewVideo = project.category === 'animation' ? project.previewVideo : undefined;
+const hasVideo = project.category === 'animation' && Boolean(previewVideo || project.video);
 const widths = [400, 650, 900].filter((width) => width < source.width).concat(source.width);
 ---
 <a class:list={['project-card', { 'project-card--compact': compact }]} href={pageUrl(locale, 'project', project.slug)}>
-  <div class="project-card-media" data-preview-src={project.previewVideo}>
+  <div class="project-card-media" data-preview-src={previewVideo}>
     <Image
       class="project-cover"
       src={source}
@@ -31,11 +33,13 @@ const widths = [400, 650, 900].filter((width) => width < source.width).concat(so
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : undefined}
     />
-    {project.previewVideo && (
+    {previewVideo && (
+      <video class="project-preview" preload="none" muted loop playsinline aria-hidden="true" disablepictureinpicture></video>
+    )}
+    {hasVideo && (
       <>
-        <video class="project-preview" preload="none" muted loop playsinline aria-hidden="true" disablepictureinpicture></video>
         <span class="project-preview-indicator" aria-hidden="true"></span>
-        <span class="sr-only">{t.videoPreview}</span>
+        <span class="sr-only">{previewVideo ? t.videoPreview : t.videoProject}</span>
       </>
     )}
   </div>
