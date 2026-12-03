@@ -7,10 +7,11 @@ import { getVimeoVideo } from '../../lib/vimeo';
 interface Props {
   locale: Locale;
   title: string;
+  defer?: boolean;
   video: NonNullable<Project['data']['video']>;
 }
 
-const { locale, title, video } = Astro.props;
+const { locale, title, video, defer = false } = Astro.props;
 const t = copy[locale];
 const embedded = 'url' in video ? getVimeoVideo(video.url) : null;
 ---
@@ -21,7 +22,7 @@ const embedded = 'url' in video ? getVimeoVideo(video.url) : null;
   </div>
 ) : 'src' in video && (
   <div class="project-video">
-    <video controls playsinline preload="metadata" aria-label={title}>
+    <video controls playsinline preload={defer ? 'none' : 'metadata'} aria-label={title}>
       <source src={video.src} type="video/mp4" />
       <track kind="captions" src={video.captions[locale]} srclang={locale} default />
     </video>

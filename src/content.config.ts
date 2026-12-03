@@ -24,11 +24,13 @@ const projects = defineCollection({
       width: z.number().int().positive().default(16),
       height: z.number().int().positive().default(9),
     });
+    const video = z.union([vimeoVideo, localVideo]);
     const processSection = z.object({
       title: localized.optional(),
       description: localized.optional(),
       images: z.array(projectImage).optional(),
-    }).refine(({ description, images }) => description || images?.length, 'Add a description or images');
+      video: video.optional(),
+    }).refine(({ description, images, video }) => Boolean(description || images?.length || video), 'Add a description, images or a video');
     return z.object({
       slug: projectSlug,
       title: localized,
@@ -38,7 +40,7 @@ const projects = defineCollection({
       cover: projectImage,
       gallery: z.array(projectImage).optional(),
       layout: z.enum(['single', 'gallery', 'video']).optional(),
-      video: z.union([vimeoVideo, localVideo]).optional(),
+      video: video.optional(),
       previewVideo: z.string().regex(/^\/(?!\/)[^?#\\]+\.(?:mp4|webm)$/i).optional(),
       tools: z.array(z.string().min(1)).optional(),
       client: z.string().trim().min(1).optional(),
