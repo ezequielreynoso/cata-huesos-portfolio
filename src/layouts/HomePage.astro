@@ -1,0 +1,45 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DemoReel from '../components/DemoReel.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { copy, pageUrl, type Locale } from '../lib/i18n';
+import { categories, getProjects } from '../lib/projects';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const projects = await getProjects();
+---
+<BaseLayout {locale} page="home" title={t.discipline} description={t.homeDescription}>
+  <div class="shell">
+    <section class="work" aria-labelledby="work-title">
+      <div class="work-heading">
+        <div>
+          <p class="eyebrow">{t.discipline}</p>
+          <h1 id="work-title">{t.selected}<span>.</span></h1>
+        </div>
+        <p class="work-intro">{t.introduction}</p>
+      </div>
+
+      <div class="gallery-toolbar">
+        <div class="category-list" role="group" aria-label={t.categories}>
+          <span class="category-all">{t.all}</span>
+          {categories.map((category) => (
+            <button type="button" disabled title={t.filtersPending}>{t.categoryLabel[category]}</button>
+          ))}
+          <span class="sr-only">{t.filtersPending}</span>
+        </div>
+        {projects.some(({ data }) => data.placeholder) && <p class="art-note">{t.provisionalGallery}</p>}
+      </div>
+      <ProjectGrid {locale} {projects} />
+    </section>
+
+    <DemoReel {locale} showLink />
+
+    <section class="invitation" aria-labelledby="invitation-title">
+      <h2 id="invitation-title">{t.invitation}</h2>
+      <a class="contact-link" href={pageUrl(locale, 'contact')}>{t.contactLink} <span class="arrow-icon" aria-hidden="true"></span></a>
+    </section>
+  </div>
+</BaseLayout>

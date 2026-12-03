@@ -1,0 +1,39 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DemoReel from '../components/DemoReel.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { copy, pageUrl, type Locale } from '../lib/i18n';
+import { getProjects } from '../lib/projects';
+
+interface Props {
+  locale: Locale;
+  page: 'animation' | 'about' | 'contact';
+}
+
+const { locale, page } = Astro.props;
+const t = copy[locale];
+const title = t[page];
+const description = t[`${page}Description`];
+const animationProjects = page === 'animation'
+  ? (await getProjects()).filter(({ data }) => data.category === 'animation')
+  : [];
+---
+<BaseLayout {locale} {page} {title} {description}>
+  <div class="shell interior">
+    <a class="text-link" href={pageUrl(locale, 'home')}><span class="arrow-icon arrow-back" aria-hidden="true"></span> {t.backToWork}</a>
+    <h1 class="interior-title">{title}<span>.</span></h1>
+    {page === 'animation' ? (
+      <>
+        <DemoReel {locale} />
+        {animationProjects.length > 0 && (
+          <section class="animation-work" aria-label={t.selected}>
+            {animationProjects.some(({ data }) => data.placeholder) && <p class="art-note">{t.provisionalGallery}</p>}
+            <ProjectGrid {locale} projects={animationProjects} />
+          </section>
+        )}
+      </>
+    ) : (
+      <p class="interior-copy">{page === 'about' ? t.aboutPending : t.contactPending}</p>
+    )}
+  </div>
+</BaseLayout>

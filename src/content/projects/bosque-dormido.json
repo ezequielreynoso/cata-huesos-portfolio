@@ -1,0 +1,23 @@
+{
+  "slug": "bosque-dormido",
+  "title": {
+    "es": "El bosque dormido",
+    "en": "The sleeping forest"
+  },
+  "description": {
+    "es": "Una escena de cuento ficticia que explora el contraste entre un zorro luminoso y un bosque en penumbra.",
+    "en": "A fictional fairy-tale scene exploring the contrast between a luminous fox and a shadowy forest."
+  },
+  "category": "illustration",
+  "year": 2026,
+  "cover": {
+    "src": "../../assets/projects/bosque-dormido.webp",
+    "alt": {
+      "es": "Un zorro de cola naranja mira la luna entre helechos verdes.",
+      "en": "An orange-tailed fox looks up at the moon amid green ferns."
+    }
+  },
+  "featured": true,
+  "placeholder": true,
+  "order": 2
+}

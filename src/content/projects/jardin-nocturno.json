@@ -1,0 +1,23 @@
+{
+  "slug": "jardin-nocturno",
+  "title": {
+    "es": "Jardín nocturno",
+    "en": "Night garden"
+  },
+  "description": {
+    "es": "Un estudio ficticio inspirado en láminas de historia natural, con siluetas botánicas y formas superpuestas.",
+    "en": "A fictional study inspired by natural history plates, with botanical silhouettes and layered shapes."
+  },
+  "category": "illustration",
+  "year": 2026,
+  "cover": {
+    "src": "../../assets/projects/jardin-nocturno.webp",
+    "alt": {
+      "es": "Una polilla violeta de alas extendidas entre ramas sobre papel rosa.",
+      "en": "A violet moth with open wings among branches on pink paper."
+    }
+  },
+  "featured": false,
+  "placeholder": true,
+  "order": 5
+}
