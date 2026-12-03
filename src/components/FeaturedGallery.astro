@@ -37,7 +37,7 @@ const rows = Array.from({ length: Math.ceil(projects.length / 2) }, (_, rowIndex
     columns: `minmax(0, ${firstShare}fr) minmax(0, ${1 - firstShare}fr)`,
     cards: cards.map(({ data }, index) => {
       const share = index === 0 ? firstShare : 1 - firstShare;
-      const sizes = `(min-width: 1484px) ${Math.ceil(1360 * share)}px, (min-width: 640px) ${Math.ceil(92 * share)}vw, 94vw`;
+      const sizes = `(min-width: 1467px) ${Math.ceil(1320 * share)}px, (min-width: 1280px) ${Math.ceil(90 * share)}vw, (min-width: 640px) ${Math.ceil(92 * share)}vw, 94vw`;
       return { data, sizes };
     }),
   };

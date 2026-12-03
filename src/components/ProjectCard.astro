@@ -10,14 +10,15 @@ interface Props {
   eager?: boolean;
   priority?: boolean;
   featured?: boolean;
+  compact?: boolean;
 }
 
-const { locale, project, sizes, eager = false, priority = false, featured = false } = Astro.props;
+const { locale, project, sizes, eager = false, priority = false, featured = false, compact = featured } = Astro.props;
 const t = copy[locale];
 const source = project.cover.src;
 const widths = [400, 650, 900].filter((width) => width < source.width).concat(source.width);
 ---
-<a class:list={['project-card', { 'project-card--featured': featured }]} href={pageUrl(locale, 'project', project.slug)}>
+<a class:list={['project-card', { 'project-card--compact': compact }]} href={pageUrl(locale, 'project', project.slug)}>
   <Image
     class="project-cover"
     src={source}
