@@ -6,9 +6,10 @@ import type { Project } from '../lib/projects';
 interface Props {
   locale: Locale;
   projects: Project[];
+  compact?: boolean;
 }
 
-const { locale, projects } = Astro.props;
+const { locale, projects, compact } = Astro.props;
 ---
 <ul class="project-grid" data-masonry>
   {projects.map(({ data: project }, index) => (
@@ -16,6 +17,7 @@ const { locale, projects } = Astro.props;
       <ProjectCard
         {locale}
         {project}
+        {compact}
         sizes="(min-width: 1440px) 425px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
         eager={index < 3}
         priority={index === 0}

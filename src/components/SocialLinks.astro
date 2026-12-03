@@ -1,32 +1,42 @@
 ---
 import HeaderIcon from './HeaderIcon.astro';
-import { socialProfiles } from '../config/social';
+import { contactEmail, showUnconfiguredInProduction, socialProfiles } from '../config/social';
 import { copy, pageUrl, type Locale } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
   class?: string;
   showContact?: boolean;
-  activeOnly?: boolean;
+  showLabels?: boolean;
 }
 
-const { locale, class: className, showContact = false, activeOnly = false } = Astro.props;
+const { locale, class: className, showContact = false, showLabels = false } = Astro.props;
 const t = copy[locale];
-const profiles = activeOnly ? socialProfiles.filter(({ href }) => href) : socialProfiles;
+
+const profiles = socialProfiles.map((profile) => ({
+  ...profile,
+  href: profile.href && URL.canParse(profile.href) && new URL(profile.href).protocol === 'https:' ? profile.href : null,
+})).filter(({ href }) => href || import.meta.env.DEV || showUnconfiguredInProduction);
+
+const contactUrl = contactEmail ? `mailto:${contactEmail}` : pageUrl(locale, 'contact');
 ---
-<div class:list={['icon-links', className]} role="group" aria-label={showContact ? t.contactAndSocial : t.social}>
-  {profiles.map(({ icon, label, href }) => href ? (
-    <a class="icon-link social-profile" href={href} aria-label={label}>
-      <HeaderIcon name={icon} />
-    </a>
-  ) : (
-    <span class="icon-link social-profile" role="img" aria-label={`${label} · ${t.socialComingSoon}`} title={`${label} · ${t.socialComingSoon}`}>
-      <HeaderIcon name={icon} />
-    </span>
-  ))}
-  {showContact && (
-    <a class="icon-link" href={pageUrl(locale, 'contact')} aria-label={t.contact}>
-      <HeaderIcon name="mail" />
-    </a>
-  )}
-</div>
+{(showContact || profiles.length > 0) && (
+  <div class:list={['icon-links', { 'icon-links--labeled': showLabels }, className]} role="group" aria-label={showContact ? t.contactAndSocial : t.social}>
+    {profiles.map(({ icon, label, href }) => href ? (
+      <a class="icon-link social-profile" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+        <HeaderIcon name={icon} />
+        {showLabels && <span>{label}</span>}
+      </a>
+    ) : (
+      <span class="icon-link social-profile" role="img" aria-label={label} title={label}>
+        <HeaderIcon name={icon} />
+      </span>
+    ))}
+    {showContact && (
+      <a class="icon-link" href={contactUrl} aria-label={showLabels ? undefined : t.email} title={t.email}>
+        <HeaderIcon name="mail" />
+        {showLabels && <span>{contactEmail ?? t.contact}</span>}
+      </a>
+    )}
+  </div>
+)}

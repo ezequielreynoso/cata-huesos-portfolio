@@ -9,13 +9,51 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = copy[locale];
 const projects = await getProjects();
+const categories = Object.entries(t.categoryLabel).filter(([category]) =>
+  projects.some(({ data }) => data.category === category)
+);
 ---
 <BaseLayout {locale} page="work" title={t.work} description={t.workDescription}>
-  <div class="shell interior work-index">
+  <div class="shell interior work-index" data-work-index>
     <div class="work-index-heading">
       <h1>{t.work}</h1>
       {projects.some(({ data }) => data.placeholder) && <p class="art-note">{t.provisionalGallery}</p>}
     </div>
-    <ProjectGrid {locale} {projects} />
+    <div class="work-filters" data-work-filters role="group" aria-label={t.filterCategories} hidden>
+      <button type="button" data-category-filter="all" aria-pressed="true">{t.allCategories}</button>
+      {categories.map(([category, label]) => (
+        <button type="button" data-category-filter={category} aria-pressed="false">{label}</button>
+      ))}
+    </div>
+    <p class="sr-only" data-filter-status aria-live="polite" data-label={t.visibleProjects}></p>
+    <p data-empty-results hidden>{t.noProjects}</p>
+    <ProjectGrid {locale} {projects} compact />
   </div>
 </BaseLayout>
+
+<script>
+  const index = document.querySelector('[data-work-index]');
+  const filters = index?.querySelector<HTMLElement>('[data-work-filters]');
+  const status = index?.querySelector<HTMLElement>('[data-filter-status]');
+  const empty = index?.querySelector<HTMLElement>('[data-empty-results]');
+  const projects = index?.querySelectorAll<HTMLElement>('.project-item');
+
+  if (filters && status && empty && projects?.length) {
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('button[data-category-filter]');
+    filters.hidden = false;
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const category = button.dataset.categoryFilter;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        let visible = 0;
+        for (const project of projects) {
+          project.hidden = category !== 'all' && project.dataset.category !== category;
+          if (!project.hidden) visible += 1;
+        }
+        empty.hidden = visible > 0;
+        status.textContent = `${status.dataset.label} — ${visible}`;
+      });
+    }
+  }
+</script>

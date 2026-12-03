@@ -42,13 +42,17 @@ Cada ficha comparte un slug entre idiomas. El selector cambia la ruta de la pág
 4. Indica una categoría (`illustration`, `animation` o `experiments`), el año y el orden. `featured: true` incluye el proyecto en la portada. El campo `order` ordena tanto la selección como la galería completa. En la portada, `featuredVariant` admite `"narrow"` o `"wide"`. Al omitirlo, los anchos alternan por fila. `placeholder` identifica contenido provisional.
 5. Opcionalmente añade `gallery` con objetos del mismo formato que la portada, `tools` con los nombres de herramientas o `video` con un MP4 local en `public/` y rutas a subtítulos por idioma.
 
-La portada agrupa las obras de a dos y ajusta los anchos según las proporciones de las portadas. En móvil las muestra en una columna.
+La portada agrupa las obras de a dos y ajusta los anchos según las proporciones de las portadas. En móvil las muestra en una columna. La galería completa ofrece filtros por categoría. Con JavaScript desactivado, se puede recorrer la colección completa.
 
 La colección valida las entradas en `src/content.config.ts`. Astro optimiza las imágenes y genera sus dimensiones. Los textos de interfaz y rutas localizadas viven en `src/lib/i18n.ts`. Los tokens de color, fuentes, espaciado base y proporciones de la galería están en `src/styles/global.css`.
 
 ## Redes sociales e identidad
 
-Configura las URL oficiales en `src/config/social.ts`. Con `href: null`, el encabezado muestra el icono sin enlace. El icono de correo abre la página de contacto del idioma actual. El nombre artístico se comparte entre encabezado y pie en `src/components/Wordmark.astro`, donde se puede incorporar el logotipo SVG manteniendo el enlace a la portada.
+Configura las URL oficiales en `src/config/social.ts`. Con `href: null`, el encabezado y el pie muestran el icono sin enlace en desarrollo. El build de producción lo oculta, salvo que se active `showUnconfiguredInProduction`. Define `contactEmail` para abrir el cliente de correo. Mientras esté vacío, el icono abre la página de contacto del idioma actual. El header, el pie y las páginas de contacto bilingües reutilizan esta configuración. Los perfiles se abren en una pestaña nueva. El nombre artístico se comparte entre encabezado y pie en `src/components/Wordmark.astro`, donde se puede incorporar el logotipo SVG manteniendo el enlace a la portada.
+
+## Demo reel
+
+Configura la URL oficial en `src/config/showreel.ts`. El reproductor acepta un enlace HTTPS público de Vimeo, un enlace no listado con hash en la ruta, o una URL de `player.vimeo.com` con el parámetro `h`. Usa `width` y `height` para definir la proporción. Home y Animación comparten el reproductor y muestran una portada provisional mientras `url` sea `null`. Para publicar el video, Vimeo debe permitir su inserción en el dominio del sitio.
 
 ## Cloudflare Pages
 
@@ -56,4 +60,4 @@ Configura `npm run build` como comando de compilación, `dist` como carpeta de s
 
 ## Pendiente
 
-El demo reel, la presentación, los datos de contacto y los enlaces sociales esperan contenido real.
+La presentación de Cata y los proyectos definitivos esperan su contenido.

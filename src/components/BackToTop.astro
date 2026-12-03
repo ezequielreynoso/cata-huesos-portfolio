@@ -1,0 +1,30 @@
+---
+import { copy, type Locale } from '../lib/i18n';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+---
+<a class="back-to-top" href="#inicio" data-back-to-top aria-label={copy[locale].backToTop} hidden>
+  <span class="arrow-icon" aria-hidden="true"></span>
+</a>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-back-to-top]');
+  const top = document.getElementById('inicio');
+  if (link && top) {
+    const update = () => {
+      link.hidden = window.scrollY < 400;
+    };
+
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      top.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('pageshow', update);
+    update();
+  }
+</script>

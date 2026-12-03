@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import DemoReel from '../components/DemoReel.astro';
+import Showreel from '../components/Showreel.astro';
 import FeaturedGallery from '../components/FeaturedGallery.astro';
 import { copy, pageUrl, type Locale } from '../lib/i18n';
 import { getProjects } from '../lib/projects';
@@ -22,7 +22,7 @@ const highlighted = (await getProjects()).filter(({ data }) => data.featured);
       </a>
     </div>
 
-    <DemoReel {locale} showLink />
+    <Showreel {locale} showLink />
 
     <section class="invitation" aria-labelledby="invitation-title">
       <h2 id="invitation-title">{t.invitation}</h2>

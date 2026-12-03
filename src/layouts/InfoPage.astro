@@ -1,7 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import DemoReel from '../components/DemoReel.astro';
+import Showreel from '../components/Showreel.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { copy, pageUrl, type Locale } from '../lib/i18n';
 import { getProjects } from '../lib/projects';
 
@@ -24,7 +25,7 @@ const animationProjects = page === 'animation'
     <h1 class="interior-title">{title}<span>.</span></h1>
     {page === 'animation' ? (
       <>
-        <DemoReel {locale} />
+        <Showreel {locale} />
         {animationProjects.length > 0 && (
           <section class="animation-work" aria-label={t.selected}>
             {animationProjects.some(({ data }) => data.placeholder) && <p class="art-note">{t.provisionalGallery}</p>}
@@ -32,8 +33,10 @@ const animationProjects = page === 'animation'
           </section>
         )}
       </>
+    ) : page === 'contact' ? (
+      <SocialLinks {locale} showContact showLabels />
     ) : (
-      <p class="interior-copy">{page === 'about' ? t.aboutPending : t.contactPending}</p>
+      <p class="interior-copy">{t.aboutPending}</p>
     )}
   </div>
 </BaseLayout>

@@ -1,20 +1,15 @@
 ---
 import SocialLinks from './SocialLinks.astro';
 import Wordmark from './Wordmark.astro';
-import { socialProfiles } from '../config/social';
-import { copy, pageUrl, type Locale } from '../lib/i18n';
+import type { Locale } from '../lib/i18n';
 
 interface Props { locale: Locale }
 
 const { locale } = Astro.props;
-const t = copy[locale];
 ---
 <footer class="site-footer">
   <div class="shell footer-inner">
     <Wordmark {locale} />
-    {socialProfiles.some(({ href }) => href)
-      ? <SocialLinks {locale} activeOnly />
-      : <p>{t.socialPending}</p>}
-    <a class="text-link" href={pageUrl(locale, 'contact')}>{t.contact} <span class="arrow-icon" aria-hidden="true"></span></a>
+    <SocialLinks {locale} showContact />
   </div>
 </footer>
