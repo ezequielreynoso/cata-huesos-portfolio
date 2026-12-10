@@ -70,6 +70,7 @@ const projects = defineCollection({
       year: z.number().int(),
 
       cover: projectImage,
+      homeCover: projectImage.optional(),
       heroImage: projectImage.optional(),
       gallery: z.array(projectImage).optional(),
 

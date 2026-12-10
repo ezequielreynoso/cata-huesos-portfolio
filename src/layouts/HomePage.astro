@@ -11,7 +11,8 @@ const { locale } = Astro.props;
 const t = copy[locale];
 const highlighted = (await getProjects())
   .filter(({ data }) =>
-    data.category === 'illustration' && data.featured
+    data.featured &&
+    (data.category === 'illustration' || data.category === 'animation')
   )
   .slice(0, 6);
 ---

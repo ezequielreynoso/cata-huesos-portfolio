@@ -1,3 +1,4 @@
+
 {
   "slug": "contodoestepanico",
   "title": {
@@ -9,23 +10,46 @@
     "en": "2D animation short."
   },
   "category": "animation",
-  "year": 2026,
+  "year": 2024,
   "layout": "video",
   "cover": {
-    "src": "../../assets/projects/contodoestepanico/frame.png",
+  "src": "../../assets/projects/contodoestepanico/frame.png",
+  "alt": {
+    "es": "Fotograma de la animación.",
+    "en": "Frame from the animation."
+  }
+    },
+    "homeCover": {
+    "src": "../../assets/projects/contodoestepanico/portada-01.jpg",
     "alt": {
-      "es": "Fotograma de la animación.",
-      "en": "Frame from the animation."
+        "es": "Portada del cortometraje Con todo este pánico, Atte.",
+        "en": "Cover artwork for With All This Panic."
     }
-  },
+    },
   "video": {
     "url": "https://vimeo.com/1071545261",
-    "width": 1,
-    "height": 1,
-    "maxWidth": 650
+    "width": 16,
+    "height": 9,
+    "maxWidth": 1000
   },
   "previewVideo": "/previews/contodoestepanico.mp4",
   "process": [
+    {
+      "title": {
+        "es": "Póster",
+        "en": "Poster"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/contodoestepanico/poster.jpg",
+          "alt": {
+            "es": "Póster del cortometraje.",
+            "en": "Short film poster."
+          },
+          "span": "half"
+        }
+      ]
+    },
     {
       "title": {
         "es": "Concept Art",
@@ -89,9 +113,130 @@
           "span": "half"
         }
       ]
+    },
+    {
+      "title": {
+        "es": "Diseño de personajes",
+        "en": "Character Design"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/contodoestepanico/character-01.jpg",
+          "alt": {
+            "es": "Diseño de personajes del cortometraje.",
+            "en": "Character design for the short film."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/character-02.jpg",
+          "alt": {
+            "es": "Diseño de personajes del cortometraje.",
+            "en": "Character design for the short film."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/character-03.jpg",
+          "alt": {
+            "es": "Diseño de personajes del cortometraje.",
+            "en": "Character design for the short film."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/character-04.jpg",
+          "alt": {
+            "es": "Diseño de personajes del cortometraje.",
+            "en": "Character design for the short film."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/character-05.png",
+          "alt": {
+            "es": "Diseño de personajes del cortometraje.",
+            "en": "Character design for the short film."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/character-06.jpg",
+          "alt": {
+            "es": "Diseño de personajes del cortometraje.",
+            "en": "Character design for the short film."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/character-07.png",
+          "alt": {
+            "es": "Diseño de personajes del cortometraje.",
+            "en": "Character design for the short film."
+          },
+          "span": "half"
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Fondos",
+        "en": "Backgrounds"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/contodoestepanico/background-01.png",
+          "alt": {
+            "es": "Diseño de fondo del cortometraje.",
+            "en": "Background design for the short film."
+          },
+          "span": "full"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/background-02.png",
+          "alt": {
+            "es": "Diseño de fondo del cortometraje.",
+            "en": "Background design for the short film."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/background-03.png",
+          "alt": {
+            "es": "Diseño de fondo del cortometraje.",
+            "en": "Background design for the short film."
+          },
+          "span": "half"
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Storyboard",
+        "en": "Storyboard"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/contodoestepanico/storyboard-01.jpg",
+          "alt": {
+            "es": "Storyboard del cortometraje.",
+            "en": "Storyboard for the short film."
+          },
+          "span": "full"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/storyboard-02.jpg",
+          "alt": {
+            "es": "Storyboard del cortometraje.",
+            "en": "Storyboard for the short film."
+          },
+          "span": "full"
+        }
+      ]
     }
   ],
   "featured": true,
+  "featuredVariant": "wide",
   "placeholder": false,
   "order": 5
 }

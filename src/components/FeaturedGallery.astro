@@ -12,7 +12,8 @@ interface Props {
 const { locale, projects } = Astro.props;
 
 const cards = projects.map(({ data }) => {
-  const ratio = data.cover.src.width / data.cover.src.height;
+  const cover = data.homeCover ?? data.cover;
+  const ratio = cover.src.width / cover.src.height;
 
   const variant = data.featuredVariant
     ?? (ratio >= 1.3 ? 'wide' : 'narrow');

@@ -16,7 +16,11 @@ interface Props {
 
 const { locale, project, sizes, eager = false, priority = false, featured = false, compact = featured, showCategory = !featured } = Astro.props;
 const t = copy[locale];
-const source = project.cover.src;
+const cover = featured
+  ? (project.homeCover ?? project.cover)
+  : project.cover;
+
+const source = cover.src;
 const previewVideo = project.category === 'animation' ? project.previewVideo : undefined;
 const hasVideo = project.category === 'animation' && Boolean(previewVideo || project.video);
 const widths = [400, 650, 900].filter((width) => width < source.width).concat(source.width);
@@ -26,7 +30,7 @@ const widths = [400, 650, 900].filter((width) => width < source.width).concat(so
     <Image
       class="project-cover"
       src={source}
-      alt={project.cover.alt[locale]}
+      alt={cover.alt[locale]}
       {widths}
       {sizes}
       format="webp"
