@@ -5,7 +5,11 @@ interface Props { locale: Locale }
 
 const { locale } = Astro.props;
 ---
+
 <a class="wordmark" href={pageUrl(locale, 'home')}>
-  <span class="asterisk" aria-hidden="true"></span>
-  <span>Cata Huesos</span>
+  <img
+    src="/logo.png"
+    alt="Cata Huesos"
+    class="brand-logo"
+  />
 </a>
