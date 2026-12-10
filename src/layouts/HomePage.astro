@@ -10,8 +10,10 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = copy[locale];
 const highlighted = (await getProjects())
-  .filter(({ data }) => data.category === 'illustration' && data.featured)
-  .slice(0, 4);
+  .filter(({ data }) =>
+    data.category === 'illustration' && data.featured
+  )
+  .slice(0, 6);
 ---
 <BaseLayout {locale} page="home" title={t.discipline} description={t.homeDescription}>
   <div class="shell home">

@@ -1,0 +1,97 @@
+{
+  "slug": "contodoestepanico",
+  "title": {
+    "es": "Con todo este pánico, Atte.",
+    "en": "With All This Panic"
+  },
+  "description": {
+    "es": "Cortometraje de animación 2D.",
+    "en": "2D animation short."
+  },
+  "category": "animation",
+  "year": 2026,
+  "layout": "video",
+  "cover": {
+    "src": "../../assets/projects/contodoestepanico/frame.png",
+    "alt": {
+      "es": "Fotograma de la animación.",
+      "en": "Frame from the animation."
+    }
+  },
+  "video": {
+    "url": "https://vimeo.com/1071545261",
+    "width": 1,
+    "height": 1,
+    "maxWidth": 650
+  },
+  "previewVideo": "/previews/contodoestepanico.mp4",
+  "process": [
+    {
+      "title": {
+        "es": "Concept Art",
+        "en": "Concept Art"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/contodoestepanico/concept-01.png",
+          "alt": {
+            "es": "Estudio conceptual del proyecto.",
+            "en": "Concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/concept-02.png",
+          "alt": {
+            "es": "Estudio conceptual del proyecto.",
+            "en": "Concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/concept-03.png",
+          "alt": {
+            "es": "Estudio conceptual del proyecto.",
+            "en": "Concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/concept-04.jpg",
+          "alt": {
+            "es": "Estudio conceptual del proyecto.",
+            "en": "Concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/concept-07.jpg",
+          "alt": {
+            "es": "Estudio conceptual del proyecto.",
+            "en": "Concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/concept-05.jpg",
+          "alt": {
+            "es": "Estudio conceptual del proyecto.",
+            "en": "Concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/contodoestepanico/concept-06.jpg",
+          "alt": {
+            "es": "Estudio conceptual del proyecto.",
+            "en": "Concept study for the project."
+          },
+          "span": "half"
+        }
+      ]
+    }
+  ],
+  "featured": true,
+  "placeholder": false,
+  "order": 5
+}

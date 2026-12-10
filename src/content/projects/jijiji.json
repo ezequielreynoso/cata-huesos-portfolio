@@ -2,8 +2,8 @@
 {
   "slug": "jijiji",
   "title": {
-    "es": "Jijiji",
-    "en": "Jijiji"
+    "es": "JI JI JI, una historia de febrero del '96",
+    "en": "JI JI JI, a story from February '96"
   },
   "description": {
     "es": "Proyecto de animación 2D musicalizado con Jijiji.",
@@ -64,5 +64,5 @@
   ],
   "featured": false,
   "placeholder": false,
-  "order": 4
+  "order": 6
 }

@@ -5,21 +5,92 @@
     "en": "Luciente"
   },
   "description": {
-    "es": "Ilustración digital de un personaje.",
-    "en": "Digital illustration of a character."
+    "es": "Ilustraciones para el libro infanto-juvenil LUCIENTE. \n Escrito por Hector E. Martinez. \n Publicado por Editorial Rubin, 2026. ",
+    "en": "Illustrations for the children’s and young adult book LUCIENTE. \n Written by Hector E. Martinez. \n Published by Editorial Rubin, 2026."
   },
   "category": "illustration",
   "year": 2026,
-  "layout": "single",
+  "layout": "gallery",
   "cover": {
-    "src": "../../assets/projects/luciente/portada.jpg",
+    "src": "../../assets/projects/luciente/portada-01.jpg",
     "alt": {
       "es": "Une niñe mirando a las estrellas.",
       "en": "A small kid gazing at the stars."
     }
   },
+  "heroImage": {
+  "src": "../../assets/projects/luciente/portada.jpg",
+  "alt": {
+    "es": "Ilustración principal del libro Luciente.",
+    "en": "Main illustration from the book Luciente."
+  },
+  "span": "full"
+},
+
+"gallery": [
+  {
+    "src": "../../assets/projects/luciente/ilustracion-01.jpg",
+    "alt": {
+      "es": "Primera ilustración del libro Luciente.",
+      "en": "First illustration from the book Luciente."
+    },
+    "span": "full"
+  },
+  {
+    "src": "../../assets/projects/luciente/ilustracion-02.jpg",
+    "alt": {
+      "es": "Segunda ilustración del libro Luciente.",
+      "en": "Second illustration from the book Luciente."
+    },
+    "span": "half"
+  },
+  {
+    "src": "../../assets/projects/luciente/ilustracion-03.jpg",
+    "alt": {
+      "es": "Tercera ilustración del libro Luciente.",
+      "en": "Third illustration from the book Luciente."
+    },
+    "span": "half"
+  }
+],
+
+"process": [
+  {
+    "title": {
+      "es": "Concept Art",
+      "en": "Concept Art"
+    },
+    "images": [
+      {
+        "src": "../../assets/projects/luciente/concept-01.jpg",
+        "alt": {
+          "es": "Estudio conceptual de los personajes",
+          "en": "Concept study for the characters."
+        },
+        "span": "half"
+      },
+      {
+        "src": "../../assets/projects/luciente/concept-02.jpg",
+        "alt": {
+          "es": "Estudio conceptual de los personajes",
+          "en": "Concept study for the characters."
+        },
+        "span": "half"
+      },
+      {
+        "src": "../../assets/projects/luciente/concept-03.jpg",
+        "alt": {
+          "es": "Estudio conceptual de los personajes",
+          "en": "Concept study for the characters."
+        },
+        "span": "half"
+      }
+    ]
+  }
+],
+
   "featured": true,
-  "featuredVariant": "wide",
+  "featuredVariant": "narrow",
   "placeholder": false,
   "order": 1
 }

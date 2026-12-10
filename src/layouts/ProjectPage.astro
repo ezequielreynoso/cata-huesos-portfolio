@@ -23,7 +23,8 @@ const navigation = getProjectNavigation(locale, project.category);
 const title = project.title[locale];
 const description = project.description[locale];
 const layout = project.layout ?? (project.video ? 'video' : project.gallery?.length ? 'gallery' : 'single');
-const coverIsWide = getProjectImageSpan(project.cover) === 'full';
+const heroImage = project.heroImage ?? project.cover;
+const coverIsWide = getProjectImageSpan(heroImage) === 'full';
 const split = (layout === 'single' || (layout === 'video' && !project.video)) && !coverIsWide;
 const leadVideo = layout === 'video' && project.video;
 const hasImages = !leadVideo || project.gallery?.length || project.process?.some(({ images }) => images?.length);
@@ -39,7 +40,7 @@ const hasImages = !leadVideo || project.gallery?.length || project.process?.some
       <div class="project-media">
         {leadVideo
           ? <ProjectVideo {locale} {title} video={leadVideo} />
-          : <ProjectImage {locale} image={project.cover} primary {split} />}
+          : <ProjectImage {locale} image={heroImage} primary {split} />}
       </div>
       <div class="project-information">
         {layout === 'video' && !leadVideo && <p class="project-video-status">{t.videoPending}</p>}
