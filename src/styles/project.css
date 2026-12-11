@@ -77,7 +77,10 @@
   Esto es para formatear videos anchos, por ahora comentado*/
 }
 
-.project-image-link img { background: var(--color-sand); }
+.project-image-link img {
+  background: var(--color-sand);
+  border-radius: var(--portfolio-radius);
+}
 
 @media (hover: hover) and (pointer: fine) {
   .project-image-link img { transition: filter var(--motion-brief) ease; }
@@ -250,34 +253,51 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
 
 .lightbox-toolbar {
   min-height: 48px;
-  padding-inline-end: 56px;
+  gap: 0.5rem;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   color: var(--color-sand);
   font-size: 0.86rem;
 }
 
+.lightbox-toolbar p { margin-inline-end: auto; }
+
 .lightbox-stage {
-  position: relative;
+  container-type: size;
+  display: flex;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
 }
 
 .lightbox-stage img {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-
-  display: block;
+  flex: none;
+  margin: auto;
   width: auto;
   height: auto;
-  max-width: min(96%, 1400px);
+  --fit-width: min(96cqw, 1400px);
+  max-width: var(--fit-width);
   max-height: 100%;
-  object-fit: contain;
 }
+
+[data-zoomed] .zoom-plus { display: none; }
+
+[data-zoomed] .lightbox-stage {
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-color: var(--color-cream);
+}
+
+[data-zoomed] .lightbox-stage img {
+  /* Double the fitted dimensions, including the stage's height constraint. */
+  width: calc(2 * min(var(--fit-width), 100cqh * var(--image-ratio)));
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+  user-select: none;
+}
+
+[data-zoomed] .lightbox-stage img:active { cursor: grabbing; }
 
 .lightbox-controls:not([hidden]) {
   display: flex;
@@ -302,10 +322,6 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
 .arrow-forward { transform: rotate(45deg); }
 
 .lightbox-close {
-  position: fixed;
-  z-index: 1;
-  inset-block-start: max(0.85rem, env(safe-area-inset-top));
-  inset-inline-end: max(0.85rem, env(safe-area-inset-right));
   width: 48px;
   height: 48px;
   color: var(--color-cream);
@@ -318,8 +334,5 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
 }
 
 @media (max-width: 639px) {
-  .lightbox-stage img {
-    max-width: 100%;
-    max-height: 100%;
-  }
+  .lightbox-stage img { --fit-width: 100cqw; }
 }

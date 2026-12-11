@@ -24,6 +24,7 @@ const cards = projects.map(({ data }) => {
 
   return {
     data,
+    ratio,
     variant,
     sizes
   };
@@ -32,9 +33,9 @@ const cards = projects.map(({ data }) => {
 
 <ul class="featured-gallery" role="list">
 
-  {cards.map(({ data, variant, sizes }, index) => (
+  {cards.map(({ data, ratio, variant, sizes }, index) => (
 
-    <li class:list={[
+    <li style={{ '--cover-ratio': ratio }} class:list={[
       'featured-item',
       { 'featured-item--wide': variant === 'wide' }
     ]}>
