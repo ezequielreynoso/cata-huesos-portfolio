@@ -18,12 +18,15 @@ const highlighted = (await getProjects())
 ---
 <BaseLayout {locale} page="home" title={t.discipline} description={t.homeDescription}>
   <div class="shell home">
-    <h1 class="sr-only">{t.selected}</h1>
+    <h1 class="featured-title">{t.selected}</h1>
     {highlighted.length > 0 && <FeaturedGallery {locale} projects={highlighted} />}
 
-    <div class="illustrations-link">
+    <div class="featured-links">
       <a class="text-link" href={pageUrl(locale, 'illustrations')}>
         {t.allIllustrations} <span class="arrow-icon" aria-hidden="true"></span>
+      </a>
+      <a class="text-link" href={pageUrl(locale, 'animation')}>
+        {t.allAnimations} <span class="arrow-icon" aria-hidden="true"></span>
       </a>
     </div>
 

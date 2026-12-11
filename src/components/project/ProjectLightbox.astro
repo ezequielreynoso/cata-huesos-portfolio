@@ -10,6 +10,13 @@ const t = copy[locale];
   <h2 id="lightbox-title" class="sr-only">{t.lightbox}</h2>
   <div class="lightbox-toolbar">
     <p data-lightbox-counter aria-live="polite" aria-atomic="true"></p>
+    <button class="lightbox-button" type="button" data-zoom-in={t.zoomIn} data-zoom-out={t.zoomOut} aria-label={t.zoomIn}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6M7 10h6" />
+        <path class="zoom-plus" d="M10 7v6" />
+      </svg>
+    </button>
     <form method="dialog">
       <button class="lightbox-button lightbox-close" type="submit" aria-label={t.closeLightbox} autofocus>
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -18,8 +25,8 @@ const t = copy[locale];
       </button>
     </form>
   </div>
-  <div class="lightbox-stage">
-    <img data-lightbox-preview alt="" />
+  <div class="lightbox-stage" role="group" aria-label={t.lightbox}>
+    <img draggable="false" data-lightbox-preview alt="" />
   </div>
   <div class="lightbox-controls" data-lightbox-controls hidden>
     <button class="lightbox-button" type="button" data-lightbox-previous aria-label={t.previousImage}>
@@ -38,14 +45,48 @@ const t = copy[locale];
   const counter = dialog?.querySelector<HTMLElement>('[data-lightbox-counter]');
   const controls = dialog?.querySelector<HTMLElement>('[data-lightbox-controls]');
 
-  if (dialog && preview && counter && controls && links.length && typeof dialog.showModal === 'function') {
+  const stage = dialog?.querySelector<HTMLElement>('.lightbox-stage');
+  const zoom = dialog?.querySelector<HTMLButtonElement>('[data-zoom-in]');
+
+  if (dialog && stage && zoom && preview && counter && controls && links.length && typeof dialog.showModal === 'function') {
     let index = 0;
     let trigger: HTMLAnchorElement | undefined;
+
+    const setZoom = (active: boolean) => {
+      dialog.toggleAttribute('data-zoomed', active);
+      zoom.ariaLabel = (active ? zoom.dataset.zoomOut : zoom.dataset.zoomIn) ?? '';
+      stage.tabIndex = active ? 0 : -1;
+      stage.scrollTo({
+        left: active ? (stage.scrollWidth - stage.clientWidth) / 2 : 0,
+        top: active ? (stage.scrollHeight - stage.clientHeight) / 2 : 0,
+      });
+    };
+
+    zoom.addEventListener('click', () => setZoom(!dialog.hasAttribute('data-zoomed')));
+
+    // Touch and trackpads use native scrolling. Add drag for the primary mouse button.
+    let startX = 0;
+    let startY = 0;
+    preview.addEventListener('pointerdown', (event) => {
+      if (!dialog.hasAttribute('data-zoomed') || event.pointerType !== 'mouse' || event.button !== 0) return;
+      preview.setPointerCapture(event.pointerId);
+      startX = stage.scrollLeft + event.clientX;
+      startY = stage.scrollTop + event.clientY;
+    });
+    preview.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'mouse' && preview.hasPointerCapture(event.pointerId)) {
+        stage.scrollTo(startX - event.clientX, startY - event.clientY);
+      }
+    });
 
     const show = (position: number) => {
       index = (position + links.length) % links.length;
       const link = links[index];
-      preview.alt = link.querySelector('img')?.alt ?? '';
+      setZoom(false);
+      const image = link.querySelector('img')!;
+      preview.alt = image.alt;
+      const ratio = Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+      preview.style.setProperty('--image-ratio', String(ratio));
       preview.src = link.href;
 
       if (links.length > 1) {
@@ -71,6 +112,7 @@ const t = copy[locale];
       dialog.querySelector('[data-lightbox-previous]')?.addEventListener('click', () => show(index - 1));
       dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
       dialog.addEventListener('keydown', (event) => {
+        if (event.target === stage && dialog.hasAttribute('data-zoomed')) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
@@ -81,12 +123,13 @@ const t = copy[locale];
 
     dialog.addEventListener('click', (event) => {
       event.stopPropagation();
-      if (event.target instanceof Element && event.target.closest('button')) return;
+      if (event.target === preview || (event.target instanceof Element && event.target.closest('button'))) return;
       event.preventDefault();
       dialog.close();
     });
 
     dialog.addEventListener('close', () => {
+      setZoom(false);
       trigger?.focus({ preventScroll: true });
       trigger = undefined;
     });
