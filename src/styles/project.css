@@ -176,8 +176,8 @@
   text-underline-offset: 0.2em;
 }
 
-.project-media > .project-figure {
-  max-width: 1000px;
+.project-figure {
+  width: min(100%, var(--image-max-width));
   margin-inline: auto;
 }
 

@@ -41,7 +41,7 @@ const urlFor = (language: Locale) => {
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <Footer {locale} />
     {page !== "home" && <BackToTop {locale} />}
+    <Footer {locale} />
   </body>
 </html>

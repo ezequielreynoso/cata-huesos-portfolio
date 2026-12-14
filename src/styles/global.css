@@ -19,6 +19,10 @@
   --gutter: clamp(1rem, 4.17vw, 4.5rem);
   --gallery-gutter: clamp(1rem, 1.7vw, 1.625rem);
   --portfolio-radius: 8px;
+  --cover-height-ratio: 1.417; /* Luciente: 3708 / 2617 */
+  --mobile-cover-height: clamp(250px, 92vw, 420px);
+  --carousel-card-width: 86%;
+  --carousel-gap: 8px;
   --gallery-row-gap: 24;
   --motion-brief: 150ms;
   background: var(--color-cream);
@@ -296,6 +300,9 @@ span.icon-link { color: inherit; }
 @media (min-width: 768px) {
   .featured-gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    container-type: inline-size;
+    --cover-height: calc(var(--column-width) * var(--cover-height-ratio));
+    --column-width: calc((100cqw - 2 * var(--featured-gap)) / 3);
   }
 
   .featured-item--wide {
@@ -307,7 +314,7 @@ span.icon-link { color: inherit; }
 
   .featured-gallery {
     display: flex;
-    gap: 8px;
+    gap: var(--carousel-gap);
     align-items: center;
 
     overflow-x: auto;
@@ -318,7 +325,8 @@ span.icon-link { color: inherit; }
   }
 
   .featured-item {
-    flex: 0 0 min(85%, calc(clamp(250px, 45dvh, 420px) * var(--cover-ratio)));
+    --cover-width: 100%;
+    flex: 0 0 min(85%, calc(var(--mobile-cover-height) * var(--cover-ratio)));
     scroll-snap-align: start;
     scroll-margin-inline-start: 6px;
   }
@@ -380,13 +388,59 @@ span.icon-link { color: inherit; }
 }
 
 @media (min-width: 640px) {
-  /* Small fixed tracks preserve the source order while each card takes the rows it needs. */
-  .project-grid[data-masonry="active"] {
-    grid-auto-rows: 1px;
-    row-gap: 0;
+  [data-illustrations] {
+    container-type: inline-size;
+    --cover-height: calc(var(--column-width) * var(--cover-height-ratio));
+    --column-width: calc((100cqw - var(--gallery-gutter)) / 2);
   }
-  .project-grid[data-masonry="active"] > li {
-    grid-row-end: span calc(var(--masonry-span) + var(--gallery-row-gap));
+}
+
+@media (min-width: 1024px) {
+  [data-illustrations] {
+    --column-width: calc((100cqw - 2 * var(--gallery-gutter)) / 3);
+  }
+}
+
+/* A common frame aligns captions. Size the actual image to keep rounded corners. */
+:is(.featured-gallery, [data-illustrations]) .project-card-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--cover-height, auto);
+}
+
+:is(.featured-gallery, [data-illustrations]) .project-cover {
+  flex: none;
+  width: var(--cover-width, auto);
+  max-height: 100%;
+}
+
+@media (width < 640px) {
+  [data-illustrations] {
+    display: flex;
+    gap: var(--carousel-gap);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-block: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  [data-illustrations] .project-item {
+    flex: 0 0 var(--carousel-card-width);
+    min-width: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  [data-illustrations] .project-item:only-child { margin-inline: auto; }
+  [data-illustrations] [aria-hidden="true"]:is(.project-item:first-child, .project-item:last-child) {
+    scroll-snap-align: none;
+  }
+
+  [data-illustrations] .project-card-media {
+    aspect-ratio: 1 / var(--cover-height-ratio);
   }
 }
 
@@ -656,8 +710,8 @@ span.icon-link { color: inherit; }
     flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
-    padding-block: 0.8rem;
-    min-height: 0;
+    padding-inline: max(0px, env(safe-area-inset-left) - var(--gutter))
+      max(0px, env(safe-area-inset-right) - var(--gutter));
     gap: 8px;
   }
 
@@ -704,12 +758,21 @@ span.icon-link { color: inherit; }
 .back-to-top:hover,
 .back-to-top:focus-visible { color: var(--color-accent); }
 
-body:has(.back-to-top) .site-footer .shell { padding-inline-end: 2.75rem; }
+@media (min-width: 640px) {
+  body:has(.back-to-top) .site-footer .shell { padding-inline-end: 2.75rem; }
+}
 
-@media (max-width: 639px) {
-  body:has(.back-to-top) .site-footer .shell {
-    padding-inline-end: 0;
-    padding-block-end: 3.75rem;
+@media (width < 640px) {
+  .site-footer { padding-block-end: env(safe-area-inset-bottom); }
+
+  /* Stop above the footer without adding space to the document. */
+  .back-to-top:not([hidden]) {
+    position: sticky;
+    align-self: flex-end;
+    margin-inline-end: max(0.5rem, env(safe-area-inset-right));
+    margin-block-start: -44px;
+    inset-inline-end: auto;
+    transform: translateY(-0.5rem);
   }
 }
 

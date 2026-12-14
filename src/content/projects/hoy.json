@@ -25,7 +25,8 @@
       "es": "Primera imagen de la serie.",
       "en": "First image of the series."
     },
-    "span": "full"
+    "span": "full",
+    "maxWidth": 720
   },
   {
     "src": "../../assets/projects/hoy/imagen2.jpg",
@@ -33,7 +34,8 @@
       "es": "Segunda imagen de la serie.",
       "en": "Second image of the series."
     },
-    "span": "full"
+    "span": "full",
+    "maxWidth": 720
   }
 ],
   "featured": false,
