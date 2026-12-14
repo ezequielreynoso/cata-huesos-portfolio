@@ -21,17 +21,15 @@
   },
   "gallery": [
     {
-      "images": [
-        {
-          "src": "../../assets/projects/rebelate/portada.png",
-          "alt": {
-            "es": "Ilustración finalizada.",
-            "en": "Finalized illustration."
-          },
-          "span": "half"
-        }
-      ]
-    },
+      "src": "../../assets/projects/rebelate/portada.png",
+      "alt": {
+        "es": "Ilustración finalizada.",
+        "en": "Finalized illustration."
+      },
+      "span": "half"
+    }
+  ],
+  "process": [
     {
       "title": {
         "es": "Concept Art",
