@@ -1,12 +1,12 @@
 {
   "slug": "casimiro",
   "title": {
-    "es": "Casimiro",
-    "en": "Casimiro"
+    "es": "Ilustración infantil",
+    "en": "Children's illustration."
   },
   "description": {
-    "es": "Ilustración digital de un personaje.",
-    "en": "Digital illustration of a character."
+    "es": "Ilustración digital de un personaje. \n Técnica mixta entre pintura digital, pintura y marcadores acrílicos. ",
+    "en": "Digital illustration of a character. \n Mixed-media approach combining digital painting, traditional painting, and acrylic markers."
   },
   "category": "illustration",
   "year": 2026,
@@ -18,8 +18,34 @@
       "en": "A small vampire talking to a plant."
     }
   },
+  "process": [
+  {
+    "title": {
+      "es": "Concept Art",
+      "en": "Concept Art"
+    },
+    "images": [
+      {
+        "src": "../../assets/projects/casimiro/concept-01.jpg",
+        "alt": {
+          "es": "Estudio conceptual del personaje.",
+          "en": "Concept study for the character."
+        },
+        "span": "half"
+      },
+      {
+        "src": "../../assets/projects/casimiro/concept-02.jpg",
+        "alt": {
+          "es": "Boceto para la ilustración.",
+          "en": "Sketch for the illustration."
+        },
+        "span": "half"
+      }
+    ]
+  }
+],
   "featured": true,
   "featuredVariant": "narrow",
   "placeholder": false,
-  "order": 2
+  "order": 4
 }

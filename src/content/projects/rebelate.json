@@ -1,0 +1,60 @@
+
+{
+  "slug": "rebelate",
+  "title": {
+    "es": "Ilustración para revista 'Rebélate'.",
+    "en": "Illustration for 'Rebélate' magazine."
+  },
+  "description": {
+    "es": "Ilustración digital para la revista 'Rebélate' de Espreb.",
+    "en": "Digital illustration for 'Rebélate' magazine by Espreb."
+  },
+  "category": "illustration",
+  "year": 2026,
+  "layout": "single",
+  "cover": {
+    "src": "../../assets/projects/rebelate/portada.png",
+    "alt": {
+      "es": "Dos chicas en una marcha.",
+      "en": "Two girls at a protest."
+    }
+  },
+  "process": [
+    {
+      "title": {
+        "es": "Póster",
+        "en": "Poster"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/rebelate/poster.png",
+          "alt": {
+            "es": "Póster finalizado.",
+            "en": "Final poster."
+          },
+          "span": "half"
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Concept Art",
+        "en": "Concept Art"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/rebelate/concept-01.jpg",
+          "alt": {
+            "es": "Boceto del dibujo.",
+            "en": "Sketch for the illustration."
+          },
+          "span": "half"
+        }
+      ]
+    }
+  ],
+  "featured": true,
+  "featuredVariant": "wide",
+  "placeholder": false,
+  "order": 2
+}

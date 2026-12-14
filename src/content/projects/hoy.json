@@ -1,0 +1,43 @@
+{
+  "slug": "hoy",
+  "title": {
+    "es": "HOY - Historieta argentina independiente",
+    "en": "HOY – Independent Argentine comics"
+  },
+  "description": {
+    "es": "Contraportada para el libro 'HOY - Historieta argentina independiente'.",
+    "en": "Back cover for the book 'HOY - Independent Argentine comics'."
+  },
+  "category": "illustration",
+  "year": 2020,
+  "layout": "single",
+  "cover": {
+    "src": "../../assets/projects/hoy/portada.jpg",
+    "alt": {
+      "es": "Una de las viñetas.",
+      "en": "One of the panels."
+    }
+  },
+  "gallery": [
+  {
+    "src": "../../assets/projects/hoy/imagen1.jpg",
+    "alt": {
+      "es": "Primera imagen de la serie.",
+      "en": "First image of the series."
+    },
+    "span": "full"
+  },
+  {
+    "src": "../../assets/projects/hoy/imagen2.jpg",
+    "alt": {
+      "es": "Segunda imagen de la serie.",
+      "en": "Second image of the series."
+    },
+    "span": "full"
+  }
+],
+  "featured": false,
+  "featuredVariant": "narrow",
+  "placeholder": false,
+  "order": 3
+}

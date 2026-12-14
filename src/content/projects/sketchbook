@@ -1,0 +1,60 @@
+{
+  "slug": "sketchbook",
+  "title": {
+    "es": "Mi sketchbook.",
+    "en": "My sketchbook."
+  },
+  "description": {
+    "es": "Ilustraciones de mi sketchbook.",
+    "en": "Illustrations from my sketchbook."
+  },
+  "category": "illustration",
+  "year": 2025,
+  "layout": "single",
+  "cover": {
+    "src": "../../assets/projects/sketchbook/portada.jpg",
+    "alt": {
+      "es": "Un personaje.",
+      "en": "A character."
+    }
+  },
+  "gallery": [
+  {
+    "src": "../../assets/projects/sketchbook/dibujo1.jpg",
+    "alt": {
+      "es": "Primera imagen de la serie.",
+      "en": "First image of the series."
+    },
+    "span": "full"
+  },
+  {
+    "src": "../../assets/projects/sketchbook/dibujo2.png",
+    "alt": {
+      "es": "Segunda imagen de la serie.",
+      "en": "Second image of the series."
+    },
+    "span": "full"
+  },
+  {
+    "src": "../../assets/projects/sketchbook/dibujo3.png",
+    "alt": {
+      "es": "Tercera imagen de la serie.",
+      "en": "Third image of the series."
+    },
+    "span": "full"
+  },
+  {
+    "src": "../../assets/projects/vampiro/dibujo4.jpg",
+    "alt": {
+      "es": "Cuarta imagen de la serie.",
+      "en": "Fourth image of the series."
+    },
+    "span": "full"
+  }
+  
+],
+  "featured": false,
+  "featuredVariant": "narrow",
+  "placeholder": false,
+  "order": 6
+}

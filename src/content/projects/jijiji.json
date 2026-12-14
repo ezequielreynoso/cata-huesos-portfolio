@@ -34,7 +34,7 @@
       },
       "images": [
         {
-          "src": "../../assets/projects/jijiji/concept-01.jpg",
+          "src": "../../assets/projects/jijiji/concept-01.png",
           "alt": {
             "es": "Primer estudio conceptual del proyecto.",
             "en": "First concept study for the project."
@@ -46,6 +46,14 @@
           "alt": {
             "es": "Segundo estudio conceptual del proyecto.",
             "en": "Second concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/jijiji/concept-03.jpg",
+          "alt": {
+            "es": "Tercer estudio conceptual del proyecto.",
+            "en": "Third concept study for the project."
           },
           "span": "half"
         }
@@ -64,5 +72,5 @@
   ],
   "featured": false,
   "placeholder": false,
-  "order": 6
+  "order": 5
 }

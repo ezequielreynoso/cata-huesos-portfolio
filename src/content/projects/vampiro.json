@@ -1,12 +1,12 @@
 {
   "slug": "vampiros",
   "title": {
-    "es": "Vampiros",
+    "es": "Vampirxs",
     "en": "Vampires"
   },
   "description": {
-    "es": "Ilustración digital de un personaje.",
-    "en": "Digital illustration of a character."
+    "es": "Serie de ilustraciones sobre vampiros.",
+    "en": "A series of illustrations about vampires."
   },
   "category": "illustration",
   "year": 2026,
@@ -14,12 +14,30 @@
   "cover": {
     "src": "../../assets/projects/vampiro/portada.jpg",
     "alt": {
-      "es": "Dos personajes extraños.",
-      "en": "Two strange characters."
+      "es": "Dos vampiros.",
+      "en": "Two vampires."
     }
   },
+  "gallery": [
+  {
+    "src": "../../assets/projects/vampiro/vampiro2.png",
+    "alt": {
+      "es": "Primera imagen de la serie.",
+      "en": "First image of the series."
+    },
+    "span": "full"
+  },
+  {
+    "src": "../../assets/projects/vampiro/vampiro3.jpg",
+    "alt": {
+      "es": "Segunda imagen de la serie.",
+      "en": "Second image of the series."
+    },
+    "span": "full"
+  }
+],
   "featured": true,
   "featuredVariant": "narrow",
   "placeholder": false,
-  "order": 3
+  "order": 5
 }

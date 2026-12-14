@@ -1,0 +1,74 @@
+
+{
+  "slug": "ninas",
+  "title": {
+    "es": "La hipersexualización de la mujer en edades tempranas",
+    "en": "The Hypersexualization of Women from an Early Age"
+  },
+  "description": {
+    "es": "Cortometraje guionado por Nuria Mattos, basado en una investigación sobre las causas que llevan a las mujeres, desde edades tempranas, a interiorizar silenciosamente la tendencia a sexualizarse para adquirir valor dentro de una sociedad masculinista.",
+    "en": "A short film written by Nuria Mattos, based on research into the factors that lead women, from an early age, to silently internalize the tendency to sexualize themselves in order to gain value within a male-dominated society."
+  },
+  "category": "animation",
+  "year": 2020,
+  "layout": "video",
+  "cover": {
+    "src": "../../assets/projects/ninas/portada.png",
+    "alt": {
+      "es": "Fotograma del cortometraje.",
+      "en": "Frame from the short film."
+    }
+  },
+  "video": {
+    "url": "https://vimeo.com/628306267",
+    "width": 16,
+    "height": 9,
+    "maxWidth": 1000
+  },
+  "previewVideo": "/previews/ninas.mp4",
+  "process": [
+    {
+      "title": {
+        "es": "Concept Art",
+        "en": "Concept Art"
+      },
+      "images": [
+        {
+          "src": "../../assets/projects/ninas/concept-01.jpg",
+          "alt": {
+            "es": "Primer estudio conceptual del proyecto.",
+            "en": "First concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/ninas/concept-02.jpg",
+          "alt": {
+            "es": "Segundo estudio conceptual del proyecto.",
+            "en": "Second concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/ninas/concept-03.jpg",
+          "alt": {
+            "es": "Tercer estudio conceptual del proyecto.",
+            "en": "Third concept study for the project."
+          },
+          "span": "half"
+        },
+        {
+          "src": "../../assets/projects/ninas/concept-04.jpg",
+          "alt": {
+            "es": "Cuarto estudio conceptual del proyecto.",
+            "en": "Fourth concept study for the project."
+          },
+          "span": "half"
+        }
+      ]
+    }
+  ],
+  "featured": false,
+  "placeholder": false,
+  "order": 7
+}
