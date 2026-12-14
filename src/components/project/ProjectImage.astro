@@ -8,17 +8,27 @@ interface Props {
   image: ProjectImage;
   primary?: boolean;
   split?: boolean;
+  illustration?: boolean;
 }
 
-const { locale, image, primary = false, split = false } = Astro.props;
+const { locale, image, primary = false, split = false, illustration = false } = Astro.props;
 const alt = image.alt[locale];
 const span = getProjectImageSpan(image);
 const widths = [360, 640, 960, 1280].filter((width) => width < image.src.width).concat(image.src.width);
-const sizes = primary
-  ? (split ? '(min-width: 1440px) 825px, (min-width: 768px) 61vw, 94vw' : '(min-width: 1440px) 1320px, 94vw')
-  : (span === 'full' ? '(min-width: 1440px) 1320px, 94vw' : '(min-width: 1440px) 650px, (min-width: 640px) 46vw, 94vw');
+// Constrain the figure itself so the expand button stays on the artwork.
+const maxWidth = primary && illustration
+  ? Math.min(image.maxWidth ?? 800, Math.floor(680 * image.src.width / image.src.height))
+  : image.maxWidth ?? 1000;
+const sizes = primary && split
+  ? `(min-width: 768px) min(58vw, 630px, ${maxWidth}px), min(92vw, ${maxWidth}px)`
+  : !primary && span === 'half'
+    ? `(min-width: 640px) min(46vw, 500px, ${maxWidth}px), min(92vw, ${maxWidth}px)`
+    : `min(92vw, ${maxWidth}px)`;
 ---
-<figure class:list={['project-figure', { 'project-figure--full': span === 'full' }]}>
+<figure
+  class:list={['project-figure', { 'project-figure--full': span === 'full' }]}
+  style={{ '--image-max-width': `${maxWidth}px` }}
+>
   <a
     class="project-image-link"
     href={image.src.src}

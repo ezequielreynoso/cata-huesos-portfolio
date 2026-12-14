@@ -18,7 +18,7 @@ const firstShare = ratios.length === 2
   : undefined;
 const singleWidth = Math.max(340, Math.min(800, Math.round((ratios[0] ?? 1) * 460)));
 const columnSizes = (index: number) => {
-  if (!animationGrid) return '(min-width: 1440px) 425px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw';
+  if (!animationGrid) return '(min-width: 1480px) 440px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 86vw';
   if (firstShare) {
     const share = index === 0 ? firstShare : 1 - firstShare;
     return `(min-width: 1100px) ${Math.ceil(1000 * share)}px, (min-width: 640px) ${Math.ceil(92 * share)}vw, 94vw`;
@@ -29,7 +29,7 @@ const columnSizes = (index: number) => {
 ---
 <ul
   class:list={['project-grid', { 'project-grid--animation': animationGrid }]}
-  data-masonry={animationGrid ? undefined : true}
+  data-illustrations={animationGrid ? undefined : true}
   style={animationGrid ? {
     '--single-width': `${singleWidth}px`,
     '--animation-columns': firstShare ? `minmax(0, ${firstShare}fr) minmax(0, ${1 - firstShare}fr)` : undefined,
@@ -50,19 +50,4 @@ const columnSizes = (index: number) => {
   ))}
 </ul>
 
-<script>
-  for (const grid of document.querySelectorAll<HTMLElement>('[data-masonry]')) {
-    const items = Array.from(grid.querySelectorAll<HTMLElement>(':scope > li'));
-    const update = () => {
-      const spans = items.map((item) => Math.ceil(item.getBoundingClientRect().height));
-      items.forEach((item, index) => item.style.setProperty('--masonry-span', String(spans[index])));
-      grid.dataset.masonry = 'active';
-    };
-
-    if ('ResizeObserver' in window && items.length) {
-      update();
-      const observer = new ResizeObserver(update);
-      items.forEach((item) => observer.observe(item));
-    }
-  }
-</script>
+<script src="../scripts/illustration-carousel.ts"></script>

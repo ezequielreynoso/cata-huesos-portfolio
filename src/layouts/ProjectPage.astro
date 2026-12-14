@@ -40,7 +40,7 @@ const hasImages = !leadVideo || project.gallery?.length || project.process?.some
       <div class="project-media">
         {leadVideo
           ? <ProjectVideo {locale} {title} video={leadVideo} />
-          : <ProjectImage {locale} image={heroImage} primary {split} />}
+          : <ProjectImage {locale} image={heroImage} primary {split} illustration={project.category === 'illustration'} />}
       </div>
       <div class="project-information">
         {layout === 'video' && !leadVideo && <p class="project-video-status">{t.videoPending}</p>}

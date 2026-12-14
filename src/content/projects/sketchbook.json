@@ -12,7 +12,7 @@
   "year": 2025,
   "layout": "single",
   "cover": {
-    "src": "../../assets/projects/sketchbook/portada.jpg",
+    "src": "../../assets/projects/sketchbook/portada.png",
     "alt": {
       "es": "Un personaje.",
       "en": "A character."
@@ -44,7 +44,7 @@
     "span": "full"
   },
   {
-    "src": "../../assets/projects/vampiro/dibujo4.jpg",
+    "src": "../../assets/projects/sketchbook/dibujo4.jpg",
     "alt": {
       "es": "Cuarta imagen de la serie.",
       "en": "Fourth image of the series."

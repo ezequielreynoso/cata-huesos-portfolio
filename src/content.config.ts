@@ -23,6 +23,7 @@ const projects = defineCollection({
       src: image(),
       alt: localized,
       caption: localized.optional(),
+      maxWidth: z.number().int().positive().optional(),
       span: z.enum(['half', 'full']).optional(),
     });
 

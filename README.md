@@ -59,6 +59,7 @@ Consulta la [guía de gestión de contenido](docs/gestion-de-contenido.md) para 
 | `gallery` | Portada amplia, ficha breve e imágenes adicionales. Usa `gallery` para añadir ilustraciones, bocetos o fotogramas. |
 | `video` | Video como pieza principal. Mientras falte el video, muestra la portada y el estado pendiente. Puede incluir `gallery` y `process`. |
 
+- En las fichas, `maxWidth` limita el ancho de cada imagen en píxeles (entero positivo). Para la ilustración principal se usa `heroImage` o, si falta, `cover`. El máximo predeterminado es 800 px de ancho y se mantiene el límite de 680 px de alto. Las tarjetas y el visor conservan su tamaño independiente.
 - Cada imagen de `gallery` o `process[].images` usa `src`, `alt` bilingüe, `caption` bilingüe opcional y `span` opcional (`"half"` o `"full"`). Las imágenes con relación ancho/alto de al menos 1.6 ocupan ambas columnas por defecto. Las demás se muestran en pares donde hay espacio.
 - Una entrada de `process` acepta `title` y `description` bilingües, además de `images`. Incluye una descripción, imágenes o ambas.
 - Para Vimeo usa `video.url` con la URL oficial y, si hace falta, `video.width` y `video.height` para cambiar la proporción inicial de 16:9. Los proyectos con MP4 local siguen usando `video.src` en `public/` y `video.captions` con rutas a subtítulos por idioma.
