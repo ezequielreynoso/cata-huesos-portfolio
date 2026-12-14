@@ -13,24 +13,20 @@
   "year": 2026,
   "layout": "single",
   "cover": {
-    "src": "../../assets/projects/rebelate/portada.png",
+    "src": "../../assets/projects/rebelate/poster.png",
     "alt": {
       "es": "Dos chicas en una marcha.",
       "en": "Two girls at a protest."
     }
   },
-  "process": [
+  "gallery": [
     {
-      "title": {
-        "es": "Póster",
-        "en": "Poster"
-      },
       "images": [
         {
-          "src": "../../assets/projects/rebelate/poster.png",
+          "src": "../../assets/projects/rebelate/portada.png",
           "alt": {
-            "es": "Póster finalizado.",
-            "en": "Final poster."
+            "es": "Ilustración finalizada.",
+            "en": "Finalized illustration."
           },
           "span": "half"
         }
@@ -54,7 +50,7 @@
     }
   ],
   "featured": true,
-  "featuredVariant": "wide",
+  "featuredVariant": "narrow",
   "placeholder": false,
   "order": 2
 }

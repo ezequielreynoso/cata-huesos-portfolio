@@ -25,7 +25,8 @@
       "es": "Primera imagen de la serie.",
       "en": "First image of the series."
     },
-    "span": "full"
+    "span": "full",
+    "maxWidth": 720
   },
   {
     "src": "../../assets/projects/sketchbook/dibujo2.png",
@@ -33,7 +34,8 @@
       "es": "Segunda imagen de la serie.",
       "en": "Second image of the series."
     },
-    "span": "full"
+    "span": "full",
+    "maxWidth": 720
   },
   {
     "src": "../../assets/projects/sketchbook/dibujo3.png",
@@ -41,7 +43,8 @@
       "es": "Tercera imagen de la serie.",
       "en": "Third image of the series."
     },
-    "span": "full"
+    "span": "full",
+    "maxWidth": 720
   },
   {
     "src": "../../assets/projects/sketchbook/dibujo4.jpg",
@@ -49,7 +52,8 @@
       "es": "Cuarta imagen de la serie.",
       "en": "Fourth image of the series."
     },
-    "span": "full"
+    "span": "full",
+    "maxWidth": 720
   }
   
 ],

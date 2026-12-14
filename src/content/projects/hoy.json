@@ -12,15 +12,15 @@
   "year": 2020,
   "layout": "single",
   "cover": {
-    "src": "../../assets/projects/hoy/portada.jpg",
+    "src": "../../assets/projects/hoy/imagen01.jpg",
     "alt": {
-      "es": "Una de las viñetas.",
-      "en": "One of the panels."
+      "es": "Ilustración completa.",
+      "en": "Full ilustration."
     }
   },
   "gallery": [
   {
-    "src": "../../assets/projects/hoy/imagen1.jpg",
+    "src": "../../assets/projects/hoy/proyecto01.jpg",
     "alt": {
       "es": "Primera imagen de la serie.",
       "en": "First image of the series."
