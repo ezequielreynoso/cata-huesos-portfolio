@@ -337,15 +337,9 @@ span.icon-link { color: inherit; }
   margin: 0 auto clamp(0.65rem, 1.4vw, 1.1rem);
 }
 
-.featured-links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: clamp(1.5rem, 4vw, 3.5rem);
-  justify-content: center;
-  margin-block: 0.9rem clamp(1.4rem, 3vw, 2.5rem);
+.home > .reel {
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
 }
-
-.featured-links a { min-height: 44px; }
 
 .illustrations-heading {
   display: flex;

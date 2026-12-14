@@ -20,7 +20,7 @@
   }
     },
     "homeCover": {
-    "src": "../../assets/projects/contodoestepanico/portada-01.jpg",
+    "src": "../../assets/projects/contodoestepanico/poster.jpg",
     "alt": {
         "es": "Portada del cortometraje Con todo este pánico, Atte.",
         "en": "Cover artwork for With All This Panic."
@@ -236,7 +236,7 @@
     }
   ],
   "featured": true,
-  "featuredVariant": "wide",
+  "featuredVariant": "narrow",
   "placeholder": false,
   "order": 4
 }
