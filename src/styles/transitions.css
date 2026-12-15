@@ -1,0 +1,51 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --page-duration: 250ms;
+    --artwork-duration: 350ms;
+    --page-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .site-header { view-transition-name: site-header; }
+
+  ::view-transition { background: var(--color-cream); }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--artwork-duration);
+    animation-timing-function: var(--page-easing);
+  }
+
+  /* Fit both snapshots without stretching cropped carousel covers. */
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  ::view-transition-group(root) { animation-duration: var(--page-duration); }
+  ::view-transition-image-pair(root) { isolation: isolate; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: plus-lighter;
+    animation: page-out var(--page-duration) var(--page-easing) both;
+  }
+
+  ::view-transition-new(root) { animation-name: page-in; }
+
+  /* An off-screen card may have no counterpart on the other page. */
+  ::view-transition-old(*):only-child,
+  ::view-transition-new(*):only-child { animation-duration: var(--page-duration); }
+
+  /* Keep the sticky header above the artwork, including on history traversal. */
+  ::view-transition-group(site-header) { z-index: 1; animation: none; }
+  ::view-transition-old(site-header) { display: none; }
+  ::view-transition-new(site-header) { animation: none; mix-blend-mode: normal; }
+}
+
+@keyframes page-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}

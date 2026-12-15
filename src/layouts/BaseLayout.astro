@@ -2,6 +2,7 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/fraunces';
 import '../styles/global.css';
+import PageTransitions from '../components/PageTransitions.astro';
 import Header from '../components/Header.astro';
 import BackToTop from "../components/BackToTop.astro";
 import Footer from '../components/Footer.astro';
@@ -34,6 +35,7 @@ const urlFor = (language: Locale) => {
     {Astro.site && <link rel="canonical" href={urlFor(locale)} />}
     {locales.map((language) => <link rel="alternate" hreflang={language} href={urlFor(language)} />)}
     <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
+    <PageTransitions {page} />
   </head>
   <body>
     <a id="inicio" class="skip-link" href="#contenido">{copy[locale].skip}</a>
