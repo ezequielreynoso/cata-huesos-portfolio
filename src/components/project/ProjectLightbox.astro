@@ -53,6 +53,8 @@ const t = copy[locale];
 </style>
 
 <script>
+  import { lightboxImages } from '../../scripts/lightbox-images';
+
   const dialog = document.querySelector<HTMLDialogElement>('[data-project-lightbox]');
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-project-zoom]'));
   const preview = dialog?.querySelector<HTMLImageElement>('[data-lightbox-preview]');
@@ -62,9 +64,11 @@ const t = copy[locale];
   const stage = dialog?.querySelector<HTMLElement>('.lightbox-stage');
   const zoom = dialog?.querySelector<HTMLButtonElement>('[data-zoom-in]');
   const previousPreview = stage?.querySelector<HTMLImageElement>('[data-lightbox-neighbor="previous"]');
-  const nextPreview = stage?.querySelector<HTMLImageElement>('[data-lightbox-neighbor="next"]');
+  const nextPreview = links.length === 2 ? previousPreview : stage?.querySelector<HTMLImageElement>('[data-lightbox-neighbor="next"]');
 
   if (dialog && stage && zoom && preview && previousPreview && nextPreview && counter && controls && links.length && typeof dialog.showModal === 'function') {
+    const images = lightboxImages(links, preview, previousPreview, nextPreview);
+    new ResizeObserver(images.schedule).observe(stage);
     let index = 0;
     let trigger: HTMLAnchorElement | undefined;
 
@@ -112,6 +116,7 @@ const t = copy[locale];
       dialog.toggleAttribute('data-zoomed', active);
       zoom.ariaLabel = (active ? zoom.dataset.zoomOut : zoom.dataset.zoomIn) ?? '';
       stage.tabIndex = active ? 0 : -1;
+      images.schedule();
     };
 
     const resetView = () => {
@@ -374,27 +379,8 @@ const t = copy[locale];
 
       index = (position + links.length) % links.length;
 
-      const link = links[index];
-
       resetView();
-
-      const image = link.querySelector('img')!;
-
-      preview.alt = image.alt;
-
-      const width = Number(image.getAttribute('width'));
-      const ratio = width / Number(image.getAttribute('height'));
-
-      preview.style.setProperty('--source-width', `${width}px`);
-      preview.style.setProperty('--image-ratio', String(ratio));
-
-      preview.src = link.href;
-
-      // Only preload the two adjacent full-size images, not the entire gallery.
-      if (links.length > 1) {
-        previousPreview.src = links[(index - 1 + links.length) % links.length].href;
-        nextPreview.src = links[(index + 1) % links.length].href;
-      }
+      images.show(index);
 
       if (links.length > 1) {
         counter.textContent = (dialog.dataset.position ?? '')
@@ -442,10 +428,10 @@ const t = copy[locale];
       const width = stage.clientWidth;
       dragOffset = Math.max(-width, Math.min(width, offset));
       preview.style.transform = `translateX(${dragOffset}px)`;
-      previousPreview.style.transform = `translateX(${dragOffset - width}px)`;
-      nextPreview.style.transform = `translateX(${dragOffset + width}px)`;
-      previousPreview.style.display = dragOffset > 0 ? 'block' : 'none';
-      nextPreview.style.display = dragOffset < 0 ? 'block' : 'none';
+      const neighbor = dragOffset > 0 ? previousPreview : nextPreview;
+      previousPreview.style.display = nextPreview.style.display = 'none';
+      neighbor.style.transform = `translateX(${dragOffset + (dragOffset > 0 ? -width : width)}px)`;
+      if (dragOffset) neighbor.style.display = 'block';
     };
 
     const settleSwipe = (position?: number) => {
@@ -491,8 +477,8 @@ const t = copy[locale];
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         trigger = link;
-        show(position);
         dialog.showModal();
+        show(position, false);
       });
     });
 
@@ -519,7 +505,9 @@ const t = copy[locale];
     });
 
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;
       resetView();
+      images.clear();
       previousPreview.removeAttribute('src');
       nextPreview.removeAttribute('src');
       trigger?.focus({ preventScroll: true });

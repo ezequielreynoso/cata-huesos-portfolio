@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { copy, type Locale } from '../../lib/i18n';
 import { getProjectImageSpan, type ProjectImage } from '../../lib/projects';
 
@@ -14,16 +14,33 @@ interface Props {
 const { locale, image, primary = false, split = false, illustration = false } = Astro.props;
 const alt = image.alt[locale];
 const span = getProjectImageSpan(image);
-const widths = [360, 640, 960, 1280].filter((width) => width < image.src.width).concat(image.src.width);
+const { width, height } = image.src;
+// Half-width images can still fill the shell below 640px. Keep the largest
+// zoom steps out of the browser's normal srcset, even at high DPR.
+const limit = Math.min(width, !primary && span === 'half' ? 1600 : 2048);
+// 512 covers a desktop half-column and 672 a typical 378px mobile slot at 1.75 DPR.
+const widths = (primary ? [360, 480, 672, 800, 960, 1280, 1600] : [360, 512, 672, 960, 1280, 1600])
+  .filter((step) => step < limit * 0.95)
+  .concat(limit);
+const detailLimit = Math.min(width, 4096);
+const detailWidths = [2048, 3072].filter((step) => step > limit && step < detailLimit * 0.8);
+if (detailLimit > limit * 1.05) detailWidths.push(detailLimit);
+const detail = detailWidths.length
+  ? await getImage({ src: image.src, widths: detailWidths, format: 'webp', quality: 85 })
+  : undefined;
+
 // Constrain the figure itself so the expand button stays on the artwork.
 const maxWidth = primary && illustration
   ? Math.min(image.maxWidth ?? 800, Math.floor(680 * image.src.width / image.src.height))
   : image.maxWidth ?? 1000;
+// Match .shell, the split lead (1.8fr / 1fr) and the two-column process grid.
+const shell = 'min(100vw - 2 * clamp(1rem, 4.17vw, 4.5rem), 1000px)';
+const full = `min(${shell}, ${maxWidth}px)`;
 const sizes = primary && split
-  ? `(min-width: 768px) min(58vw, 630px, ${maxWidth}px), min(92vw, ${maxWidth}px)`
+  ? `(min-width: 768px) min((${shell} - clamp(1.25rem, 3vw, 3rem)) * 1.8 / 2.8, ${maxWidth}px), ${full}`
   : !primary && span === 'half'
-    ? `(min-width: 640px) min(46vw, 500px, ${maxWidth}px), min(92vw, ${maxWidth}px)`
-    : `min(92vw, ${maxWidth}px)`;
+    ? `(min-width: 640px) min((${shell} - clamp(1rem, 1.7vw, 1.625rem)) / 2, ${maxWidth}px), ${full}`
+    : full;
 ---
 <figure
   class:list={['project-figure', { 'project-figure--full': span === 'full' }]}
@@ -34,15 +51,19 @@ const sizes = primary && split
     href={image.src.src}
     aria-label={`${copy[locale].zoomImage}: ${alt}`}
     data-project-zoom
+    data-source-width={width}
+    data-source-height={height}
+    data-detail-srcset={detail?.srcSet.attribute}
   >
     <Image
       src={image.src}
       {alt}
+      width={Math.min(width, 1280)}
       {widths}
       {sizes}
       format="webp"
       loading={primary ? 'eager' : 'lazy'}
-      fetchpriority={primary ? 'high' : undefined}
+      fetchpriority={primary ? 'high' : 'low'}
     />
     <span class="project-image-expand" aria-hidden="true"><span class="arrow-icon"></span></span>
   </a>
