@@ -19,7 +19,7 @@ function setupCarousel(grid: HTMLElement) {
       link.tabIndex = -1;
       link.addEventListener('mousedown', (event) => event.preventDefault());
       const image = clone.querySelector('img')!;
-      image.loading = 'lazy';
+      image.loading = 'eager';
       image.fetchPriority = 'auto';
       return clone;
     };

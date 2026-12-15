@@ -240,15 +240,6 @@ const t = copy[locale];
 
       resetView();
 
-      const resetView = () => {
-        stopTransition();
-        fingers.clear();
-        tapStart = undefined;
-        canSwipe = false;
-        setScale(1);
-        stage.scrollTo(0, 0);
-      };
-
       const image = link.querySelector('img')!;
 
       preview.alt = image.alt;

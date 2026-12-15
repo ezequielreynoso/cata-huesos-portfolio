@@ -58,7 +58,7 @@ const columnSizes = (index: number) => {
         {compact}
         showCategory={false}
         sizes={columnSizes(index)}
-        eager={index < 3}
+        eager={!animationGrid || index < 3}
         priority={index === 0}
       />
     </li>
