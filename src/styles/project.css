@@ -275,11 +275,14 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
 .lightbox-stage img {
   flex: none;
   margin: auto;
-  width: auto;
-  height: auto;
+  /* Keep the same geometry while the preview and zoom resources change. */
   --fit-width: min(96cqw, 1400px);
-  max-width: var(--fit-width);
-  max-height: 100%;
+  width: calc(var(--lightbox-scale, 1) * min(var(--fit-width), var(--source-width), 100cqh * var(--image-ratio)));
+  aspect-ratio: var(--image-ratio);
+  /* The gesture handler reads the new width synchronously, even with reduced motion. */
+  transition-property: none;
+  height: auto;
+  max-width: none;
 }
 
 [data-zoomed] .zoom-plus { display: none; }
@@ -291,9 +294,6 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
 }
 
 [data-zoomed] .lightbox-stage img {
-  width: calc(var(--lightbox-scale) * min(var(--fit-width), var(--source-width), 100cqh * var(--image-ratio)));
-  max-width: none;
-  max-height: none;
   cursor: grab;
   user-select: none;
 }
