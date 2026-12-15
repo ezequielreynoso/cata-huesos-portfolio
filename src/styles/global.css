@@ -801,20 +801,6 @@ span.icon-link { color: inherit; }
   }
 }
 
-.featured-swipe-hint {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .featured-swipe-hint {
-    display: block;
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--color-muted);
-    margin-block-start: 0.5rem;
-  }
-}
-
 html {
   scroll-padding-top: 100px;
 }
