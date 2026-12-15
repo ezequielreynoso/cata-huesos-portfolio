@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   validar:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Probar los gestos con Chromium y WebKit
         run: |
           npm install --prefix "$RUNNER_TEMP/visor" playwright@1.56.1
-          "$RUNNER_TEMP/visor/node_modules/.bin/playwright" install chromium webkit
+          "$RUNNER_TEMP/visor/node_modules/.bin/playwright" install --with-deps chromium webkit
           python3 -m http.server 4141 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 &
           cd "$RUNNER_TEMP/visor"
           node --input-type=module <<'JS'
@@ -31,7 +31,10 @@ jobs:
           for (const engine of [chromium, webkit]) {
             const browser = await engine.launch();
             const page = await browser.newPage({ viewport: { width: 390, height: 820 }, isMobile: true, hasTouch: true });
+            page.on('pageerror',error=>console.error(error));
+            await page.route('https://**',route=>route.abort());
             await page.goto('http://127.0.0.1:4141/proyecto/luciente/');
+            console.log(engine.name(), 'loaded');
             await page.locator('[data-project-zoom]').first().tap();
             const image = page.locator('[data-lightbox-preview]');
             await image.evaluate(i => i.decode());
@@ -42,18 +45,51 @@ jobs:
               const touch = (type, xs) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: xs.map((x,id) => ({ x, y: 390, id })) });
               await touch('touchStart', [150,230]);
               for (let i=1; i<=8; i++) await touch('touchMove', [150-6*i,230+6*i]);
-              await touch('touchEnd', []);
+              console.log('pinch',initial,await width());
               assert(await width()>1.8*initial);
+              for (let i=7; i>=0; i--) await touch('touchMove', [150-6*i,230+6*i]);
+              await touch('touchEnd', []);
+              assert(Math.abs(await width()-initial)<2);
+              await touch('touchStart', [170,210]);
+              for (let i=1; i<=8; i++) await touch('touchMove', [170-10*i,210+10*i]);
+              await touch('touchEnd', []);
+              console.log('clamped',await width()/initial);
+              assert(Math.abs(await width()-initial*4)<2);
+              const scroll = () => page.locator('.lightbox-stage').evaluate(s=>s.scrollLeft);
+              const left = await scroll();
+              await touch('touchStart', [250]);
+              for(let x=240;x>=130;x-=10) await touch('touchMove',[x]);
+              await touch('touchEnd', []);
+              assert(await scroll()>left);
+              console.log('drag OK');
               assert.equal(await page.evaluate(()=>visualViewport.scale),1);
               await page.locator('[data-zoom-in]').tap();
               assert.equal(await width(),initial);
             }
             await page.locator('[data-zoom-in]').tap();
             assert(Math.abs(await width()-initial*2)<2);
+            console.log('magnifier OK');
             await page.keyboard.press('ArrowRight');
             assert.equal(await page.locator('[data-zoomed]').count(),0);
             await page.keyboard.press('Escape');
             await page.locator('dialog').waitFor({state:'hidden'});
+            await page.locator('[data-project-zoom]').first().tap();
+            await image.evaluate(i => i.decode());
+            assert(Math.abs(await width()-initial)<2);
+            await page.locator('.lightbox-close').tap();
+            await page.locator('dialog').waitFor({state:'hidden'});
+            const desktop = await browser.newPage({viewport:{width:1280,height:820}});
+            await desktop.goto('http://127.0.0.1:4141/proyecto/luciente/');
+            await desktop.locator('[data-project-zoom]').first().click();
+            await desktop.locator('dialog img').evaluate(i=>i.decode());
+            await desktop.locator('[data-zoom-in]').click();
+            const stage=desktop.locator('.lightbox-stage');
+            const x0=await stage.evaluate(s=>s.scrollLeft);
+            await desktop.mouse.move(650,360);
+            await desktop.mouse.down();
+            await desktop.mouse.move(550,300,{steps:8});
+            await desktop.mouse.up();
+            assert(await stage.evaluate(s=>s.scrollLeft)>x0);
             console.log(engine.name(), 'OK');
             await browser.close();
           }
