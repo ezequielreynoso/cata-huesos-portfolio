@@ -21,7 +21,7 @@
   --portfolio-radius: 8px;
   --cover-height-ratio: 1.417; /* Luciente: 3708 / 2617 */
   --mobile-cover-height: clamp(250px, 92vw, 420px);
-  --carousel-card-width: 86%;
+  --carousel-card-width: 86%; /* Ajustar tamaño de las imagenes del carrusel */
   --carousel-gap: 8px;
   --gallery-row-gap: 24;
   --motion-brief: 150ms;
@@ -688,7 +688,7 @@ span.icon-link { color: inherit; }
   justify-self: center;
 }
 
-.brand-logo { /*logo*/
+.brand-logo { /* Ajustar logo*/
   display: block;
   width: 220px;
   height: auto;

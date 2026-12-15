@@ -1,8 +1,8 @@
 {
   "slug": "sketchbook",
   "title": {
-    "es": "Mi sketchbook.",
-    "en": "My sketchbook."
+    "es": "Mi sketchbook",
+    "en": "My sketchbook"
   },
   "description": {
     "es": "Ilustraciones de mi sketchbook.",
@@ -60,5 +60,5 @@
   "featured": true,
   "featuredVariant": "narrow",
   "placeholder": false,
-  "order": 6
+  "order": 5
 }
