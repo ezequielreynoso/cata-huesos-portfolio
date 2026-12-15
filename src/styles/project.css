@@ -425,3 +425,22 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
   }
 }
 
+.lightbox-button {
+  border-color: var(--color-cream);
+}
+
+.lightbox-button:hover {
+  background: color-mix(
+    in srgb,
+    var(--color-burgundy) 85%,
+    var(--color-cream)
+  );
+}
+
+/* Ocultar el icono de ampliación en dispositivos táctiles */
+
+@media (hover: none) and (pointer: coarse) {
+  .project-image-expand {
+    display: none;
+  }
+}

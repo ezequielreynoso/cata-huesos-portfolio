@@ -3,12 +3,16 @@
 @theme {
   --color-cream: #f8f3e9;
   --color-sand: #eadcc9;
-  --color-terracotta: #b96e53;
+  --color-burgundy: #390f24;
+
+  --color-chocolate: #390f24;
+  --color-muted: #390f24;
+  --color-accent: #390f24;
+  --color-terracotta: #390f24;
+
   --color-olive: #838b70;
-  --color-chocolate: #342b26;
-  --color-muted: #6c5c51;
-  --color-accent: #a34d35;
   --color-rule: #dbcec0;
+
   --font-serif: "Fraunces Variable", Georgia, serif;
   --font-sans: "DM Sans Variable", system-ui, sans-serif;
 }
@@ -469,9 +473,24 @@ span.icon-link { color: inherit; }
     scroll-snap-align: none;
   }
 
-  [data-illustrations] .project-card-media {
-    aspect-ratio: 1 / var(--cover-height-ratio);
-  }
+  
+.project-grid[data-illustrations] .project-card-media {
+  position: relative;
+  height: auto;
+  aspect-ratio: var(--illustrations-mobile-ratio);
+  overflow: hidden;
+  border-radius: var(--portfolio-radius);
+}
+
+.project-grid[data-illustrations] .project-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 }
 
 .project-item { align-self: start; }
@@ -859,4 +878,19 @@ html {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Animación del logo */
+
+@media (hover: hover) and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+  .wordmark .brand-logo {
+    transition: transform 250ms ease;
+    transform-origin: center;
+  }
+
+  .wordmark:hover .brand-logo {
+    transform: scale(1.06);
+  }
 }

@@ -56,6 +56,7 @@ const t = copy[locale];
     const fingers = new Map<number, PointerEvent>();
     let tapStart: PointerEvent | undefined;
     let suppressClick = false;
+    let canSwipe = false;
 
     const setScale = (value: number) => {
       scale = value <= 1.00001 ? 1 : Math.min(4, value);
@@ -69,6 +70,7 @@ const t = copy[locale];
     const resetView = () => {
       fingers.clear();
       tapStart = undefined;
+      canSwipe = false;
       setScale(1);
       stage.scrollTo(0, 0);
     };
@@ -87,16 +89,33 @@ const t = copy[locale];
       dialog.addEventListener(type, (event) => event.preventDefault(), { passive: false });
     }
 
+    
     dialog.addEventListener('pointerdown', (event) => {
       if (!fingers.size) suppressClick = false;
       if (event.pointerType !== 'touch') return;
-      if (event.target instanceof Element && !event.target.hasPointerCapture(event.pointerId)) {
+
+      if (
+        event.target instanceof Element &&
+        !event.target.hasPointerCapture(event.pointerId)
+      ) {
         event.target.setPointerCapture(event.pointerId);
       }
-      if (!fingers.size) tapStart = event;
-      else suppressClick = true;
+
+      if (!fingers.size) {
+        tapStart = event;
+
+        canSwipe =
+          scale === 1 &&
+          event.target instanceof Node &&
+          stage.contains(event.target);
+      } else {
+        suppressClick = true;
+        canSwipe = false;
+      }
+
       fingers.set(event.pointerId, event);
     });
+
 
     const distance = (a: PointerEvent, b: PointerEvent) =>
       Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
@@ -134,11 +153,41 @@ const t = copy[locale];
       );
     });
 
+    
     const endPointer = (event: PointerEvent) => {
       if (!fingers.delete(event.pointerId)) return;
-      if (event.type !== 'pointerup') suppressClick = true;
-      if (!fingers.size) tapStart = undefined;
+
+      if (event.type !== 'pointerup') {
+        suppressClick = true;
+        canSwipe = false;
+      }
+
+      if (!fingers.size) {
+        if (
+          event.type === 'pointerup' &&
+          canSwipe &&
+          tapStart &&
+          scale === 1 &&
+          links.length > 1
+        ) {
+          const deltaX = event.clientX - tapStart.clientX;
+          const deltaY = event.clientY - tapStart.clientY;
+
+          if (
+            Math.abs(deltaX) > 50 &&
+            Math.abs(deltaX) > Math.abs(deltaY) * 1.5
+          ) {
+            suppressClick = true;
+
+            show(index + (deltaX < 0 ? 1 : -1));
+          }
+        }
+
+        tapStart = undefined;
+        canSwipe = false;
+      }
     };
+
     dialog.addEventListener('pointerup', endPointer);
     dialog.addEventListener('pointercancel', endPointer);
     dialog.addEventListener('lostpointercapture', endPointer);
