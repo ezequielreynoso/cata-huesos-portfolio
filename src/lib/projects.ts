@@ -4,8 +4,7 @@ import { copy, pageUrl, type Locale } from './i18n';
 export type Project = CollectionEntry<'projects'>;
 export type ProjectImage = Project['data']['cover'];
 export type ProjectCategory = Project['data']['category'];
-export type ProjectNeighbor = Pick<Project['data'], 'title' | 'slug'>;
-
+export type ProjectNeighbor = Pick<Project['data'], 'title' | 'slug' | 'cover'>;
 export function getProjectImageSpan({ src, span }: ProjectImage) {
   return span ?? (src.width / src.height >= 1.6 ? 'full' : 'half');
 }
@@ -33,14 +32,22 @@ export async function getProjectPaths() {
   const groups = Map.groupBy(await getProjects(), ({ data }) => data.category);
 
   return Array.from(groups.values()).flatMap((projects) => {
-    const neighbors = projects.map(({ data: { slug, title } }) => ({ slug, title }));
-
+    const neighbors = projects.map(({ data: { slug, title, cover } }) => ({
+      slug,
+      title,
+      cover
+    }));
     return projects.map((project, index) => ({
       params: { slug: project.data.slug },
       props: {
         project,
-        previous: neighbors[index - 1],
-        next: neighbors[index + 1],
+        previous: neighbors.length > 1
+          ? neighbors[(index - 1 + neighbors.length) % neighbors.length]
+          : undefined,
+
+        next: neighbors.length > 1
+          ? neighbors[(index + 1) % neighbors.length]
+          : undefined
       },
     }));
   });

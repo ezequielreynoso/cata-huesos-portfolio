@@ -28,10 +28,60 @@ function setupCarousel(grid: HTMLElement) {
     grid.prepend(...before);
     grid.append(...after);
 
+    // Indicadores de posición del carrusel
+    const indicators = document.createElement('div');
+
+    indicators.className = 'carousel-indicators';
+    indicators.setAttribute('role', 'group');
+
+    const spanish = document.documentElement.lang.startsWith('es');
+
+    indicators.setAttribute(
+      'aria-label',
+      spanish ? 'Posición del carrusel' : 'Carousel position'
+    );
+
+    const dots = cards.map((card, index) => {
+      const dot = document.createElement('button');
+
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+
+      const title = card.querySelector('h2')?.textContent?.trim();
+
+      dot.setAttribute(
+        'aria-label',
+        `${spanish ? 'Ir al proyecto' : 'Go to project'} ${index + 1}${title ? `: ${title}` : ''}`
+      );
+
+      indicators.append(dot);
+
+      return dot;
+    });
+
+    grid.insertAdjacentElement('afterend', indicators);
+
+    const updateIndicators = () => {
+      dots.forEach((dot, index) => {
+        if (index === current) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
+      });
+    };
+
     const center = () => {
+      updateIndicators();
+
       const card = cards[current].getBoundingClientRect();
       const frame = grid.getBoundingClientRect();
-      grid.scrollTo({ left: grid.scrollLeft + card.left - frame.left + (card.width - frame.width) / 2, behavior: 'instant' });
+
+      grid.scrollTo({
+        left: grid.scrollLeft + card.left - frame.left
+          + (card.width - frame.width) / 2,
+        behavior: 'instant'
+      });
     };
 
     // Let native touch scrolling and snap finish before swapping a copy for its twin.
@@ -41,12 +91,25 @@ function setupCarousel(grid: HTMLElement) {
       if (!step) return;
       const midpoint = grid.getBoundingClientRect().left + grid.clientWidth / 2;
       const index = Math.round((midpoint - start.left - start.width / 2) / step);
+      
       current = (index + cards.length) % cards.length;
+
+      updateIndicators();
+
       if (index !== current) center();
+
     };
 
     const listeners = new AbortController();
     const { signal } = listeners;
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        current = index;
+        center();
+      }, { signal });
+    });
+
     let timeout: number;
     if ('onscrollend' in HTMLElement.prototype) {
       grid.addEventListener('scrollend', settle, { signal });
@@ -83,6 +146,7 @@ function setupCarousel(grid: HTMLElement) {
       listeners.abort();
       window.clearTimeout(timeout);
       [...before, ...after].forEach((node) => node.remove());
+      indicators.remove();
     };
   }
 

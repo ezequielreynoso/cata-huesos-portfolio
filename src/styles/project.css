@@ -336,3 +336,53 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
 @media (max-width: 639px) {
   .lightbox-stage img { --fit-width: 100cqw; }
 }
+
+
+/* Miniaturas de navegación entre proyectos */
+
+.project-neighbor-image {
+  display: block;
+  width: 140px;
+  height: 105px;
+  object-fit: contain;
+  border-radius: var(--portfolio-radius);
+  margin-block-end: 0.4rem;
+  transition: opacity var(--motion-brief) ease;
+}
+
+.project-neighbor:hover .project-neighbor-image {
+  opacity: 0.85;
+}
+
+@media (min-width: 640px) {
+  .project-navigation {
+    align-items: start;
+  }
+
+  .project-navigation-index {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .project-neighbor--previous,
+  .project-neighbor--next {
+    grid-row: 1;
+  }
+
+  .project-neighbor--previous .project-neighbor-image {
+    object-position: left center;
+  }
+
+  .project-neighbor--next .project-neighbor-image {
+    object-position: right center;
+  }
+}
+
+@media (width < 640px) {
+  .project-neighbor-image {
+    width: 110px;
+    height: 85px;
+    object-position: left center;
+  }
+}

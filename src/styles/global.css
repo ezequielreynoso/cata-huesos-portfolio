@@ -81,7 +81,14 @@ h1 > span { color: var(--color-terracotta); }
   text-transform: uppercase;
 }
 
-.site-header { border-bottom: 1px solid var(--color-rule); }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+  background: var(--color-cream);
+  border-bottom: 1px solid var(--color-rule);
+}
 
 .header-inner { /*navbar*/
   position: relative;
@@ -229,7 +236,6 @@ span.icon-link { color: inherit; }
 .menu-socials { display: none; }
 
 @media (width < 80rem) {
-  .site-header { position: relative; z-index: 3; }
   .header-inner { height: clamp(66px, 8vw, 85px); }
   .header-inner > .wordmark { width: clamp(180px, 20vw, 220px); }
   .header-navigation { display: none; }
@@ -807,4 +813,59 @@ span.icon-link { color: inherit; }
     color: var(--color-muted);
     margin-block-start: 0.5rem;
   }
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
+
+/* Indicadores de los carruseles móviles */
+
+.carousel-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  margin-block: 0.4rem;
+}
+
+.carousel-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-dot::before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-muted);
+  opacity: 0.35;
+
+  transition:
+    width var(--motion-brief) ease,
+    opacity var(--motion-brief) ease,
+    background-color var(--motion-brief) ease;
+}
+
+.carousel-dot[aria-current="true"]::before {
+  width: 16px;
+  background: var(--color-chocolate);
+  opacity: 1;
+}
+
+.carousel-dot:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
 }

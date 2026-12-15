@@ -1,4 +1,6 @@
+
 ---
+import { Image } from 'astro:assets';
 import { copy, pageUrl, type Locale } from '../../lib/i18n';
 import type { getProjectNavigation, ProjectNeighbor } from '../../lib/projects';
 
@@ -12,18 +14,61 @@ interface Props {
 const { locale, navigation, previous, next } = Astro.props;
 const t = copy[locale];
 ---
+
 <nav class="project-navigation" aria-label={t.projectNavigation}>
+
   {previous && (
-    <a class="project-neighbor project-neighbor--previous" href={pageUrl(locale, 'project', previous.slug)}>
-      <span class="project-neighbor-direction"><span class="arrow-icon arrow-back" aria-hidden="true"></span> {navigation.previous}</span>
-      <span class="project-neighbor-title">{previous.title[locale]}</span>
+    <a
+      class="project-neighbor project-neighbor--previous"
+      href={pageUrl(locale, 'project', previous.slug)}
+    >
+      <Image
+        class="project-neighbor-image"
+        src={previous.cover.src}
+        alt=""
+        width={240}
+        format="webp"
+        loading="lazy"
+      />
+
+      <span class="project-neighbor-direction">
+        <span class="arrow-icon arrow-back" aria-hidden="true"></span>
+        {navigation.previous}
+      </span>
+
+      <span class="project-neighbor-title">
+        {previous.title[locale]}
+      </span>
     </a>
   )}
-  <a class="text-link project-navigation-index" href={navigation.href}>{navigation.back}</a>
+
+  <a class="text-link project-navigation-index" href={navigation.href}>
+    {navigation.back}
+  </a>
+
   {next && (
-    <a class="project-neighbor project-neighbor--next" href={pageUrl(locale, 'project', next.slug)}>
-      <span class="project-neighbor-direction">{navigation.next} <span class="arrow-icon arrow-forward" aria-hidden="true"></span></span>
-      <span class="project-neighbor-title">{next.title[locale]}</span>
+    <a
+      class="project-neighbor project-neighbor--next"
+      href={pageUrl(locale, 'project', next.slug)}
+    >
+      <Image
+        class="project-neighbor-image"
+        src={next.cover.src}
+        alt=""
+        width={240}
+        format="webp"
+        loading="lazy"
+      />
+
+      <span class="project-neighbor-direction">
+        {navigation.next}
+        <span class="arrow-icon arrow-forward" aria-hidden="true"></span>
+      </span>
+
+      <span class="project-neighbor-title">
+        {next.title[locale]}
+      </span>
     </a>
   )}
+
 </nav>
