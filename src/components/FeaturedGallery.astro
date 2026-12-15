@@ -29,10 +29,20 @@ const cards = projects.map(({ data }) => {
     sizes
   };
 });
+
+const referenceRatio =
+  cards.find(({ data }) => data.slug === 'luciente')?.ratio
+  ?? cards[0]?.ratio
+  ?? 1;
 ---
 
-<ul class="featured-gallery" role="list" data-featured-carousel>
-  {cards.map(({ data, ratio, variant, sizes }, index) => (
+<ul
+  class="featured-gallery"
+  role="list"
+  data-featured-carousel
+  style={{ '--featured-mobile-ratio': referenceRatio }}
+>  
+    {cards.map(({ data, ratio, variant, sizes }, index) => (
 
     <li style={{ '--cover-ratio': ratio }} class:list={[
       'featured-item',
