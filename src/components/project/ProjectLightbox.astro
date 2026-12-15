@@ -52,19 +52,104 @@ const t = copy[locale];
     let index = 0;
     let trigger: HTMLAnchorElement | undefined;
 
-    const setZoom = (active: boolean) => {
+    let scale = 1;
+    const fingers = new Map<number, PointerEvent>();
+    let tapStart: PointerEvent | undefined;
+    let suppressClick = false;
+
+    const setScale = (value: number) => {
+      scale = value <= 1.00001 ? 1 : Math.min(4, value);
+      const active = scale > 1;
+      preview.style.setProperty('--lightbox-scale', String(scale));
       dialog.toggleAttribute('data-zoomed', active);
       zoom.ariaLabel = (active ? zoom.dataset.zoomOut : zoom.dataset.zoomIn) ?? '';
       stage.tabIndex = active ? 0 : -1;
-      stage.scrollTo({
-        left: active ? (stage.scrollWidth - stage.clientWidth) / 2 : 0,
-        top: active ? (stage.scrollHeight - stage.clientHeight) / 2 : 0,
-      });
     };
 
-    zoom.addEventListener('click', () => setZoom(!dialog.hasAttribute('data-zoomed')));
+    const resetView = () => {
+      fingers.clear();
+      tapStart = undefined;
+      setScale(1);
+      stage.scrollTo(0, 0);
+    };
 
-    // Touch and trackpads use native scrolling. Add drag for the primary mouse button.
+    zoom.addEventListener('click', () => {
+      if (scale > 1) {
+        resetView();
+        return;
+      }
+      setScale(2);
+      stage.scrollTo((stage.scrollWidth - stage.clientWidth) / 2, (stage.scrollHeight - stage.clientHeight) / 2);
+    });
+
+    // Safari also sends proprietary gesture events during a pinch.
+    for (const type of ['gesturestart', 'gesturechange']) {
+      dialog.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+    }
+
+    dialog.addEventListener('pointerdown', (event) => {
+      if (!fingers.size) suppressClick = false;
+      if (event.pointerType !== 'touch') return;
+      if (event.target instanceof Element && !event.target.hasPointerCapture(event.pointerId)) {
+        event.target.setPointerCapture(event.pointerId);
+      }
+      if (!fingers.size) tapStart = event;
+      else suppressClick = true;
+      fingers.set(event.pointerId, event);
+    });
+
+    const distance = (a: PointerEvent, b: PointerEvent) =>
+      Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+
+    dialog.addEventListener('pointermove', (event) => {
+      const previous = fingers.get(event.pointerId);
+      if (!previous) return;
+      fingers.set(event.pointerId, event);
+
+      if (fingers.size === 1) {
+        if (tapStart && distance(tapStart, event) > 6) suppressClick = true;
+        if (scale > 1 && suppressClick) {
+          stage.scrollBy(previous.clientX - event.clientX, previous.clientY - event.clientY);
+        }
+        return;
+      }
+      if (fingers.size !== 2) return;
+
+      // Only one pointer changes per event. Keep the image point under
+      // the old midpoint beneath the new one, even when both fingers pan.
+      const [first, second] = fingers.values();
+      const other = first.pointerId === event.pointerId ? second : first;
+      const span = distance(previous, other);
+      if (span < 1) return;
+      const image = preview.getBoundingClientRect();
+      const frame = stage.getBoundingClientRect();
+      const x = (previous.clientX + other.clientX) / 2 - image.left;
+      const y = (previous.clientY + other.clientY) / 2 - image.top;
+      const oldScale = scale;
+      setScale(scale * distance(event, other) / span);
+      // Native scrolling clamps each axis and preserves keyboard navigation.
+      stage.scrollTo(
+        x * scale / oldScale + frame.left - (event.clientX + other.clientX) / 2,
+        y * scale / oldScale + frame.top - (event.clientY + other.clientY) / 2,
+      );
+    });
+
+    const endPointer = (event: PointerEvent) => {
+      if (!fingers.delete(event.pointerId)) return;
+      if (event.type !== 'pointerup') suppressClick = true;
+      if (!fingers.size) tapStart = undefined;
+    };
+    dialog.addEventListener('pointerup', endPointer);
+    dialog.addEventListener('pointercancel', endPointer);
+    dialog.addEventListener('lostpointercapture', endPointer);
+
+    // A pinch can synthesize a click on the backdrop or a toolbar button.
+    dialog.addEventListener('click', (event) => {
+      if (!suppressClick || event.detail === 0) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+
     let startX = 0;
     let startY = 0;
     preview.addEventListener('pointerdown', (event) => {
@@ -82,10 +167,12 @@ const t = copy[locale];
     const show = (position: number) => {
       index = (position + links.length) % links.length;
       const link = links[index];
-      setZoom(false);
+      resetView();
       const image = link.querySelector('img')!;
       preview.alt = image.alt;
-      const ratio = Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+      const width = Number(image.getAttribute('width'));
+      const ratio = width / Number(image.getAttribute('height'));
+      preview.style.setProperty('--source-width', `${width}px`);
       preview.style.setProperty('--image-ratio', String(ratio));
       preview.src = link.href;
 
@@ -129,7 +216,7 @@ const t = copy[locale];
     });
 
     dialog.addEventListener('close', () => {
-      setZoom(false);
+      resetView();
       trigger?.focus({ preventScroll: true });
       trigger = undefined;
     });
