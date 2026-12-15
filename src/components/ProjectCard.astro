@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { copy, pageUrl, type Locale } from '../lib/i18n';
 import { artworkTransition, type Project } from '../lib/projects';
 
@@ -7,6 +7,7 @@ interface Props {
   locale: Locale;
   project: Project['data'];
   sizes: string;
+  carousel?: { index: number; count: number; breakpoint: number };
   eager?: boolean;
   priority?: boolean;
   featured?: boolean;
@@ -14,7 +15,7 @@ interface Props {
   showCategory?: boolean;
 }
 
-const { locale, project, sizes, eager = false, priority = false, featured = false, compact = featured, showCategory = !featured } = Astro.props;
+const { locale, project, sizes, carousel, eager = false, priority = false, featured = false, compact = featured, showCategory = !featured } = Astro.props;
 const t = copy[locale];
 const cover = featured
   ? (project.homeCover ?? project.cover)
@@ -29,7 +30,16 @@ const hasVideo = !featured && project.category === 'animation'
   && Boolean(previewVideo || project.video);
 const maxWidth = Math.min(source.width, 1600);
 
-const widths = [400, 650, 900, 1200]
+// Let the browser select the regular WebP immediately on desktop and without JS.
+// On mobile the last card peeks in from the left, so give it a light first pass.
+const deferred = carousel && carousel.index > 1;
+const edge = deferred && carousel.index === carousel.count - 1
+  ? await getImage({ src: source, width: Math.min(400, source.width), format: 'webp' })
+  : undefined;
+const Cover = deferred ? 'picture' : Fragment;
+const widths = (carousel
+  ? [400, 480, 560, 650, 768, 900, 1024, 1200, 1400]
+  : [400, 650, 900, 1200])
   .filter((width) => width < maxWidth)
   .concat(maxWidth);
 ---
@@ -39,17 +49,25 @@ const widths = [400, 650, 900, 1200]
     data-preview-src={previewVideo}
     {...artworkTransition(project, locale, featured ? 'home' : 'illustrations')}
   >
-    <Image
-      class="project-cover"
-      src={source}
-      alt={cover.alt[locale]}
-      width={Math.min(source.width, 1200)}
-      {widths}
-      {sizes}
-      format="webp"
-      loading={eager ? 'eager' : 'lazy'}
-      fetchpriority={priority ? 'high' : undefined}
-    />
+    <Cover>
+      {deferred && (
+        <source
+          media={`(width < ${carousel.breakpoint}px) and (scripting: enabled)`}
+          srcset={edge?.src ?? "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E"}
+        />
+      )}
+      <Image
+        class="project-cover"
+        src={source}
+        alt={cover.alt[locale]}
+        width={Math.min(source.width, 1200)}
+        {widths}
+        {sizes}
+        format="webp"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    </Cover>
     {previewVideo && (
       <video class="project-preview" preload="none" muted loop playsinline aria-hidden="true" disablepictureinpicture></video>
     )}

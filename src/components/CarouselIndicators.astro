@@ -1,0 +1,28 @@
+---
+import type { Locale } from '../lib/i18n';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const spanish = locale === 'es';
+---
+{projects.length > 1 && (
+  <div
+    class="carousel-indicators"
+    role="group"
+    aria-label={spanish ? 'Posición del carrusel' : 'Carousel position'}
+  >
+    {projects.map(({ data }, index) => (
+      <button
+        type="button"
+        class="carousel-dot"
+        aria-label={`${spanish ? 'Ir al proyecto' : 'Go to project'} ${index + 1}: ${data.title[locale]}`}
+        aria-current={index === 0 ? 'true' : undefined}
+      ></button>
+    ))}
+  </div>
+)}

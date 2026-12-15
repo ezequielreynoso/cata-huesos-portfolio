@@ -496,6 +496,7 @@ span.icon-link { color: inherit; }
 .project-item { align-self: start; }
 .project-card { display: block; }
 .project-card-media { position: relative; }
+.project-card-media picture { display: contents; }
 .project-cover, .project-preview { border-radius: var(--portfolio-radius); }
 
 .project-preview {
@@ -832,8 +833,27 @@ html {
 
 /* Indicadores de los carruseles móviles */
 
+/* Match the centered snap position before circular copies are mounted. */
+@media (width < 768px) {
+  [data-featured-carousel] > li:first-child:not([aria-hidden]) {
+    margin-inline-start: calc((100% - var(--carousel-card-width)) / 2);
+  }
+  [data-featured-carousel] + .carousel-indicators { display: flex; }
+}
+
+@media (width < 640px) {
+  [data-illustrations] > li:first-child:not([aria-hidden]) {
+    margin-inline-start: calc((100% - var(--carousel-card-width)) / 2);
+  }
+  [data-illustrations] + .carousel-indicators { display: flex; }
+}
+
+@media (scripting: none) {
+  .carousel-indicators { display: none !important; }
+}
+
 .carousel-indicators {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
