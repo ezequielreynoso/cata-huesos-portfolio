@@ -57,6 +57,14 @@ const t = copy[locale];
     let tapStart: PointerEvent | undefined;
     let suppressClick = false;
     let canSwipe = false;
+    let imageTransition: Animation | undefined;
+    let transitionId = 0;
+
+    const stopTransition = () => {
+      transitionId++;
+      imageTransition?.cancel();
+      imageTransition = undefined;
+    };
 
     const setScale = (value: number) => {
       scale = value <= 1.00001 ? 1 : Math.min(4, value);
@@ -76,6 +84,7 @@ const t = copy[locale];
     };
 
     zoom.addEventListener('click', () => {
+      stopTransition();
       if (scale > 1) {
         resetView();
         return;
@@ -91,6 +100,8 @@ const t = copy[locale];
 
     
     dialog.addEventListener('pointerdown', (event) => {
+      stopTransition();
+      
       if (!fingers.size) suppressClick = false;
       if (event.pointerType !== 'touch') return;
 
@@ -213,16 +224,40 @@ const t = copy[locale];
       }
     });
 
+    
     const show = (position: number) => {
+      const direction = Math.sign(position - index);
+
+      const animate =
+        dialog.open &&
+        direction !== 0 &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       index = (position + links.length) % links.length;
+
       const link = links[index];
+
       resetView();
+
+      const resetView = () => {
+        stopTransition();
+        fingers.clear();
+        tapStart = undefined;
+        canSwipe = false;
+        setScale(1);
+        stage.scrollTo(0, 0);
+      };
+
       const image = link.querySelector('img')!;
+
       preview.alt = image.alt;
+
       const width = Number(image.getAttribute('width'));
       const ratio = width / Number(image.getAttribute('height'));
+
       preview.style.setProperty('--source-width', `${width}px`);
       preview.style.setProperty('--image-ratio', String(ratio));
+
       preview.src = link.href;
 
       if (links.length > 1) {
@@ -230,7 +265,38 @@ const t = copy[locale];
           .replace('{current}', String(index + 1))
           .replace('{total}', String(links.length));
       }
+
+      // Transición suave entre imágenes
+      if (animate) {
+        const id = transitionId;
+
+        void preview.decode().then(() => {
+          if (
+            id !== transitionId ||
+            !dialog.open ||
+            scale !== 1
+          ) return;
+
+          imageTransition = preview.animate(
+            [
+              {
+                opacity: 0.35,
+                transform: `translateX(${direction * 24}px)`
+              },
+              {
+                opacity: 1,
+                transform: 'translateX(0)'
+              }
+            ],
+            {
+              duration: 250,
+              easing: 'ease-out'
+            }
+          );
+        }).catch(() => {});
+      }
     };
+
 
     links.forEach((link, position) => {
       link.setAttribute('aria-haspopup', 'dialog');
