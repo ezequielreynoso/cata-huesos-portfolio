@@ -2,7 +2,11 @@ function setupCarousel(grid: HTMLElement) {
   const cards = Array.from(grid.querySelectorAll<HTMLElement>(':scope > li'));
   if (cards.length < 2) return;
 
-  const mobile = matchMedia('(width < 640px)');
+  const mobile = matchMedia(
+  grid.hasAttribute('data-featured-carousel')
+    ? '(width < 768px)'
+    : '(width < 640px)'
+  );
   let current = 0;
 
   function mount() {
@@ -89,4 +93,6 @@ function setupCarousel(grid: HTMLElement) {
   });
 }
 
-document.querySelectorAll<HTMLElement>('[data-illustrations]').forEach(setupCarousel);
+document.querySelectorAll<HTMLElement>(
+  '[data-illustrations], [data-featured-carousel]'
+).forEach(setupCarousel);

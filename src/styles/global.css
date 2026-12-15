@@ -310,25 +310,50 @@ span.icon-link { color: inherit; }
   }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
 
   .featured-gallery {
     display: flex;
     gap: var(--carousel-gap);
-    align-items: center;
+    align-items: start;
 
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+    scrollbar-width: none;
 
     padding-block: 6px 12px;
     padding-inline: 6px;
   }
 
   .featured-item {
-    --cover-width: 100%;
-    flex: 0 0 min(85%, calc(var(--mobile-cover-height) * var(--cover-ratio)));
-    scroll-snap-align: start;
-    scroll-margin-inline-start: 6px;
+    flex: 0 0 var(--carousel-card-width);
+    min-width: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .featured-item:only-child {
+    margin-inline: auto;
+  }
+
+  .featured-gallery [aria-hidden="true"]:is(
+    .featured-item:first-child,
+    .featured-item:last-child
+  ) {
+    scroll-snap-align: none;
+  }
+
+  .featured-gallery .project-card-media {
+    height: var(--mobile-cover-height);
+  }
+
+  .featured-gallery .project-cover {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
   }
 }
 

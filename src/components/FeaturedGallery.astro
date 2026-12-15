@@ -31,8 +31,7 @@ const cards = projects.map(({ data }) => {
 });
 ---
 
-<ul class="featured-gallery" role="list">
-
+<ul class="featured-gallery" role="list" data-featured-carousel>
   {cards.map(({ data, ratio, variant, sizes }, index) => (
 
     <li style={{ '--cover-ratio': ratio }} class:list={[
@@ -60,3 +59,5 @@ const cards = projects.map(({ data }) => {
     ? '← Deslizá para explorar →'
     : '← Swipe to explore →'}
 </p>
+
+<script src="../scripts/illustration-carousel.ts"></script>
