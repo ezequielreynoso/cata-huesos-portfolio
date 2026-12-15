@@ -7,7 +7,7 @@ import ProjectLightbox from '../components/project/ProjectLightbox.astro';
 import ProjectNavigation from '../components/project/ProjectNavigation.astro';
 import ProjectVideo from '../components/project/ProjectVideo.astro';
 import { copy, type Locale } from '../lib/i18n';
-import { getProjectImageSpan, getProjectNavigation, type Project, type ProjectNeighbor } from '../lib/projects';
+import { artworkTransition, getProjectImageSpan, getProjectNavigation, type Project, type ProjectNeighbor } from '../lib/projects';
 import '../styles/project.css';
 
 interface Props {
@@ -37,7 +37,7 @@ const hasImages = !leadVideo || project.gallery?.length || project.process?.some
         <p class="eyebrow">{t.categoryLabel[project.category]}</p>
         <h1>{title}</h1>
       </header>
-      <div class="project-media">
+      <div class="project-media" {...artworkTransition(project, locale, 'project')}>
         {leadVideo
           ? <ProjectVideo {locale} {title} video={leadVideo} />
           : <ProjectImage {locale} image={heroImage} primary {split} illustration={project.category === 'illustration'} />}

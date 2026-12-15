@@ -5,6 +5,30 @@ export type Project = CollectionEntry<'projects'>;
 export type ProjectImage = Project['data']['cover'];
 export type ProjectCategory = Project['data']['category'];
 export type ProjectNeighbor = Pick<Project['data'], 'title' | 'slug' | 'cover'>;
+
+// Compare original assets at build time, before Astro generates responsive URLs.
+export function artworkTransition(
+  project: Project['data'],
+  locale: Locale,
+  page: 'home' | 'illustrations' | 'project',
+) {
+  const startsWithVideo = project.video && (project.layout ?? 'video') === 'video';
+  if (project.category !== 'illustration' || startsWithVideo) return;
+
+  const hero = (project.heroImage ?? project.cover).src.src;
+  const galleries: string[] = [];
+  if (project.featured && (project.homeCover ?? project.cover).src.src === hero) {
+    galleries.push(pageUrl(locale, 'home'));
+  }
+  if (project.cover.src.src === hero) galleries.push(pageUrl(locale, 'illustrations'));
+
+  if (!galleries.length || (page !== 'project' && !galleries.includes(pageUrl(locale, page)))) return;
+  return {
+    'data-artwork': project.slug,
+    'data-artwork-to': page === 'project' ? galleries.join(' ') : pageUrl(locale, 'project', project.slug),
+  };
+}
+
 export function getProjectImageSpan({ src, span }: ProjectImage) {
   return span ?? (src.width / src.height >= 1.6 ? 'full' : 'half');
 }

@@ -1,0 +1,49 @@
+---
+import type { Page } from '../lib/i18n';
+import '../styles/transitions.css';
+
+interface Props { page: Page }
+const { page } = Astro.props;
+---
+<!-- Opt in before the first render, even when external styles are still loading. -->
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+</style>
+
+{['home', 'illustrations', 'project'].includes(page) && (
+  <script is:inline>
+    // pagereveal may precede deferred modules. Never intercept the navigation itself.
+    if ('onpageswap' in window && 'onpagereveal' in window && window.navigation) {
+      const shareArtwork = (transition, otherUrl, entering) => {
+        if (!transition || !otherUrl) return;
+
+        const path = new URL(otherUrl).pathname;
+        const artwork = Array.from(document.querySelectorAll('[data-artwork]')).find(
+          item => !item.closest('[aria-hidden="true"]') && item.dataset.artworkTo.split(' ').includes(path)
+        );
+        const image = artwork?.querySelector('img');
+        if (!image) return;
+
+        // Avoid flying in from an off-screen carousel card or a scrolled-away hero.
+        const rect = image.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        if (!rect.width || center < 0 || center > innerWidth || rect.bottom <= 0 || rect.top >= innerHeight) return;
+
+        image.style.viewTransitionName = 'artwork-' + artwork.dataset.artwork;
+        const clear = () => image.style.removeProperty('view-transition-name');
+        // The outgoing document can be restored from the back/forward cache.
+        const captured = entering ? transition.ready : transition.finished;
+        captured.then(clear, clear);
+      };
+
+      window.addEventListener('pageswap', event => {
+        shareArtwork(event.viewTransition, event.activation?.entry?.url, false);
+      });
+      window.addEventListener('pagereveal', event => {
+        shareArtwork(event.viewTransition, window.navigation.activation?.from?.url, true);
+      });
+    }
+  </script>
+)}

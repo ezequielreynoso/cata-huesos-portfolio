@@ -88,6 +88,12 @@ Para acceder desde un celular conectado a la misma red, ejecutar `npm run dev --
 | Sobre mí | `/sobre-mi/` | `/en/about/` |
 | Contacto | `/contacto/` | `/en/contact/` |
 
+### Transiciones entre páginas
+
+El sitio conserva la navegación nativa entre documentos HTML. En navegadores compatibles, el contenido aparece con un fundido de 250 ms y asciende 8 px mientras la cabecera permanece estable. Si la portada y la imagen principal de una ilustración usan el mismo archivo, la imagen puede acompañar el cambio entre la galería y la ficha durante 350 ms.
+
+Con movimiento reducido o sin soporte para View Transitions entre documentos, los enlaces funcionan sin animación. La [guía técnica de transiciones](docs/transiciones.md) describe los criterios de selección, los ajustes de CSS y las pruebas de navegación.
+
 ## Gestión de contenido
 
 Para incorporar un proyecto, agregar sus recursos gráficos a `src/assets/projects/` y crear una entrada JSON en `src/content/projects/`. Cada entrada incluye un slug único, textos bilingües, portada, categoría, año y orden de visualización.
