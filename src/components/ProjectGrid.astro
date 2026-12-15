@@ -1,4 +1,5 @@
 ---
+import CarouselIndicators from './CarouselIndicators.astro';
 import ProjectCard from './ProjectCard.astro';
 import type { Locale } from '../lib/i18n';
 import type { Project } from '../lib/projects';
@@ -29,7 +30,13 @@ const firstShare = ratios.length === 2
   : undefined;
 const singleWidth = Math.max(340, Math.min(800, Math.round((ratios[0] ?? 1) * 460)));
 const columnSizes = (index: number) => {
-  if (!animationGrid) return '(min-width: 1480px) 440px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 86vw';
+  if (!animationGrid) {
+    // .shell and .project-grid use two columns on tablets and three on desktop.
+    const shell = 'min(91.66vw, 1360px)';
+    const gap = 'clamp(1rem, 1.7vw, 1.625rem)';
+    const crop = Math.max(1, ratios[index] / referenceRatio);
+    return `(min-width: 1024px) calc((${shell} - 2 * ${gap}) / 3), (min-width: 640px) calc((${shell} - ${gap}) / 2), calc(86vw * ${crop})`;
+  }
   if (firstShare) {
     const share = index === 0 ? firstShare : 1 - firstShare;
     return `(min-width: 1100px) ${Math.ceil(1000 * share)}px, (min-width: 640px) ${Math.ceil(92 * share)}vw, 94vw`;
@@ -58,11 +65,13 @@ const columnSizes = (index: number) => {
         {compact}
         showCategory={false}
         sizes={columnSizes(index)}
+        carousel={animationGrid ? undefined : { index, count: projects.length, breakpoint: 640 }}
         eager={!animationGrid || index < 3}
         priority={index === 0}
       />
     </li>
   ))}
 </ul>
+{!animationGrid && <CarouselIndicators {locale} {projects} />}
 
 <script src="../scripts/illustration-carousel.ts"></script>

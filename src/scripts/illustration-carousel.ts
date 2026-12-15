@@ -2,10 +2,11 @@ function setupCarousel(grid: HTMLElement) {
   const cards = Array.from(grid.querySelectorAll<HTMLElement>(':scope > li'));
   if (cards.length < 2) return;
 
+  const indicators = grid.nextElementSibling;
+  if (!indicators?.matches('.carousel-indicators')) return;
+  const dots = Array.from(indicators.querySelectorAll<HTMLButtonElement>('.carousel-dot'));
   const mobile = matchMedia(
-  grid.hasAttribute('data-featured-carousel')
-    ? '(width < 768px)'
-    : '(width < 640px)'
+    grid.hasAttribute('data-featured-carousel') ? '(width < 768px)' : '(width < 640px)'
   );
   let current = 0;
 
@@ -28,40 +29,28 @@ function setupCarousel(grid: HTMLElement) {
     grid.prepend(...before);
     grid.append(...after);
 
-    // Indicadores de posición del carrusel
-    const indicators = document.createElement('div');
-
-    indicators.className = 'carousel-indicators';
-    indicators.setAttribute('role', 'group');
-
-    const spanish = document.documentElement.lang.startsWith('es');
-
-    indicators.setAttribute(
-      'aria-label',
-      spanish ? 'Posición del carrusel' : 'Carousel position'
-    );
-
-    const dots = cards.map((card, index) => {
-      const dot = document.createElement('button');
-
-      dot.type = 'button';
-      dot.className = 'carousel-dot';
-
-      const title = card.querySelector('h2')?.textContent?.trim();
-
-      dot.setAttribute(
-        'aria-label',
-        `${spanish ? 'Ir al proyecto' : 'Go to project'} ${index + 1}${title ? `: ${title}` : ''}`
-      );
-
-      indicators.append(dot);
-
-      return dot;
+    // Each original and its copies share the same responsive URL. Reveal them
+    // together once, so crossing either wrap point never downgrades the image.
+    const wrap = (index: number) => (index + cards.length) % cards.length;
+    const pending = cards.map<HTMLSourceElement[]>(() => []);
+    [...before, ...cards, ...after].forEach((slide, position) => {
+      const source = slide.querySelector<HTMLSourceElement>('picture source');
+      if (source) pending[wrap(position - before.length)].push(source);
     });
 
-    grid.insertAdjacentElement('afterend', indicators);
+    const reveal = (index: number) => {
+      for (const source of pending[wrap(index)].splice(0)) source.remove();
+    };
+
+    const prepare = (index: number) => {
+      reveal(index);
+      reveal(index + 1);
+      // At the start the previous card already has its 400px edge preview.
+      if (wrap(index) !== 0) reveal(index - 1);
+    };
 
     const updateIndicators = () => {
+      prepare(current);
       dots.forEach((dot, index) => {
         if (index === current) {
           dot.setAttribute('aria-current', 'true');
@@ -84,20 +73,23 @@ function setupCarousel(grid: HTMLElement) {
       });
     };
 
-    // Let native touch scrolling and snap finish before swapping a copy for its twin.
-    const settle = () => {
+    const nearest = () => {
       const start = cards[0].getBoundingClientRect();
       const step = cards[1].getBoundingClientRect().left - start.left;
       if (!step) return;
       const midpoint = grid.getBoundingClientRect().left + grid.clientWidth / 2;
-      const index = Math.round((midpoint - start.left - start.width / 2) / step);
-      
-      current = (index + cards.length) % cards.length;
+      return Math.round((midpoint - start.left - start.width / 2) / step);
+    };
+
+    // Wait for native snap to finish before swapping a copy for its twin.
+    const settle = () => {
+      const index = nearest();
+      if (index === undefined) return;
+      current = wrap(index);
 
       updateIndicators();
 
       if (index !== current) center();
-
     };
 
     const listeners = new AbortController();
@@ -109,6 +101,15 @@ function setupCarousel(grid: HTMLElement) {
         center();
       }, { signal });
     });
+
+    // Start the next download during the swipe, before scrollend updates the dots.
+    let anticipated = current;
+    grid.addEventListener('scroll', () => {
+      const index = nearest();
+      if (index === undefined || anticipated === index) return;
+      anticipated = index;
+      prepare(index);
+    }, { signal });
 
     let timeout: number;
     if ('onscrollend' in HTMLElement.prototype) {
@@ -146,7 +147,6 @@ function setupCarousel(grid: HTMLElement) {
       listeners.abort();
       window.clearTimeout(timeout);
       [...before, ...after].forEach((node) => node.remove());
-      indicators.remove();
     };
   }
 
