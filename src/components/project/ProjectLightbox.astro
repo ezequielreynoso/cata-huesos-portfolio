@@ -76,6 +76,7 @@ const t = copy[locale];
     };
 
     const resetView = () => {
+      stopTransition();
       fingers.clear();
       tapStart = undefined;
       canSwipe = false;
