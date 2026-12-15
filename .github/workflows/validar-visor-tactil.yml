@@ -65,12 +65,15 @@ jobs:
               await touch('touchEnd', []);
               assert(await scroll()>left);
               console.log('drag OK');
+              // End the emulated fling before an independent tap on the toolbar.
+              await page.waitForTimeout(450);
               assert.equal(await page.evaluate(()=>visualViewport.scale),1);
               await page.locator('[data-zoom-in]').tap();
               await page.waitForTimeout(450);
               console.log('after tap',await width());
               assert.equal(await width(),initial);
             }
+            await page.waitForTimeout(300);
             await page.locator('[data-zoom-in]').tap();
             await page.waitForTimeout(350);
             assert(Math.abs(await width()-initial*2)<2);
@@ -80,9 +83,12 @@ jobs:
             assert.equal(await page.locator('[data-zoomed]').count(),0);
             await page.keyboard.press('Escape');
             await page.locator('dialog').waitFor({state:'hidden'});
+            await page.waitForTimeout(300);
             await page.locator('[data-project-zoom]').first().tap();
+            await page.locator('dialog[open]').waitFor();
             await image.evaluate(i => i.decode());
             assert(Math.abs(await width()-initial)<2);
+            await page.waitForTimeout(300);
             await page.locator('.lightbox-close').tap();
             await page.locator('dialog').waitFor({state:'hidden'});
             const desktop = await browser.newPage({viewport:{width:1280,height:820}});
