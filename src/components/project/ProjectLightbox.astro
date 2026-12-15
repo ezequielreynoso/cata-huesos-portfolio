@@ -73,6 +73,7 @@ const t = copy[locale];
     let tapStart: PointerEvent | undefined;
     let suppressClick = false;
     let canSwipe = false;
+    let lastTap: { x: number; y: number; time: number } | undefined;
     let imageTransition: Animation | undefined;
     let transitionId = 0;
     let slideAnimations: Animation[] = [];
@@ -113,11 +114,30 @@ const t = copy[locale];
       fingers.clear();
       tapStart = undefined;
       canSwipe = false;
+      lastTap = undefined;
       setScale(1);
       stage.scrollTo(0, 0);
     };
 
+    // Zoom around the point the user double-tapped, rather than the center.
+    const toggleTapZoom = (x: number, y: number) => {
+      stopTransition();
+      if (scale > 1) {
+        resetView();
+        return;
+      }
+
+      const before = preview.getBoundingClientRect();
+      if (!before.width || !before.height) return;
+      const u = (x - before.left) / before.width;
+      const v = (y - before.top) / before.height;
+      setScale(2);
+      const after = preview.getBoundingClientRect();
+      stage.scrollBy(after.left + u * after.width - x, after.top + v * after.height - y);
+    };
+
     zoom.addEventListener('click', () => {
+      lastTap = undefined;
       finishPendingSlide();
       stopTransition();
       if (scale > 1) {
@@ -139,8 +159,12 @@ const t = copy[locale];
       stopTransition();
 
       if (!fingers.size) suppressClick = false;
-      if (event.pointerType !== 'touch') return;
+      if (event.pointerType !== 'touch') {
+        lastTap = undefined;
+        return;
+      }
       if (!(event.target instanceof Node) || !stage.contains(event.target)) {
+        lastTap = undefined;
         if (fingers.size) {
           suppressClick = true;
           canSwipe = false;
@@ -166,6 +190,7 @@ const t = copy[locale];
       } else {
         suppressClick = true;
         canSwipe = false;
+        lastTap = undefined;
       }
 
       fingers.set(event.pointerId, event);
@@ -181,7 +206,10 @@ const t = copy[locale];
       fingers.set(event.pointerId, event);
 
       if (fingers.size === 1) {
-        if (tapStart && distance(tapStart, event) > 6) suppressClick = true;
+        if (tapStart && distance(tapStart, event) > 6) {
+          suppressClick = true;
+          lastTap = undefined;
+        }
         if (scale > 1 && suppressClick) {
           stage.scrollBy(previous.clientX - event.clientX, previous.clientY - event.clientY);
         } else if (canSwipe && tapStart && !reducedMotion.matches) {
@@ -223,9 +251,32 @@ const t = copy[locale];
       if (event.type !== 'pointerup') {
         suppressClick = true;
         canSwipe = false;
+        lastTap = undefined;
       }
 
       if (!fingers.size) {
+        // Count only short, stationary, single-finger taps on the artwork.
+        const isTap = event.type === 'pointerup' && !suppressClick && tapStart &&
+          tapStart.target === preview && distance(tapStart, event) <= 6 &&
+          event.timeStamp - tapStart.timeStamp <= 250;
+
+        if (isTap) {
+          const now = event.timeStamp;
+          const { clientX: x, clientY: y } = event;
+          if (lastTap && now - lastTap.time <= 350 &&
+              Math.hypot(x - lastTap.x, y - lastTap.y) <= 32) {
+            lastTap = undefined;
+            tapStart = undefined;
+            canSwipe = false;
+            suppressClick = true;
+            toggleTapZoom(x, y);
+            return;
+          }
+          lastTap = { x, y, time: now };
+        } else {
+          lastTap = undefined;
+        }
+
         if (
           event.type === 'pointerup' &&
           canSwipe &&
@@ -445,3 +496,4 @@ const t = copy[locale];
     });
   }
 </script>
+
