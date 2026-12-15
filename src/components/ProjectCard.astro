@@ -27,7 +27,11 @@ const previewVideo = !featured && project.category === 'animation'
 
 const hasVideo = !featured && project.category === 'animation'
   && Boolean(previewVideo || project.video);
-const widths = [400, 650, 900].filter((width) => width < source.width).concat(source.width);
+const maxWidth = Math.min(source.width, 1600);
+
+const widths = [400, 650, 900, 1200]
+  .filter((width) => width < maxWidth)
+  .concat(maxWidth);
 ---
 <a class:list={['project-card', { 'project-card--compact': compact }]} href={pageUrl(locale, 'project', project.slug)}>
   <div class="project-card-media" data-preview-src={previewVideo}>
@@ -35,6 +39,7 @@ const widths = [400, 650, 900].filter((width) => width < source.width).concat(so
       class="project-cover"
       src={source}
       alt={cover.alt[locale]}
+      width={Math.min(source.width, 1200)}
       {widths}
       {sizes}
       format="webp"
