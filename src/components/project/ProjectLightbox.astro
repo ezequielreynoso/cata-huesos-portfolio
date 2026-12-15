@@ -69,6 +69,7 @@ const t = copy[locale];
     let trigger: HTMLAnchorElement | undefined;
 
     let scale = 1;
+    let zoomFrame: number | undefined;
     const fingers = new Map<number, PointerEvent>();
     let tapStart: PointerEvent | undefined;
     let suppressClick = false;
@@ -94,6 +95,10 @@ const t = copy[locale];
     };
 
     const stopTransition = () => {
+      if (zoomFrame !== undefined) {
+        cancelAnimationFrame(zoomFrame);
+        zoomFrame = undefined;
+      }
       transitionId++;
       imageTransition?.cancel();
       imageTransition = undefined;
@@ -119,33 +124,59 @@ const t = copy[locale];
       stage.scrollTo(0, 0);
     };
 
-    // Zoom around the point the user double-tapped, rather than the center.
-    const toggleTapZoom = (x: number, y: number) => {
+    // Animate discrete zoom actions, keeping the selected point anchored.
+    // Pinch gestures continue to call setScale directly for immediate feedback.
+    const animateZoom = (target: number, x: number, y: number) => {
       stopTransition();
-      if (scale > 1) {
-        resetView();
+      const before = preview.getBoundingClientRect();
+      if (!before.width || !before.height) return;
+
+      const initialScale = scale;
+      const u = Math.max(0, Math.min(1, (x - before.left) / before.width));
+      const v = Math.max(0, Math.min(1, (y - before.top) / before.height));
+      const duration = 280; /* Ajustar velocidad del zoom al hacer double tap */
+
+      const applyScale = (value: number) => {
+        setScale(value);
+        if (scale === 1) {
+          stage.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+          return;
+        }
+        const after = preview.getBoundingClientRect();
+        stage.scrollBy({
+          left: after.left + u * after.width - x,
+          top: after.top + v * after.height - y,
+          behavior: 'instant',
+        });
+      };
+
+      if (reducedMotion.matches || initialScale === target) {
+        applyScale(target);
         return;
       }
 
-      const before = preview.getBoundingClientRect();
-      if (!before.width || !before.height) return;
-      const u = (x - before.left) / before.width;
-      const v = (y - before.top) / before.height;
-      setScale(2);
-      const after = preview.getBoundingClientRect();
-      stage.scrollBy(after.left + u * after.width - x, after.top + v * after.height - y);
+      const started = performance.now();
+      const tick = (now: number) => {
+        zoomFrame = undefined;
+        if (!dialog.open) return;
+        const progress = Math.max(0, Math.min(1, (now - started) / duration));
+        // Ease in/out: no sudden acceleration at the beginning or end.
+        const eased = progress * progress * (3 - 2 * progress);
+        applyScale(progress === 1 ? target : initialScale + (target - initialScale) * eased);
+        if (progress < 1) zoomFrame = requestAnimationFrame(tick);
+      };
+      zoomFrame = requestAnimationFrame(tick);
+    };
+
+    const toggleTapZoom = (x: number, y: number) => {
+      animateZoom(scale > 1 ? 1 : 2, x, y);
     };
 
     zoom.addEventListener('click', () => {
       lastTap = undefined;
       finishPendingSlide();
-      stopTransition();
-      if (scale > 1) {
-        resetView();
-        return;
-      }
-      setScale(2);
-      stage.scrollTo((stage.scrollWidth - stage.clientWidth) / 2, (stage.scrollHeight - stage.clientHeight) / 2);
+      const frame = stage.getBoundingClientRect();
+      animateZoom(scale > 1 ? 1 : 2, frame.left + frame.width / 2, frame.top + frame.height / 2);
     });
 
     // Safari also sends proprietary gesture events during a pinch.
@@ -496,4 +527,3 @@ const t = copy[locale];
     });
   }
 </script>
-
