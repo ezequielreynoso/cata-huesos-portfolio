@@ -26,7 +26,9 @@ const t = copy[locale];
     </form>
   </div>
   <div class="lightbox-stage" role="group" aria-label={t.lightbox}>
+    <img class="lightbox-neighbor" data-lightbox-neighbor="previous" draggable="false" alt="" aria-hidden="true" decoding="async" />
     <img draggable="false" data-lightbox-preview alt="" />
+    <img class="lightbox-neighbor" data-lightbox-neighbor="next" draggable="false" alt="" aria-hidden="true" decoding="async" />
   </div>
   <div class="lightbox-controls" data-lightbox-controls hidden>
     <button class="lightbox-button" type="button" data-lightbox-previous aria-label={t.previousImage}>
@@ -38,6 +40,18 @@ const t = copy[locale];
   </div>
 </dialog>
 
+<style>
+  .lightbox-stage { position: relative; }
+
+  .lightbox-stage .lightbox-neighbor {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: none;
+    pointer-events: none;
+  }
+</style>
+
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('[data-project-lightbox]');
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-project-zoom]'));
@@ -47,8 +61,10 @@ const t = copy[locale];
 
   const stage = dialog?.querySelector<HTMLElement>('.lightbox-stage');
   const zoom = dialog?.querySelector<HTMLButtonElement>('[data-zoom-in]');
+  const previousPreview = stage?.querySelector<HTMLImageElement>('[data-lightbox-neighbor="previous"]');
+  const nextPreview = stage?.querySelector<HTMLImageElement>('[data-lightbox-neighbor="next"]');
 
-  if (dialog && stage && zoom && preview && counter && controls && links.length && typeof dialog.showModal === 'function') {
+  if (dialog && stage && zoom && preview && previousPreview && nextPreview && counter && controls && links.length && typeof dialog.showModal === 'function') {
     let index = 0;
     let trigger: HTMLAnchorElement | undefined;
 
@@ -59,11 +75,28 @@ const t = copy[locale];
     let canSwipe = false;
     let imageTransition: Animation | undefined;
     let transitionId = 0;
+    let slideAnimations: Animation[] = [];
+    let pendingSlide: number | undefined;
+    let dragOffset = 0;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const clearDrag = () => {
+      slideAnimations.forEach((animation) => animation.cancel());
+      slideAnimations = [];
+      dragOffset = 0;
+      pendingSlide = undefined;
+      for (const image of [preview, previousPreview, nextPreview]) {
+        image.style.removeProperty('transform');
+      }
+      previousPreview.style.display = 'none';
+      nextPreview.style.display = 'none';
+    };
 
     const stopTransition = () => {
       transitionId++;
       imageTransition?.cancel();
       imageTransition = undefined;
+      clearDrag();
     };
 
     const setScale = (value: number) => {
@@ -85,6 +118,7 @@ const t = copy[locale];
     };
 
     zoom.addEventListener('click', () => {
+      finishPendingSlide();
       stopTransition();
       if (scale > 1) {
         resetView();
@@ -99,12 +133,20 @@ const t = copy[locale];
       dialog.addEventListener(type, (event) => event.preventDefault(), { passive: false });
     }
 
-    
+
     dialog.addEventListener('pointerdown', (event) => {
+      finishPendingSlide();
       stopTransition();
-      
+
       if (!fingers.size) suppressClick = false;
       if (event.pointerType !== 'touch') return;
+      if (!(event.target instanceof Node) || !stage.contains(event.target)) {
+        if (fingers.size) {
+          suppressClick = true;
+          canSwipe = false;
+        }
+        return;
+      }
 
       if (
         event.target instanceof Element &&
@@ -118,6 +160,7 @@ const t = copy[locale];
 
         canSwipe =
           scale === 1 &&
+          links.length > 1 &&
           event.target instanceof Node &&
           stage.contains(event.target);
       } else {
@@ -141,6 +184,14 @@ const t = copy[locale];
         if (tapStart && distance(tapStart, event) > 6) suppressClick = true;
         if (scale > 1 && suppressClick) {
           stage.scrollBy(previous.clientX - event.clientX, previous.clientY - event.clientY);
+        } else if (canSwipe && tapStart && !reducedMotion.matches) {
+          const dx = event.clientX - tapStart.clientX;
+          const dy = event.clientY - tapStart.clientY;
+          if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+            renderDrag(dx);
+          } else if (dragOffset !== 0) {
+            renderDrag(0);
+          }
         }
         return;
       }
@@ -165,7 +216,7 @@ const t = copy[locale];
       );
     });
 
-    
+
     const endPointer = (event: PointerEvent) => {
       if (!fingers.delete(event.pointerId)) return;
 
@@ -191,10 +242,14 @@ const t = copy[locale];
           ) {
             suppressClick = true;
 
-            show(index + (deltaX < 0 ? 1 : -1));
+            settleSwipe(index + (deltaX < 0 ? 1 : -1));
+            tapStart = undefined;
+            canSwipe = false;
+            return;
           }
         }
 
+        if (dragOffset !== 0) settleSwipe();
         tapStart = undefined;
         canSwipe = false;
       }
@@ -225,14 +280,15 @@ const t = copy[locale];
       }
     });
 
-    
-    const show = (position: number) => {
+
+    const show = (position: number, animateChange = true) => {
       const direction = Math.sign(position - index);
 
       const animate =
+        animateChange &&
         dialog.open &&
         direction !== 0 &&
-        !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        !reducedMotion.matches;
 
       index = (position + links.length) % links.length;
 
@@ -251,6 +307,12 @@ const t = copy[locale];
       preview.style.setProperty('--image-ratio', String(ratio));
 
       preview.src = link.href;
+
+      // Only preload the two adjacent full-size images, not the entire gallery.
+      if (links.length > 1) {
+        previousPreview.src = links[(index - 1 + links.length) % links.length].href;
+        nextPreview.src = links[(index + 1) % links.length].href;
+      }
 
       if (links.length > 1) {
         counter.textContent = (dialog.dataset.position ?? '')
@@ -272,8 +334,8 @@ const t = copy[locale];
           imageTransition = preview.animate(
             [
               {
-                opacity: 0.35,
-                transform: `translateX(${direction * 24}px)`
+                opacity: 0.65,
+                transform: `translateX(${direction * 48}px)`
               },
               {
                 opacity: 1,
@@ -281,14 +343,65 @@ const t = copy[locale];
               }
             ],
             {
-              duration: 250,
-              easing: 'ease-out'
+              duration: 300,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
             }
           );
         }).catch(() => {});
       }
     };
 
+
+    const finishPendingSlide = () => {
+      if (pendingSlide !== undefined) show(pendingSlide, false);
+    };
+
+    const renderDrag = (offset: number) => {
+      const width = stage.clientWidth;
+      dragOffset = Math.max(-width, Math.min(width, offset));
+      preview.style.transform = `translateX(${dragOffset}px)`;
+      previousPreview.style.transform = `translateX(${dragOffset - width}px)`;
+      nextPreview.style.transform = `translateX(${dragOffset + width}px)`;
+      previousPreview.style.display = dragOffset > 0 ? 'block' : 'none';
+      nextPreview.style.display = dragOffset < 0 ? 'block' : 'none';
+    };
+
+    const settleSwipe = (position?: number) => {
+      const advance = position !== undefined;
+      const direction = advance ? Math.sign(position - index) : Math.sign(-dragOffset);
+      const neighbor = direction > 0 ? nextPreview : previousPreview;
+      const width = stage.clientWidth;
+
+      // If the neighbor is still loading, do not animate an empty slide.
+      if (reducedMotion.matches || !width || (advance && (!neighbor.complete || !neighbor.naturalWidth))) {
+        if (advance) show(position);
+        else stopTransition();
+        return;
+      }
+
+      const start = dragOffset;
+      const end = advance ? -direction * width : 0;
+      const id = ++transitionId;
+      pendingSlide = position;
+      renderDrag(start);
+      neighbor.style.display = 'block';
+      const options: KeyframeAnimationOptions = {
+        duration: Math.max(140, Math.min(320, 320 * Math.abs(end - start) / width)),
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards',
+      };
+      const animateOffset = (image: HTMLImageElement, shift: number) => image.animate([
+        { transform: `translateX(${start + shift}px)` },
+        { transform: `translateX(${end + shift}px)` },
+      ], options);
+      slideAnimations = [animateOffset(preview, 0), animateOffset(neighbor, direction * width)];
+
+      void Promise.all(slideAnimations.map((animation) => animation.finished)).then(() => {
+        if (id !== transitionId || !dialog.open) return;
+        if (advance) show(position, false);
+        else stopTransition();
+      }).catch(() => {});
+    };
 
     links.forEach((link, position) => {
       link.setAttribute('aria-haspopup', 'dialog');
@@ -303,14 +416,15 @@ const t = copy[locale];
 
     if (links.length > 1) {
       controls.hidden = false;
-      dialog.querySelector('[data-lightbox-previous]')?.addEventListener('click', () => show(index - 1));
-      dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+      const navigate = (step: number) => show((pendingSlide ?? index) + step);
+      dialog.querySelector('[data-lightbox-previous]')?.addEventListener('click', () => navigate(-1));
+      dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => navigate(1));
       dialog.addEventListener('keydown', (event) => {
         if (event.target === stage && dialog.hasAttribute('data-zoomed')) return;
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
-          show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+          navigate(event.key === 'ArrowLeft' ? -1 : 1);
         }
       });
     }
@@ -324,6 +438,8 @@ const t = copy[locale];
 
     dialog.addEventListener('close', () => {
       resetView();
+      previousPreview.removeAttribute('src');
+      nextPreview.removeAttribute('src');
       trigger?.focus({ preventScroll: true });
       trigger = undefined;
     });
