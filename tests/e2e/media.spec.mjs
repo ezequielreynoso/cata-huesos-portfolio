@@ -25,11 +25,26 @@ async function active(page, index) {
 
 test('hover de escritorio, un solo clip y pausa por teclado', async ({ page }) => {
   await watchPlayback(page);
+  // Some headless hosts expose no physical mouse. Only emulate its capabilities.
+  // The pointer events, media requests and video playback remain native.
+  await page.addInitScript(() => {
+    const query = window.matchMedia.bind(window);
+    const mouse = '(any-hover: hover) and (any-pointer: fine)';
+    if (!query(mouse).matches) {
+      window.matchMedia = media => media === mouse ? query('all') : query(media);
+    }
+  });
   await page.goto('/animacion/');
+  await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('.project-preview[src]')).toHaveCount(0);
   const cards = page.locator(previews);
   for (let i = 0; i < await cards.count(); i++) {
-    await cards.nth(i).hover();
+    const card = cards.nth(i);
+    await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(card).toBeInViewport();
+    await page.mouse.move(20, 450);
+    await card.hover();
+    await expect.poll(() => card.evaluate(el => el.matches(':hover'))).toBe(true);
     await active(page, i);
   }
   await page.locator(controls).last().press('Space');

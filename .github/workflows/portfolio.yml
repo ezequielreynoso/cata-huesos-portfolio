@@ -26,10 +26,10 @@ jobs:
       SITE_ENV: preview
       SITE_URL: ''
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .node-version
           cache: npm
@@ -54,7 +54,7 @@ jobs:
         run: npm run test:browsers
       - name: Guardar informe y diagnósticos de fallos
         if: always() && !cancelled()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: playwright-${{ github.run_attempt }}
           path: |
