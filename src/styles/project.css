@@ -264,6 +264,20 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
   .project-lightbox[open], .project-lightbox[open]::backdrop { opacity: 0; }
 }
 
+.lightbox-error {
+  align-self: center;
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+}
+.lightbox-error a {
+  display: inline-block;
+  text-decoration: underline;
+  padding: 0.5rem;
+}
+.lightbox-error a:focus-visible { outline-color: currentColor; outline-offset: -2px; }
+.lightbox-stage[hidden], .lightbox-button[hidden] { display: none; }
+
 .lightbox-toolbar {
   min-height: 48px;
   gap: 0.5rem;

@@ -36,6 +36,10 @@ const directions = ['left', 'up', 'down', 'right'] as const;
     <img draggable="false" data-lightbox-preview alt="" />
     <img class="lightbox-neighbor" data-lightbox-neighbor="next" draggable="false" alt="" aria-hidden="true" decoding="async" />
   </div>
+  <div class="lightbox-error" hidden>
+    <p role="alert">{t.imageFailed}</p>
+    <a href="">{t.originalImage} <span aria-hidden="true">↗</span></a>
+  </div>
   <div class="lightbox-controls" data-lightbox-controls>
     <button class="lightbox-button" type="button" data-lightbox-previous aria-label={t.previousImage} title={t.previousImage}>
       <span class="arrow-icon arrow-back" aria-hidden="true"></span>
@@ -66,6 +70,7 @@ const directions = ['left', 'up', 'down', 'right'] as const;
 </style>
 
 <script>
+  import { anchoredZoom, enableMousePan } from '../../scripts/lightbox-viewport';
   import { lightboxImages } from '../../scripts/lightbox-images';
 
   const dialog = document.querySelector<HTMLDialogElement>('[data-project-lightbox]');
@@ -80,7 +85,17 @@ const directions = ['left', 'up', 'down', 'right'] as const;
   const nextPreview = links.length === 2 ? previousPreview : stage?.querySelector<HTMLImageElement>('[data-lightbox-neighbor="next"]');
 
   if (dialog && stage && zoom && preview && previousPreview && nextPreview && counter && controls && links.length && typeof dialog.showModal === 'function') {
-    const images = lightboxImages(links, preview, previousPreview, nextPreview);
+    const failure = dialog.querySelector<HTMLElement>('.lightbox-error')!;
+    const original = failure.querySelector('a')!;
+    const close = dialog.querySelector<HTMLButtonElement>('.lightbox-close')!;
+    const images = lightboxImages(links, preview, previousPreview, nextPreview, () => {
+      resetView();
+      if (document.activeElement === zoom || document.activeElement === stage) close.focus();
+      zoom.hidden = true;
+      stage.hidden = true;
+      original.href = links[index].href;
+      failure.hidden = false;
+    });
     new ResizeObserver(images.schedule).observe(stage);
     let index = 0;
     let trigger: HTMLAnchorElement | undefined;
@@ -160,27 +175,10 @@ const directions = ['left', 'up', 'down', 'right'] as const;
     // Pinch gestures continue to call setScale directly for immediate feedback.
     const animateZoom = (target: number, x: number, y: number) => {
       stopTransition();
-      const before = preview.getBoundingClientRect();
-      if (!before.width || !before.height) return;
-
+      const applyScale = anchoredZoom(stage, preview, x, y, setScale);
+      if (!applyScale) return;
       const initialScale = scale;
-      const u = Math.max(0, Math.min(1, (x - before.left) / before.width));
-      const v = Math.max(0, Math.min(1, (y - before.top) / before.height));
-      const duration = 280; /* Ajustar velocidad del zoom al hacer double tap */
-
-      const applyScale = (value: number) => {
-        setScale(value);
-        if (scale === 1) {
-          stage.scrollTo({ left: 0, top: 0, behavior: 'instant' });
-          return;
-        }
-        const after = preview.getBoundingClientRect();
-        stage.scrollBy({
-          left: after.left + u * after.width - x,
-          top: after.top + v * after.height - y,
-          behavior: 'instant',
-        });
-      };
+      const duration = 280;
 
       if (reducedMotion.matches || initialScale === target) {
         applyScale(target);
@@ -409,20 +407,7 @@ const directions = ['left', 'up', 'down', 'right'] as const;
       event.stopImmediatePropagation();
     }, true);
 
-    let startX = 0;
-    let startY = 0;
-    preview.addEventListener('pointerdown', (event) => {
-      if (!dialog.hasAttribute('data-zoomed') || event.pointerType !== 'mouse' || event.button !== 0) return;
-      preview.setPointerCapture(event.pointerId);
-      startX = stage.scrollLeft + event.clientX;
-      startY = stage.scrollTop + event.clientY;
-    });
-    preview.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'mouse' && preview.hasPointerCapture(event.pointerId)) {
-        stage.scrollTo(startX - event.clientX, startY - event.clientY);
-      }
-    });
-
+    enableMousePan(stage, preview);
 
     const show = (position: number, animateChange = true) => {
       const direction = Math.sign(position - index);
@@ -435,6 +420,10 @@ const directions = ['left', 'up', 'down', 'right'] as const;
 
       index = (position + links.length) % links.length;
 
+      if (document.activeElement === original) close.focus();
+      failure.hidden = true;
+      stage.hidden = false;
+      zoom.hidden = false;
       resetView();
       images.show(index);
 
@@ -555,7 +544,7 @@ const directions = ['left', 'up', 'down', 'right'] as const;
 
     dialog.addEventListener('click', (event) => {
       event.stopPropagation();
-      if (event.target === preview || (event.target instanceof Element && event.target.closest('button'))) return;
+      if (event.target === preview || (event.target instanceof Element && event.target.closest('button, .lightbox-error'))) return;
       event.preventDefault();
       dialog.close();
     });

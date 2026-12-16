@@ -9,7 +9,7 @@ El objetivo del proyecto es dar protagonismo a las obras y facilitar su explorac
 - **Diseño responsive:** galerías adaptativas, navegación móvil y carruseles circulares con indicadores de posición.
 - **Internacionalización:** versiones en español e inglés; el selector de idioma conserva la página o el proyecto actual.
 - **Fichas de proyectos:** páginas generadas automáticamente, con ilustraciones, videos, bocetos, procesos creativos y créditos cuando están disponibles.
-- **Visor de imágenes (lightbox):** navegación circular, desplazamiento táctil progresivo, precarga de imágenes contiguas, zoom con dos dedos, doble toque y controles de teclado.
+- **Visor de imágenes (lightbox):** navegación circular, desplazamiento táctil progresivo, precarga de imágenes contiguas, zoom de 1× a 4× mediante pinza o pasos, doble toque, botones de desplazamiento y teclado. Si falla una mejora de resolución, conserva la última imagen válida. Si fallan las alternativas disponibles, ofrece el original.
 - **Contenido multimedia:** integración con Vimeo, soporte para videos MP4 locales y clips de previsualización de animaciones.
 - **Gestión de contenido:** proyectos definidos en archivos JSON y validados mediante Astro Content Collections y Zod.
 - **Optimización de imágenes:** versiones WebP con resoluciones adaptativas y estrategias de carga según el contexto.
@@ -48,7 +48,7 @@ src/
 ├── pages/               # Rutas de Astro en español e inglés
 ├── scripts/             # Interacciones del lado del cliente
 ├── styles/              # Estilos globales y específicos
-└── content.config.ts    # Esquema de validación de contenido
+└── content.config.ts    # Colección y validación al sincronizar
 public/                  # Logo, favicon, videos y recursos estáticos
 docs/                    # Documentación de gestión de contenido
 ```
@@ -73,8 +73,10 @@ Para acceder desde un celular conectado a la misma red, ejecutar `npm run dev --
 | Comando | Descripción |
 | --- | --- |
 | `npm run dev` | Inicia el servidor de desarrollo |
-| `npm run check` | Comprueba los tipos y diagnósticos de Astro |
-| `npm run build` | Genera el sitio estático en `dist/` |
+| `npm run validate:content` | Sincroniza Astro, valida la colección, las configuraciones y los archivos referenciados |
+| `npm run check` | Valida contenido, tipos y diagnósticos de Astro |
+| `npm audit` | Consulta avisos de dependencias en el registro de npm |
+| `npm run build` | Valida contenido y genera el sitio estático en `dist/` |
 | `npm run preview` | Permite probar localmente el build de producción |
 
 ## Navegación
@@ -98,7 +100,9 @@ Con movimiento reducido o sin soporte para View Transitions entre documentos, lo
 
 Para incorporar un proyecto, agregar sus recursos gráficos a `src/assets/projects/` y crear una entrada JSON en `src/content/projects/`. Cada entrada incluye un slug único, textos bilingües, portada, categoría, año y orden de visualización.
 
-Los proyectos pueden utilizar tres formatos de presentación: `single`, `gallery` o `video`. También admiten galerías adicionales, portadas alternativas, videos, procesos creativos y créditos. Los proyectos destacados se seleccionan mediante `featured: true`; la Home muestra hasta seis entradas destacadas de ilustración o animación, ordenadas por `order` y luego por slug.
+El campo opcional `layout` admite `single`, `gallery` o `video`. Se pueden añadir `gallery`, `process`, `video`, `credits`, `client`, `studio`, `role`, `tools`, `seo` y `placeholder`. Usa `homeCover` para una portada especial en Inicio y `heroImage` para la apertura de la ficha. Con `featured: true`, Inicio muestra hasta seis ilustraciones o animaciones por `order` y luego por slug. `featuredVariant` permite elegir una o dos columnas. La categoría `experiments` conserva sus fichas individuales.
+
+Inicio e Ilustraciones pasan a carrusel por debajo de 768 y 640 px respectivamente. El marco de recorte es independiente de cada proyecto. Astro genera variantes WebP según el tamaño del archivo y su ubicación, hasta 1600 px en tarjetas, 2048 px en fichas y 4096 px en el visor. Los videos y pósteres públicos se preparan por separado. En Animaciones, `previewVideo` usa un clip breve sin audio de `public/previews/web/`. Se activa al pasar el mouse o al centrar la tarjeta táctil. La pausa persiste en la pestaña. Con movimiento reducido o ahorro de datos detectado se requiere reproducción manual.
 
 Para los clips sin sonido, `previewDescription` describe el movimiento en español e inglés. En un MP4 local, `video.captions` enlaza las dos pistas WebVTT y `video.transcript` ofrece una descripción textual de imagen y sonido. Los tres campos son opcionales y usan objetos con claves `es` y `en`. Ver [guía de edición accesible](docs/gestion-de-contenido.md#accesibilidad-antes-de-publicar) e [informe de la fase 6.3](docs/accesibilidad-6.3.md).
 
@@ -111,10 +115,11 @@ La configuración centralizada permite actualizar el contenido sin modificar los
 | `src/config/social.ts` | Redes sociales y correo de contacto |
 | `src/config/contact.ts` | Endpoint del formulario |
 | `src/config/showreel.ts` | URL y proporción del demo reel |
+| `src/lib/gallery.ts` | Proporciones y anchos de los carruseles |
 | `src/lib/i18n.ts` | Textos de interfaz y rutas por idioma |
 | `src/styles/global.css` | Paleta, tipografías y estilos compartidos |
 
-Para ejemplos y detalles de edición, consultar la [guía de gestión de contenido](docs/gestion-de-contenido.md). El esquema de referencia para los campos admitidos es `src/content.config.ts`.
+Para ejemplos y detalles de edición, consultar la [guía de gestión de contenido](docs/gestion-de-contenido.md). La colección de `src/content.config.ts` usa el [esquema compartido](src/lib/project-schema.ts) y la [validación local](src/lib/validate-content.ts). Consulta el [informe de calidad y seguridad](docs/calidad-tecnica-6.4.md) para conocer los avisos pendientes de npm y las pruebas realizadas.
 
 ## Despliegue
 
@@ -124,15 +129,15 @@ El proyecto está preparado para Cloudflare Pages con la siguiente configuració
 | --- | --- |
 | Comando de build | `npm run build` |
 | Directorio de salida | `dist` |
-| Node.js | 24 |
+| Node.js | 24.22.3 según `.node-version` |
 
 ### Activar la indexación
 
-Por defecto el sitio genera HTML con `noindex`, bloquea el rastreo en `robots.txt` y omite el sitemap. En Cloudflare Pages, configura **solo en Production** la rama `main`, `SITE_ENV=production` y `SITE_URL` con el origen HTTPS definitivo, sin rutas ni parámetros. En Preview usa `SITE_ENV=preview` y deja `SITE_URL` vacío. Reconstruye después de cambiar variables.
+Por defecto el sitio genera HTML con `noindex`, bloquea el rastreo en `robots.txt` y omite el sitemap. En Cloudflare Pages, configura **solo en Production** la rama `main`, `SITE_ENV=production` y `SITE_URL` con el origen HTTPS definitivo, sin rutas ni parámetros. En Preview usa `SITE_ENV=preview` y deja `SITE_URL` vacío. Las ramas de vista previa no deben heredar un dominio de producción. Reconstruye después de cambiar variables. Antes de publicar, revisa la interacción de `robots.txt` con `noindex` y las cabeceras pendientes en el [informe 6.4](docs/calidad-tecnica-6.4.md#10-riesgos-residuales-y-tareas-pendientes).
 
 Cada proyecto recibe automáticamente metadatos bilingües y una imagen social. Consulta la [configuración, validaciones y lista de publicación](docs/seo-6.2.md) antes de habilitar la indexación y la [guía editorial](docs/gestion-de-contenido.md#metadatos-opcionales-de-una-obra) para personalizar una ficha.
 
-El formulario utiliza un endpoint público de Formspree. Puede sustituirse mediante la variable de entorno opcional `PUBLIC_FORMSPREE_ENDPOINT`. Para reutilizar el sitio, configurar un formulario propio antes de realizar envíos de prueba.
+El formulario utiliza un endpoint público de Formspree. Puede sustituirse mediante la variable de entorno opcional `PUBLIC_FORMSPREE_ENDPOINT`. Al omitirla se usa el endpoint del repositorio. Al dejarla vacía se desactiva el envío. Usa respuestas interceptadas en las pruebas y mantén las credenciales fuera de las variables públicas.
 
 ## Autoría
 

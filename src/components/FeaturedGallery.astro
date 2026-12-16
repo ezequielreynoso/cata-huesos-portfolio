@@ -2,6 +2,7 @@
 import CarouselIndicators from './CarouselIndicators.astro';
 import ProjectCard from './ProjectCard.astro';
 import type { Locale } from '../lib/i18n';
+import { cardPercent, carouselBreakpoint, frameRatio, galleryStyle } from '../lib/gallery';
 import type { Project } from '../lib/projects';
 
 interface Props {
@@ -21,20 +22,16 @@ const cards = projects.map(({ data }) => {
   return { data, ratio, variant };
 });
 
-const referenceRatio =
-  cards.find(({ data }) => data.slug === 'luciente')?.ratio
-  ?? cards[0]?.ratio
-  ?? 1;
-
+const breakpoint = carouselBreakpoint.featured;
 // Keep these lengths in sync with .shell and .featured-gallery in global.css.
 const gap = 'clamp(0.85rem, 1.55vw, 1.35rem)';
 const column = `(min(91.66vw, 1100px) - 2 * ${gap}) / 3`;
-const mobileWidth = '(100vw - 2 * max(1rem, 4.17vw) - 12px) * 0.86';
+const mobileWidth = `(100vw - 2 * max(1rem, 4.17vw) - 12px) * ${cardPercent / 100}`;
 const sizes = (ratio: number, wide: boolean) => {
   const desktop = wide ? `2 * ${column} + ${gap}` : column;
   // A wider source has to fill the frame vertically under object-fit: cover.
-  const crop = Math.max(1, ratio / referenceRatio);
-  return `(min-width: 768px) calc(${desktop}), calc(${mobileWidth} * ${crop})`;
+  const crop = Math.max(1, ratio / frameRatio);
+  return `(min-width: ${breakpoint}px) calc(${desktop}), calc(${mobileWidth} * ${crop})`;
 };
 ---
 
@@ -42,10 +39,11 @@ const sizes = (ratio: number, wide: boolean) => {
   class="featured-gallery"
   role="list"
   data-featured-carousel
-  style={{ '--featured-mobile-ratio': referenceRatio }}
+  data-carousel-breakpoint={breakpoint}
+  style={galleryStyle}
 >
   {cards.map(({ data, ratio, variant }, index) => (
-    <li style={{ '--cover-ratio': ratio }} class:list={[
+    <li class:list={[
       'featured-item',
       { 'featured-item--wide': variant === 'wide' }
     ]}>
@@ -53,7 +51,7 @@ const sizes = (ratio: number, wide: boolean) => {
         {locale}
         project={data}
         sizes={sizes(ratio, variant === 'wide')}
-        carousel={{ index, count: cards.length, breakpoint: 768 }}
+        carousel={{ index, count: cards.length, breakpoint }}
         featured
         eager={true}
         priority={index === 0}
@@ -62,5 +60,3 @@ const sizes = (ratio: number, wide: boolean) => {
   ))}
 </ul>
 <CarouselIndicators {locale} {projects} />
-
-<script src="../scripts/illustration-carousel.ts"></script>

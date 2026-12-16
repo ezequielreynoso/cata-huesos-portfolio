@@ -5,9 +5,7 @@ function setupCarousel(grid: HTMLElement) {
   const indicators = grid.nextElementSibling;
   if (!indicators?.matches('.carousel-indicators')) return;
   const dots = Array.from(indicators.querySelectorAll<HTMLButtonElement>('.carousel-dot'));
-  const mobile = matchMedia(
-    grid.hasAttribute('data-featured-carousel') ? '(width < 768px)' : '(width < 640px)'
-  );
+  const mobile = matchMedia(`(width < ${grid.dataset.carouselBreakpoint}px)`);
   let current = 0;
 
   function mount() {
@@ -151,6 +149,7 @@ function setupCarousel(grid: HTMLElement) {
   }
 
   let unmount = mobile.matches ? mount() : undefined;
+  grid.dataset.carouselReady = '';
   mobile.addEventListener('change', () => {
     unmount?.();
     unmount = mobile.matches ? mount() : undefined;
@@ -158,5 +157,5 @@ function setupCarousel(grid: HTMLElement) {
 }
 
 document.querySelectorAll<HTMLElement>(
-  '[data-illustrations], [data-featured-carousel]'
+  '[data-carousel-breakpoint]'
 ).forEach(setupCarousel);

@@ -2,6 +2,7 @@
 import CarouselIndicators from './CarouselIndicators.astro';
 import ProjectCard from './ProjectCard.astro';
 import type { Locale } from '../lib/i18n';
+import { cardPercent, carouselBreakpoint, frameRatio, galleryStyle } from '../lib/gallery';
 import type { Project } from '../lib/projects';
 
 interface Props {
@@ -14,17 +15,7 @@ interface Props {
 const { locale, projects, compact, variant } = Astro.props;
 const animationGrid = variant === 'animation';
 const ratios = projects.map(({ data }) => data.cover.src.width / data.cover.src.height);
-const referenceProject = projects.find(
-  ({ data }) => data.slug === 'luciente'
-);
-
-const referenceCover = referenceProject
-  ? referenceProject.data.homeCover ?? referenceProject.data.cover
-  : undefined;
-
-const referenceRatio = referenceCover
-  ? referenceCover.src.width / referenceCover.src.height
-  : 1.417;
+const breakpoint = carouselBreakpoint.illustrations;
 const firstShare = ratios.length === 2
   ? Math.min(0.65, Math.max(0.35, ratios[0] / (ratios[0] + ratios[1])))
   : undefined;
@@ -34,8 +25,8 @@ const columnSizes = (index: number) => {
     // .shell and .project-grid use two columns on tablets and three on desktop.
     const shell = 'min(91.66vw, 1360px)';
     const gap = 'clamp(1rem, 1.7vw, 1.625rem)';
-    const crop = Math.max(1, ratios[index] / referenceRatio);
-    return `(min-width: 1024px) calc((${shell} - 2 * ${gap}) / 3), (min-width: 640px) calc((${shell} - ${gap}) / 2), calc(86vw * ${crop})`;
+    const crop = Math.max(1, ratios[index] / frameRatio);
+    return `(min-width: 1024px) calc((${shell} - 2 * ${gap}) / 3), (min-width: ${breakpoint}px) calc((${shell} - ${gap}) / 2), calc(${cardPercent}vw * ${crop})`;
   }
   if (firstShare) {
     const share = index === 0 ? firstShare : 1 - firstShare;
@@ -48,14 +39,13 @@ const columnSizes = (index: number) => {
 <ul
   class:list={['project-grid', { 'project-grid--animation': animationGrid }]}
   data-illustrations={animationGrid ? undefined : true}
+  data-carousel-breakpoint={animationGrid ? undefined : breakpoint}
   style={animationGrid ? {
     '--single-width': `${singleWidth}px`,
     '--animation-columns': firstShare
       ? `minmax(0, ${firstShare}fr) minmax(0, ${1 - firstShare}fr)`
       : undefined,
-  } : {
-    '--illustrations-mobile-ratio': referenceRatio
-  }}
+  } : galleryStyle}
 >
   {projects.map(({ data: project }, index) => (
     <li class="project-item" data-category={project.category}>
@@ -65,7 +55,7 @@ const columnSizes = (index: number) => {
         {compact}
         showCategory={false}
         sizes={columnSizes(index)}
-        carousel={animationGrid ? undefined : { index, count: projects.length, breakpoint: 640 }}
+        carousel={animationGrid ? undefined : { index, count: projects.length, breakpoint }}
         eager={!animationGrid || index < 3}
         priority={index === 0}
       />
@@ -73,5 +63,3 @@ const columnSizes = (index: number) => {
   ))}
 </ul>
 {!animationGrid && <CarouselIndicators {locale} {projects} />}
-
-<script src="../scripts/illustration-carousel.ts"></script>

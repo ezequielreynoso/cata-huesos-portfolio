@@ -60,12 +60,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-for
     fields.forEach((field) => { field.readOnly = true; });
     showStatus(form.dataset.sending ?? '', 'sending');
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: data,
-        signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(20000) : undefined,
+        signal: controller.signal,
       });
       if (!response.ok) throw new Error('Formspree rejected the submission');
 
@@ -74,6 +76,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-for
     } catch {
       showStatus(form.dataset.error ?? '', 'error');
     } finally {
+      window.clearTimeout(timeout);
       sending = false;
       submit.disabled = false;
       fields.forEach((field) => { field.readOnly = false; });

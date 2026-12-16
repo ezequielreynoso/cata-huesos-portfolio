@@ -9,6 +9,7 @@ function artwork(link: HTMLAnchorElement) {
     url: new URL(path, document.baseURI).href,
     width: Number(pixels),
   }));
+  if (!candidates.length) candidates.push({ url: image.src, width: image.width });
   return { image, width, ratio, candidates };
 }
 
@@ -22,7 +23,7 @@ function display(target: HTMLImageElement, item: Artwork) {
 
   target.style.setProperty('--source-width', `${item.width}px`);
   target.style.setProperty('--image-ratio', String(item.ratio));
-  if (target.src !== initial.url) target.src = initial.url;
+  if (target.src !== initial.url || (target.complete && !target.naturalWidth)) target.src = initial.url;
   return initial.width;
 }
 
@@ -31,10 +32,17 @@ export function lightboxImages(
   preview: HTMLImageElement,
   previous: HTMLImageElement,
   next: HTMLImageElement,
+  unavailable: () => void,
 ) {
   const items = links.map(artwork);
   const pending = new Map<string, Promise<HTMLImageElement>>();
-  let active: { item: Artwork; width: number } | undefined;
+  let active: {
+    item: Artwork;
+    width: number;
+    failed: Set<string>;
+    lastGood?: string;
+    triedFallback: boolean;
+  } | undefined;
   let timer: number | undefined;
 
   const upgrade = async () => {
@@ -45,7 +53,7 @@ export function lightboxImages(
     if (needed <= view.width * 1.05) return;
     const { candidates } = view.item;
     const target = candidates.find(({ width }) => width >= needed * 0.95) ?? candidates.at(-1)!;
-    if (target.width <= view.width) return;
+    if (target.width <= view.width || view.failed.has(target.url)) return;
 
     let ready = pending.get(target.url);
     if (!ready) {
@@ -63,9 +71,35 @@ export function lightboxImages(
       preview.src = image.src;
       view.width = target.width;
     } catch {
-      // Keep the visible image. A later zoom or resize can retry the upgrade.
+      // Do not refetch the same broken variant on every zoom frame.
+      view.failed.add(target.url);
     }
   };
+
+  preview.addEventListener('load', () => {
+    if (active && preview.naturalWidth) active.lastGood = preview.src;
+  });
+
+  preview.addEventListener('error', async () => {
+    const view = active;
+    if (!view || !preview.complete || preview.naturalWidth) return;
+    const failed = preview.src;
+    view.failed.add(failed);
+    // The desired variant may already be decoding in parallel with the first pass.
+    await upgrade();
+    if (active !== view || preview.src !== failed || !preview.closest('dialog[open]')) return;
+
+    const backup = view.item.candidates.find(({ url }) =>
+      !view.failed.has(url) && (view.lastGood ? url === view.lastGood : !view.triedFallback));
+    if (backup) {
+      view.triedFallback = true;
+      view.width = backup.width;
+      preview.src = backup.url;
+      return;
+    }
+    clear();
+    unavailable();
+  });
 
   const schedule = () => {
     window.clearTimeout(timer);
@@ -81,7 +115,8 @@ export function lightboxImages(
     clear();
     const item = items[index];
     preview.alt = item.image.alt;
-    active = { item, width: display(preview, item) };
+    active = { item, width: display(preview, item), failed: new Set(), triedFallback: false };
+    if (preview.complete && preview.naturalWidth) active.lastGood = preview.src;
     void upgrade();
 
     // Prefer the page's own images. Only fetch the smallest WebP for an
