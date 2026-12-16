@@ -21,7 +21,7 @@ const highlighted = (await getProjects())
     <h1 class="featured-title">{t.selected}</h1>
     {highlighted.length > 0 && <FeaturedGallery {locale} projects={highlighted} />}
 
-    <Showreel {locale} hideLinks />
+    <Showreel {locale} />
 
     <section class="invitation" aria-labelledby="invitation-title">
       <h2 id="invitation-title">{t.invitation}</h2>

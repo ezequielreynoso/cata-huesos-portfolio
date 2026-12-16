@@ -26,3 +26,27 @@ const spanish = locale === 'es';
     ))}
   </div>
 )}
+
+<script src="../scripts/illustration-carousel.ts"></script>
+
+<!-- Independent of the module so native scrolling still works if it fails or stalls. -->
+<script is:inline>
+  (() => {
+    const fallback = () => {
+      clearTimeout(timer);
+      document.removeEventListener('DOMContentLoaded', fallback);
+      for (const grid of document.querySelectorAll('[data-carousel-breakpoint]:not([data-carousel-ready])')) {
+        const observer = new IntersectionObserver(entries => {
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            target.querySelector('picture source')?.remove();
+            observer.unobserve(target);
+          }
+        }, { root: grid, rootMargin: '0px 40%' });
+        grid.querySelectorAll('li:has(picture source)').forEach(card => observer.observe(card));
+      }
+    };
+    const timer = setTimeout(fallback, 4000);
+    document.addEventListener('DOMContentLoaded', fallback);
+  })();
+</script>

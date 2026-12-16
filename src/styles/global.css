@@ -24,9 +24,6 @@
   --gutter: clamp(1rem, 4.17vw, 4.5rem);
   --gallery-gutter: clamp(1rem, 1.7vw, 1.625rem);
   --portfolio-radius: 8px;
-  --cover-height-ratio: 1.417; /* Luciente: 3708 / 2617 */
-  --mobile-cover-height: clamp(250px, 92vw, 420px);
-  --carousel-card-width: 86%; /* Ajustar tamaño de las imagenes del carrusel */
   --carousel-gap: 8px;
   --gallery-row-gap: 24;
   --motion-brief: 150ms;
@@ -330,6 +327,8 @@ span.icon-link { color: inherit; }
 }
 
 .featured-item {
+  /* Keep absolute screen-reader labels inside the scrollable card. */
+  position: relative;
   min-width: 0;
 }
 
@@ -383,7 +382,7 @@ span.icon-link { color: inherit; }
   .featured-gallery[data-featured-carousel] .project-card-media {
   position: relative;
   height: auto;
-  aspect-ratio: var(--featured-mobile-ratio);
+  aspect-ratio: var(--gallery-ratio);
   overflow: hidden;
   border-radius: var(--portfolio-radius);
   }
@@ -471,7 +470,7 @@ span.icon-link { color: inherit; }
 
 :is(.featured-gallery, [data-illustrations]) .project-cover {
   flex: none;
-  width: var(--cover-width, auto);
+  width: auto;
   max-height: 100%;
 }
 
@@ -503,7 +502,7 @@ span.icon-link { color: inherit; }
 .project-grid[data-illustrations] .project-card-media {
   position: relative;
   height: auto;
-  aspect-ratio: var(--illustrations-mobile-ratio);
+  aspect-ratio: var(--gallery-ratio);
   overflow: hidden;
   border-radius: var(--portfolio-radius);
 }
@@ -907,6 +906,9 @@ html {
   }
   [data-illustrations] + .carousel-indicators { display: flex; }
 }
+
+/* Reserve indicator space while the module initializes, but keep inert dots out of Tab order. */
+[data-carousel-breakpoint]:not([data-carousel-ready]) + .carousel-indicators { visibility: hidden; }
 
 @media (scripting: none) {
   .carousel-indicators { display: none !important; }

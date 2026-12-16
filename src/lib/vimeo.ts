@@ -1,5 +1,5 @@
 export function getVimeoVideo(value: string | null) {
-  if (!value || !URL.canParse(value)) return null;
+  if (!value || !/^https:\/\/[^/\s\\][^\s\\]*$/i.test(value) || !URL.canParse(value)) return null;
 
   const url = new URL(value);
   if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
