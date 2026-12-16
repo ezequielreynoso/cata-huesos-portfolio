@@ -25,7 +25,7 @@
     "height": 1,
     "maxWidth": 650
   },
-  "previewVideo": "/previews/jijiji.mp4",
+  "previewVideo": "/previews/web/jijiji.mp4",
   "process": [
     {
       "title": {
@@ -66,6 +66,7 @@
       },
       "video": {
         "src": "/videos/jijiji-animatic.mp4",
+        "poster": "/videos/jijiji-animatic.webp",
         "maxWidth": 550
       }
     }
