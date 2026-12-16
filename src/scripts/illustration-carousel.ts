@@ -10,8 +10,11 @@ function setupCarousel(grid: HTMLElement) {
 
   function mount() {
     // One extra neighbor beyond each wrap point keeps both edges visible.
+    // Keep images inert until their <picture> sources are in place. WebKit
+    // can otherwise request the fallback srcset while cloning a detached img.
+    const inert = document.createElement('template').content.ownerDocument;
     const copy = (card: HTMLElement) => {
-      const clone = card.cloneNode(true) as HTMLElement;
+      const clone = inert.importNode(card, true);
       clone.setAttribute('aria-hidden', 'true');
       clone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
       const link = clone.querySelector('a')!;
