@@ -24,7 +24,7 @@ const category = {
 const heading = seo?.title?.[locale] ?? (project
   ? `${project.title[locale]} · ${category[project.category]}`
   : Astro.props.title);
-const title = `${heading} | ${name}`;
+const title = `${name} | ${heading}`;
 const description = (seo?.description?.[locale] ?? Astro.props.description).replace(/\s+/g, ' ').trim();
 const site = !import.meta.env.DEV && !seo?.noindex ? Astro.site : undefined;
 const absolute = (path: string) => site && new URL(path, site).href;

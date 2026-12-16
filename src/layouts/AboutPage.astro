@@ -78,7 +78,7 @@ const details = [
         {details.map(({ title, items }) => (
           <section>
             <h2>{title}</h2>
-            <ul role="list">
+            <ul class="about-specialties" role="list">
               {items?.map((item) => <li>{item[locale]}</li>)}
             </ul>
           </section>

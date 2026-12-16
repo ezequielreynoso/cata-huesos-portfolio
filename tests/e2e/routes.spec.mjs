@@ -43,7 +43,7 @@ for (const { path, pair, lang, project } of routes) {
     await fits(page);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page).toHaveTitle(/\S.+Cata Huesos/);
+    await expect(page).toHaveTitle(/^Cata Huesos \| \S.+$/);
     const description = await page.locator('meta[name=description]').getAttribute('content');
     expect(description.trim()).toBeTruthy();
     for (const [i, language] of ['es', 'en'].entries()) {

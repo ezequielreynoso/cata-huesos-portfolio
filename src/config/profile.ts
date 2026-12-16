@@ -60,4 +60,24 @@ export const profile: ArtistProfile = {
     { name: { es: 'BITT Animation', en: 'BITT Animation' } },
     { name: { es: 'Drasik Studio', en: 'Drasik Studio' } },
   ],
+  software: [
+  { es: 'Adobe Photoshop', en: 'Adobe Photoshop' },
+  { es: 'Adobe After Effects', en: 'Adobe After Effects' },
+  { es: 'Toon Boom Harmony', en: 'Toon Boom Harmony' },
+  { es: 'Clip Studio Paint', en: 'Clip Studio Paint' },
+  ],
+  education: [
+  {
+    es: 'Licenciatura en Artes Audiovisuales (2024 — UNLP)',
+    en: 'Bachelor’s Degree in Audiovisual Arts (2024 — UNLP)',
+  },
+  {
+    es: 'Tecnicatura en Realización de Cine Animado (2024 — IDAC)',
+    en: 'Associate Degree in Animated Filmmaking (2024 — IDAC)',
+  },
+  {
+    es: 'Bachiller en Artes Visuales (2015 — UNLP)',
+    en: 'High School Diploma in Visual Arts (2015 — UNLP)',
+  },
+],
 };
