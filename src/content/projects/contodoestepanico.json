@@ -9,6 +9,12 @@
     "es": "Cortometraje de animación 2D.",
     "en": "2D animation short."
   },
+  "seo": {
+    "description": {
+      "es": "Mirá Con todo este pánico, Atte., un cortometraje de animación 2D. Explorá el storyboard, los fondos y el diseño de personajes.",
+      "en": "Watch With All This Panic, a 2D animated short, and explore its storyboard, background art and character designs."
+    }
+  },
   "category": "animation",
   "year": 2024,
   "layout": "video",

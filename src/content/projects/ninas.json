@@ -9,6 +9,16 @@
     "es": "Cortometraje guionado por Nuria Mattos, basado en una investigación sobre las causas que llevan a las mujeres, desde edades tempranas, a interiorizar silenciosamente la tendencia a sexualizarse para adquirir valor dentro de una sociedad masculinista.",
     "en": "A short film written by Nuria Mattos, based on research into the factors that lead women, from an early age, to silently internalize the tendency to sexualize themselves in order to gain value within a male-dominated society."
   },
+  "seo": {
+    "description": {
+      "es": "Cortometraje con guion de Nuria Mattos sobre la hipersexualización de las mujeres desde edades tempranas. Incluye estudios conceptuales del proyecto.",
+      "en": "A short film written by Nuria Mattos about the hypersexualization of women from an early age. Explore the film and its concept art."
+    },
+    "title": {
+      "es": "La hipersexualización de la mujer en edades tempranas",
+      "en": "The Hypersexualization of Women from an Early Age"
+    }
+  },
   "category": "animation",
   "year": 2020,
   "layout": "video",

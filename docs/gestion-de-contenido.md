@@ -244,3 +244,34 @@ Identifica los JSON con `"placeholder": true`. Cuando tengas las obras definitiv
 5. El formulario envía por POST y utiliza el campo antispam `_gotcha` que reconoce Formspree. Con JavaScript, muestra la respuesta en la página. Sin JavaScript, un endpoint válido recibe un envío HTML normal. El campo `email` contiene la dirección para responder a quien escribe. Usa solo el endpoint público en la configuración del sitio. Las credenciales de la cuenta se administran en Formspree.
 
 Para comprobar la interfaz sin enviar correos reales, intercepta las peticiones al endpoint en tu navegador de pruebas y devuelve respuestas de éxito y de error. Un envío real requiere autorización.
+
+## Metadatos opcionales de una obra
+
+Al publicar una ficha, Astro reutiliza `title`, la disciplina, `description` y `cover`. No hace falta duplicar estos datos. Si la descripción visible es extensa o el título necesita contexto, añade solo los campos que quieras ajustar dentro de `seo`. Este fragmento usa la ficha existente de Luciente como ejemplo.
+
+```json
+{
+  "seo": {
+    "title": {
+      "es": "Luciente · Ilustración de libro infantojuvenil",
+      "en": "Luciente · Children’s book illustration"
+    },
+    "description": {
+      "es": "Ilustraciones de Cata Huesos para Luciente, libro de Hector E. Martinez publicado por Editorial Rubin.",
+      "en": "Illustrations by Cata Huesos for Luciente, written by Hector E. Martinez and published by Editorial Rubin."
+    },
+    "image": {
+      "src": "../../assets/projects/luciente/portada-01.jpg",
+      "alt": {
+        "es": "Portada de Luciente.",
+        "en": "Cover of Luciente."
+      }
+    }
+  }
+}
+```
+
+- Escribe ambos idiomas en cada campo localizado que incluyas. El título SEO reemplaza la combinación automática de título y disciplina. La plantilla siempre añade la marca. Estos campos no cambian los textos visibles.
+- `seo.image` acepta el mismo formato local que `cover`. Selecciona una imagen autorizada y describe lo que muestra. La tarjeta de 1200 × 630 conserva la obra completa con márgenes. Verifica el JPG en `dist/social/work-<slug>.jpg`.
+- Usa `"noindex": true` dentro de `seo` para excluir las dos versiones del sitemap y pedir que no se indexen. La obra sigue pública, con su URL, enlaces e imágenes. No uses esta opción para material confidencial.
+- Mantén los créditos y la descripción visibles al día. Verifica nombres, funciones y traducciones con la artista. No añadas fechas, clientes ni atribuciones sin confirmar.

@@ -1,0 +1,37 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+import { locales, pageUrl, copy } from '../lib/i18n';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 · Página no encontrada / Page not found | Cata Huesos</title>
+  </head>
+  <body>
+    <main class="shell">
+      <img src="/logo.png" alt="Cata Huesos" width="180" height="55" />
+      <h1>404</h1>
+      {locales.map(locale => (
+        <section lang={locale}>
+          <h2>{locale === 'es' ? 'Esta página no existe.' : 'This page doesn’t exist.'}</h2>
+          <nav aria-label={locale === 'es' ? 'Secciones' : 'Sections'}>
+            <a class="text-link" href={pageUrl(locale, 'home')}>{locale === 'es' ? 'Inicio' : 'Home'}</a>
+            <a class="text-link" href={pageUrl(locale, 'illustrations')}>{copy[locale].illustrations}</a>
+            <a class="text-link" href={pageUrl(locale, 'animation')}>{copy[locale].animation}</a>
+          </nav>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>
+<style>
+  main { display: grid; align-content: center; gap: 2rem; padding-block: 3rem; }
+  h1 { font-size: clamp(4rem, 12vw, 9rem); line-height: 1; }
+  h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+  nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1rem; }
+</style>

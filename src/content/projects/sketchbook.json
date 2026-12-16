@@ -8,6 +8,12 @@
     "es": "Ilustraciones de mi sketchbook.",
     "en": "Illustrations from my sketchbook."
   },
+  "seo": {
+    "description": {
+      "es": "Una selección de dibujos del sketchbook de Cata Huesos. Recorré la serie y ampliá cada ilustración para ver los detalles.",
+      "en": "A selection of drawings from the sketchbook of Cata Huesos. Browse the series and zoom in on each illustration for a closer look."
+    }
+  },
   "category": "illustration",
   "year": 2025,
   "layout": "single",

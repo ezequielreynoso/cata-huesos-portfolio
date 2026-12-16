@@ -1,0 +1,85 @@
+---
+import { locales, pageUrl, type Locale, type Page } from '../lib/i18n';
+import type { Project } from '../lib/projects';
+import { socialProfiles } from '../config/social';
+import { profile } from '../config/profile';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+  title: string;
+  description: string;
+  project?: Project['data'];
+}
+
+const { locale, page, project } = Astro.props;
+const es = locale === 'es';
+const seo = project?.seo;
+const name = 'Cata Huesos';
+const category = {
+  animation: es ? 'Animación 2D' : '2D animation',
+  illustration: es ? 'Ilustración' : 'Illustration',
+  experiments: es ? 'Experimentación' : 'Experiments',
+};
+const heading = seo?.title?.[locale] ?? (project
+  ? `${project.title[locale]} · ${category[project.category]}`
+  : Astro.props.title);
+const title = `${heading} | ${name}`;
+const description = (seo?.description?.[locale] ?? Astro.props.description).replace(/\s+/g, ' ').trim();
+const site = !import.meta.env.DEV && !seo?.noindex ? Astro.site : undefined;
+const absolute = (path: string) => site && new URL(path, site).href;
+const urlFor = (language: Locale) => absolute(pageUrl(language, page, project?.slug));
+const url = urlFor(locale);
+const image = absolute(project ? `/social/work-${project.slug}.jpg` : '/social/portfolio.jpg');
+const alt = (seo?.image ?? project?.cover)?.alt[locale] ?? name;
+const person = {
+  '@type': 'Person', '@id': absolute('/#artist'), name,
+  description: profile.biography[locale].introduction,
+  url: absolute(pageUrl(locale, 'about')),
+  sameAs: socialProfiles.flatMap(({ href }) => href ? [href] : []),
+};
+const website = {
+  '@type': 'WebSite', '@id': absolute('/#website'), name,
+  url: absolute('/'), inLanguage: locales, creator: { '@id': person['@id'] },
+};
+const work = project && {
+  '@type': project.category === 'illustration' ? 'VisualArtwork' : 'CreativeWork',
+  name: project.title[locale], description, url, image, inLanguage: locale,
+  contributor: [{ '@id': person['@id'] }],
+  creditText: project.credits?.map(c => `${c.role[locale]} — ${c.name}`),
+};
+const graph = [website, person, {
+  '@type': page === 'about' ? 'ProfilePage' : page === 'contact' ? 'ContactPage' : 'WebPage',
+  name: heading, url, description, image, inLanguage: locale,
+  isPartOf: { '@id': website['@id'] },
+  mainEntity: page === 'about' ? { '@id': person['@id'] } : work,
+}];
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{!site ? <meta name="robots" content="noindex, nofollow" /> : (
+  <>
+    <link rel="canonical" href={url} />
+    {locales.map(language => <link rel="alternate" hreflang={language} href={urlFor(language)} />)}
+    <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:locale" content={es ? 'es_AR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={es ? 'en_US' : 'es_AR'} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={alt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={alt} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@graph': graph,
+    }).replace(/</g, '\\u003c')} />
+  </>
+)}

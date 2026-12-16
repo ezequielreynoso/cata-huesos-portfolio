@@ -29,7 +29,7 @@ const split = (layout === 'single' || (layout === 'video' && !project.video)) &&
 const leadVideo = layout === 'video' && project.video;
 const hasImages = !leadVideo || project.gallery?.length || project.process?.some(({ images }) => images?.length);
 ---
-<BaseLayout {locale} page="project" slug={project.slug} {title} {description}>
+<BaseLayout {locale} page="project" {project} {title} {description}>
   <article class="shell project-detail" data-project-layout={layout}>
     <a class="text-link project-back" href={navigation.href}><span class="arrow-icon arrow-back" aria-hidden="true"></span> {navigation.back}</a>
     <div class:list={['project-lead', { 'project-lead--split': split, 'project-lead--gallery': layout === 'gallery' }]}>

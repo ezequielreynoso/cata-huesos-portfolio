@@ -8,6 +8,12 @@
     "es": "Serie de ilustraciones sobre vampiros.",
     "en": "A series of illustrations about vampires."
   },
+  "seo": {
+    "description": {
+      "es": "Vampirxs es una serie de ilustraciones de Cata Huesos sobre vampiros. Explorá la galería y ampliá cada obra para verla en detalle.",
+      "en": "Vampires is an illustration series by Cata Huesos. Browse the gallery and zoom in for a closer look at each work."
+    }
+  },
   "category": "illustration",
   "year": 2026,
   "layout": "single",

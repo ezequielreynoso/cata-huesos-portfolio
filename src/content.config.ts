@@ -59,6 +59,12 @@ const projects = defineCollection({
 
     return z.object({
       slug: projectSlug,
+      seo: z.object({
+        title: localized.optional(),
+        description: localized.optional(),
+        image: projectImage.optional(),
+        noindex: z.boolean().optional(),
+      }).optional(),
       title: localized,
       description: localized,
 
