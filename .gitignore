@@ -6,3 +6,6 @@ dist/
 .env
 .env.*
 !.env.example
+.testing/
+playwright-report/
+test-results/

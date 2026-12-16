@@ -79,6 +79,23 @@ Para acceder desde un celular conectado a la misma red, ejecutar `npm run dev --
 | `npm run build` | Valida contenido y genera el sitio estático en `dist/` |
 | `npm run preview` | Permite probar localmente el build de producción |
 
+## Pruebas antes de integrar
+
+Con Node 24 y las dependencias instaladas, ejecuta estos comandos desde la raíz en Windows o Linux.
+
+```sh
+npx playwright install chromium
+npm run validate:content
+npm run check
+npm run build
+npm test
+npm run audit:ci
+```
+
+En Linux sin bibliotecas de navegador usa `npx playwright install --with-deps chromium`. El comando `npm test` ejecuta las pruebas unitarias, compila una copia aislada con datos de prueba y recorre el sitio con Chromium y axe. Nunca publiques `.testing/`. Los servicios externos se interceptan. La salida de publicación sigue siendo `dist/`.
+
+Para repetir solo una parte, usa `npm run test:unit`, `npm run test:integration`, `npm run test:e2e` o `npm run test:a11y`. Los dos últimos necesitan la salida reciente de integración. La [guía de testing](docs/testing-6.5.md) explica la matriz de navegadores, los informes, las alertas conocidas de npm y las verificaciones manuales.
+
 ## Navegación
 
 | Sección | Español | Inglés |

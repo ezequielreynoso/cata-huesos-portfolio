@@ -15,3 +15,10 @@
 - Comprueba en `src/lib/project-schema.ts` los campos admitidos y en `src/lib/validate-content.ts` las comprobaciones de recursos. Mantén las imágenes dentro de `src/assets/projects/` y verifica los medios públicos, pistas y CV. Marca el contenido de ejemplo con `placeholder: true`. Usa material propio o autorizado y publica datos personales, enlaces o colaboraciones solo cuando Cata los facilite.
 - Prioriza contenido local y componentes nativos. Añade una dependencia o integración solo cuando el alcance y la funcionalidad lo requieran.
 - Mantén `SITE_ENV=preview` y `SITE_URL` vacío fuera de producción. En Cloudflare Pages, la indexación se reserva a `main` con origen HTTPS verificado. Nunca incluyas secretos en `PUBLIC_*`, JSON ni recursos públicos. Conserva los informes históricos al actualizar las guías.
+
+## Pruebas de regresión
+
+- Después de compilar, ejecuta `npm test` con Chromium instalado y `npm run audit:ci`. Consulta `docs/testing-6.5.md` para repetir grupos de pruebas y ejecutar Firefox y WebKit. Indica motores, versiones, emulación y limitaciones reales.
+- Conserva el catálogo dinámico de `tests/catalog.mjs`. Añade los casos negativos y obras sintéticas en el espacio aislado de integración. Repite `npm run test:integration` tras cambios de sitio antes de reutilizar Playwright. Nunca publiques `.testing/`, trazas ni resultados locales.
+- Intercepta los servicios externos incluso cuando JavaScript esté deshabilitado. No uses datos personales reales. Espera señales del navegador o de la interfaz en lugar de pausas fijas. Comprueba la causa de un fallo antes de modificar el sitio.
+- Mantén las dependencias de pruebas en desarrollo. Revisa los avisos de npm por identificador y gravedad antes de cambiar las excepciones. No silencies las incidencias nuevas.

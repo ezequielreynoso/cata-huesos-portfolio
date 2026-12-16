@@ -1,0 +1,64 @@
+name: Portfolio
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Regresión del portfolio
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      SITE_ENV: preview
+      SITE_URL: ''
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run audit:ci
+      - run: npm run validate:content
+      - run: npm run check
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npm run test:integration
+      - name: Instalar Chromium
+        if: github.event_name != 'workflow_dispatch'
+        run: npx playwright install --with-deps --no-shell chromium
+      - name: Instalar los tres motores
+        if: github.event_name == 'workflow_dispatch'
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Navegación, interacción y accesibilidad
+        if: github.event_name != 'workflow_dispatch'
+        run: npx playwright test --project=chromium
+      - name: Matriz ampliada
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run test:browsers
+      - name: Guardar informe y diagnósticos de fallos
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-${{ github.run_attempt }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
