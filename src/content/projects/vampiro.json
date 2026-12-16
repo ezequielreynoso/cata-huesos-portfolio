@@ -20,16 +20,16 @@
   "cover": {
     "src": "../../assets/projects/vampiro/portada.jpg",
     "alt": {
-      "es": "Dos vampiros.",
-      "en": "Two vampires."
+      "es": "Dos vampiros de pelo en puntas y ropa a rayas y a cuadros sobre fondo negro.",
+      "en": "Two spiky-haired vampires in striped and plaid clothes against black."
     }
   },
   "gallery": [
   {
     "src": "../../assets/projects/vampiro/vampiro2.png",
     "alt": {
-      "es": "Primera imagen de la serie.",
-      "en": "First image of the series."
+      "es": "Vampiro de pelo verde y cara violeta con mangas largas a rayas.",
+      "en": "Green-haired vampire with a purple face and long striped sleeves."
     },
     "span": "half",
     "maxWidth": 720
@@ -37,8 +37,8 @@
   {
     "src": "../../assets/projects/vampiro/vampiro3.jpg",
     "alt": {
-      "es": "Segunda imagen de la serie.",
-      "en": "Second image of the series."
+      "es": "Una figura pequeña bajo una ventana iluminada, rodeada de rosas rojas y espinas.",
+      "en": "A small figure beneath a lit window, surrounded by red roses and thorns."
     },
     "span": "half",
     "maxWidth": 720

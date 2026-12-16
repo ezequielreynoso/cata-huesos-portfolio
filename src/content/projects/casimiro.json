@@ -24,8 +24,8 @@
   "cover": {
     "src": "../../assets/projects/casimiro/portada.jpg",
     "alt": {
-      "es": "Un pequeño vampiro hablándole a una planta.",
-      "en": "A small vampire talking to a plant."
+      "es": "Un pequeño vampiro le habla a un cactus en una maceta. Sobre ellos flotan globos con dibujos de plantas.",
+      "en": "A little vampire talks to a potted cactus. Speech bubbles filled with plants float above them."
     }
   },
   "process": [
@@ -38,16 +38,16 @@
       {
         "src": "../../assets/projects/casimiro/concept-01.jpg",
         "alt": {
-          "es": "Estudio conceptual del personaje.",
-          "en": "Concept study for the character."
+          "es": "Bocetos en rojo del vampiro de frente y de perfil, con detalles de la cara.",
+          "en": "Red sketches of the vampire from the front and side, with facial details."
         },
         "span": "half"
       },
       {
         "src": "../../assets/projects/casimiro/concept-02.jpg",
         "alt": {
-          "es": "Boceto para la ilustración.",
-          "en": "Sketch for the illustration."
+          "es": "Boceto en color del vampiro sentado junto al cactus bajo varios globos de diálogo.",
+          "en": "Color sketch of the vampire sitting beside the cactus beneath several speech bubbles."
         },
         "span": "half"
       }

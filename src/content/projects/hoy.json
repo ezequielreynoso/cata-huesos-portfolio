@@ -24,16 +24,16 @@
   "cover": {
     "src": "../../assets/projects/hoy/imagen1.jpg",
     "alt": {
-      "es": "Ilustración completa.",
-      "en": "Full illustration."
+      "es": "Contraportada de HOY con nueve viñetas en una cuadrícula de tres por tres.",
+      "en": "Back cover of HOY with nine comic panels in a three-by-three grid."
     }
   },
   "gallery": [
   {
     "src": "../../assets/projects/hoy/proyecto01.jpg",
     "alt": {
-      "es": "Primera imagen de la serie.",
-      "en": "First image of the series."
+      "es": "Portada de HOY con tres personajes que leen juntos bajo el título blanco.",
+      "en": "Cover of HOY with three characters reading together beneath the white title."
     },
     "span": "half",
     "maxWidth": 720
@@ -41,8 +41,8 @@
   {
     "src": "../../assets/projects/hoy/imagen2.jpg",
     "alt": {
-      "es": "Segunda imagen de la serie.",
-      "en": "Second image of the series."
+      "es": "Fotografía del libro abierto en la página de las nueve viñetas.",
+      "en": "Photograph of the open book showing the page with nine comic panels."
     },
     "span": "half",
     "maxWidth": 720

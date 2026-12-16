@@ -100,6 +100,8 @@ Para incorporar un proyecto, agregar sus recursos gráficos a `src/assets/projec
 
 Los proyectos pueden utilizar tres formatos de presentación: `single`, `gallery` o `video`. También admiten galerías adicionales, portadas alternativas, videos, procesos creativos y créditos. Los proyectos destacados se seleccionan mediante `featured: true`; la Home muestra hasta seis entradas destacadas de ilustración o animación, ordenadas por `order` y luego por slug.
 
+Para los clips sin sonido, `previewDescription` describe el movimiento en español e inglés. En un MP4 local, `video.captions` enlaza las dos pistas WebVTT y `video.transcript` ofrece una descripción textual de imagen y sonido. Los tres campos son opcionales y usan objetos con claves `es` y `en`. Ver [guía de edición accesible](docs/gestion-de-contenido.md#accesibilidad-antes-de-publicar) e [informe de la fase 6.3](docs/accesibilidad-6.3.md).
+
 La configuración centralizada permite actualizar el contenido sin modificar los componentes:
 
 | Archivo | Contenido |

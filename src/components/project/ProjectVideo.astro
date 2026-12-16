@@ -1,7 +1,7 @@
 
 ---
 import VimeoPlayer from '../VimeoPlayer.astro';
-import { copy, type Locale } from '../../lib/i18n';
+import { copy, languageNames, type Locale } from '../../lib/i18n';
 import type { Project } from '../../lib/projects';
 import { getVimeoVideo } from '../../lib/vimeo';
 
@@ -64,11 +64,18 @@ const embedded = 'url' in video
           kind="captions"
           src={video.captions[locale]}
           srclang={locale}
+          label={languageNames[locale]}
           default
         />
       )}
 
     </video>
+    {video.transcript && (
+      <details>
+        <summary>{t.transcript}</summary>
+        <p>{video.transcript[locale]}</p>
+      </details>
+    )}
 
   </div>
 

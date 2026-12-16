@@ -5,18 +5,24 @@ interface Props { locale: Locale }
 
 const { locale } = Astro.props;
 const t = copy[locale];
+const directions = ['left', 'up', 'down', 'right'] as const;
 ---
 <dialog class="project-lightbox" aria-labelledby="lightbox-title" data-project-lightbox data-position={t.imagePosition}>
   <h2 id="lightbox-title" class="sr-only">{t.lightbox}</h2>
   <div class="lightbox-toolbar">
-    <p data-lightbox-counter aria-live="polite" aria-atomic="true"></p>
-    <button class="lightbox-button" type="button" data-zoom-in={t.zoomIn} data-zoom-out={t.zoomOut} aria-label={t.zoomIn}>
+    <div class="lightbox-info">
+      <p data-lightbox-counter aria-live="polite" aria-atomic="true"></p>
+      <span data-zoom-level role="status"></span>
+    </div>
+    <button class="lightbox-button" type="button" data-zoom-in={t.zoomIn} data-zoom-out={t.resetZoom} aria-label={t.zoomIn}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="10" cy="10" r="7" />
         <path d="m15 15 6 6M7 10h6" />
         <path class="zoom-plus" d="M10 7v6" />
       </svg>
     </button>
+    <button class="lightbox-button zoom-step" type="button" data-step="-1" aria-label={t.zoomOut}><span aria-hidden="true">−</span></button>
+    <button class="lightbox-button zoom-step" type="button" data-step="1" aria-label={t.zoomIn}><span aria-hidden="true">+</span></button>
     <form method="dialog">
       <button class="lightbox-button lightbox-close" type="submit" aria-label={t.closeLightbox} autofocus>
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -30,11 +36,18 @@ const t = copy[locale];
     <img draggable="false" data-lightbox-preview alt="" />
     <img class="lightbox-neighbor" data-lightbox-neighbor="next" draggable="false" alt="" aria-hidden="true" decoding="async" />
   </div>
-  <div class="lightbox-controls" data-lightbox-controls hidden>
-    <button class="lightbox-button" type="button" data-lightbox-previous aria-label={t.previousImage}>
+  <div class="lightbox-controls" data-lightbox-controls>
+    <button class="lightbox-button" type="button" data-lightbox-previous aria-label={t.previousImage} title={t.previousImage}>
       <span class="arrow-icon arrow-back" aria-hidden="true"></span>
     </button>
-    <button class="lightbox-button" type="button" data-lightbox-next aria-label={t.nextImage}>
+    {directions.map(direction => (
+      <button class="lightbox-button pan-step" type="button" data-pan={direction} aria-label={t.pan[direction]} title={t.pan[direction]}>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 10h14m-6-6 6 6-6 6" />
+        </svg>
+      </button>
+    ))}
+    <button class="lightbox-button" type="button" data-lightbox-next aria-label={t.nextImage} title={t.nextImage}>
       <span class="arrow-icon arrow-forward" aria-hidden="true"></span>
     </button>
   </div>
@@ -72,7 +85,11 @@ const t = copy[locale];
     let index = 0;
     let trigger: HTMLAnchorElement | undefined;
 
+    const level = dialog.querySelector<HTMLElement>('[data-zoom-level]')!;
+    const increase = dialog.querySelector<HTMLButtonElement>('[data-step="1"]')!;
+    let announceTimer: number;
     let scale = 1;
+    let zoomTarget: number | undefined;
     let zoomFrame: number | undefined;
     const fingers = new Map<number, PointerEvent>();
     let tapStart: PointerEvent | undefined;
@@ -99,6 +116,7 @@ const t = copy[locale];
     };
 
     const stopTransition = () => {
+      zoomTarget = undefined;
       if (zoomFrame !== undefined) {
         cancelAnimationFrame(zoomFrame);
         zoomFrame = undefined;
@@ -114,6 +132,15 @@ const t = copy[locale];
       const active = scale > 1;
       preview.style.setProperty('--lightbox-scale', String(scale));
       dialog.toggleAttribute('data-zoomed', active);
+      if (!active && document.activeElement?.matches('[data-pan], [data-step]')) {
+        zoom.focus({ preventScroll: true });
+      }
+      increase.setAttribute('aria-disabled', String(scale === 4));
+      // Announce the settled value instead of every frame of a pinch.
+      clearTimeout(announceTimer);
+      announceTimer = window.setTimeout(() => {
+        level.textContent = dialog.open ? Math.round(scale * 100) + '%' : '';
+      }, 150);
       zoom.ariaLabel = (active ? zoom.dataset.zoomOut : zoom.dataset.zoomIn) ?? '';
       stage.tabIndex = active ? 0 : -1;
       images.schedule();
@@ -160,6 +187,7 @@ const t = copy[locale];
         return;
       }
 
+      zoomTarget = target;
       const started = performance.now();
       const tick = (now: number) => {
         zoomFrame = undefined;
@@ -169,6 +197,7 @@ const t = copy[locale];
         const eased = progress * progress * (3 - 2 * progress);
         applyScale(progress === 1 ? target : initialScale + (target - initialScale) * eased);
         if (progress < 1) zoomFrame = requestAnimationFrame(tick);
+        else zoomTarget = undefined;
       };
       zoomFrame = requestAnimationFrame(tick);
     };
@@ -177,12 +206,38 @@ const t = copy[locale];
       animateZoom(scale > 1 ? 1 : 2, x, y);
     };
 
-    zoom.addEventListener('click', () => {
+    const zoomAtCenter = (target: number) => {
       lastTap = undefined;
       finishPendingSlide();
       const frame = stage.getBoundingClientRect();
-      animateZoom(scale > 1 ? 1 : 2, frame.left + frame.width / 2, frame.top + frame.height / 2);
-    });
+      animateZoom(target, frame.left + frame.width / 2, frame.top + frame.height / 2);
+    };
+
+    zoom.addEventListener('click', () => zoomAtCenter(scale > 1 ? 1 : 2));
+
+    for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => {
+        // Snap to the next quarter step, even after a free pinch.
+        const start = zoomTarget ?? scale;
+        const target = button.dataset.step === '1'
+          ? (Math.floor(start * 4) + 1) / 4
+          : (Math.ceil(start * 4) - 1) / 4;
+        if (target >= 1 && target <= 4) zoomAtCenter(target);
+      });
+    }
+
+    for (const button of controls.querySelectorAll<HTMLButtonElement>('[data-pan]')) {
+      button.addEventListener('click', () => {
+        const direction = button.dataset.pan;
+        const dx = direction === 'left' ? -1 : direction === 'right' ? 1 : 0;
+        const dy = direction === 'up' ? -1 : direction === 'down' ? 1 : 0;
+        stage.scrollBy({
+          left: dx * stage.clientWidth * 0.6,
+          top: dy * stage.clientHeight * 0.6,
+          behavior: 'instant',
+        });
+      });
+    }
 
     // Safari also sends proprietary gesture events during a pinch.
     for (const type of ['gesturestart', 'gesturechange']) {
@@ -192,7 +247,8 @@ const t = copy[locale];
 
     dialog.addEventListener('pointerdown', (event) => {
       finishPendingSlide();
-      stopTransition();
+      // Repeated step presses build on the destination of the current animation.
+      if (!(event.target instanceof Element && event.target.closest('[data-step]'))) stopTransition();
 
       if (!fingers.size) suppressClick = false;
       if (event.pointerType !== 'touch') {
@@ -482,8 +538,8 @@ const t = copy[locale];
       });
     });
 
+    controls.toggleAttribute('data-single', links.length === 1);
     if (links.length > 1) {
-      controls.hidden = false;
       const navigate = (step: number) => show((pendingSlide ?? index) + step);
       dialog.querySelector('[data-lightbox-previous]')?.addEventListener('click', () => navigate(-1));
       dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => navigate(1));
@@ -507,6 +563,8 @@ const t = copy[locale];
     dialog.addEventListener('close', () => {
       if (dialog.open) return;
       resetView();
+      clearTimeout(announceTimer);
+      level.textContent = '';
       images.clear();
       previousPreview.removeAttribute('src');
       nextPreview.removeAttribute('src');

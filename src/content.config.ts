@@ -30,6 +30,7 @@ const projects = defineCollection({
     const localVideo = z.object({
       src: z.string().regex(/^\/(?!\/)[^?#]+\.mp4$/i),
       captions: localized.optional(),
+      transcript: localized.optional(),
       poster: z.string().optional(),
       maxWidth: z.number().int().positive().optional(),
     });
@@ -89,6 +90,7 @@ const projects = defineCollection({
 
       video: video.optional(),
 
+      previewDescription: localized.optional(),
       previewVideo: z.string()
         .regex(/^\/(?!\/)[^?#\\]+\.(?:mp4|webm)$/i)
         .optional(),
