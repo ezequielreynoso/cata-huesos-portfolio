@@ -92,10 +92,14 @@ const widths = (carousel
     <button
       type="button"
       class="project-preview-indicator"
+      aria-describedby={project.previewDescription && `preview-${project.slug}`}
       data-play={`${t.playPreview}: ${project.title[locale]}`}
       data-pause={t.pausePreviews}
       aria-label={`${t.playPreview}: ${project.title[locale]}`}
     ></button>
+    {project.previewDescription && (
+      <span class="sr-only" id={`preview-${project.slug}`}>{project.previewDescription[locale]}</span>
+    )}
   </div>
 )}
 

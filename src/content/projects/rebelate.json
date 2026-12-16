@@ -25,16 +25,16 @@
   "cover": {
     "src": "../../assets/projects/rebelate/poster.png",
     "alt": {
-      "es": "Dos chicas en una marcha.",
-      "en": "Two girls at a protest."
+      "es": "Portada rosa de «Rebélate, revista x Espreb» con dos chicas en una marcha.",
+      "en": "Pink cover of “Rebélate, revista x Espreb” showing two girls at a protest."
     }
   },
   "gallery": [
     {
       "src": "../../assets/projects/rebelate/portada.png",
       "alt": {
-        "es": "Ilustración finalizada.",
-        "en": "Finalized illustration."
+        "es": "Dos chicas sonríen entre la multitud. Una levanta el puño y abraza a la otra.",
+        "en": "Two girls smile in a crowd. One raises her fist and puts her arm around the other."
       },
       "span": "half"
     }
@@ -49,8 +49,8 @@
         {
           "src": "../../assets/projects/rebelate/concept-01.jpg",
           "alt": {
-            "es": "Boceto del dibujo.",
-            "en": "Sketch for the illustration."
+            "es": "Boceto en blanco y negro de las dos chicas en la marcha, con la multitud al fondo.",
+            "en": "Black-and-white sketch of the two girls at the protest with the crowd behind them."
           },
           "span": "half"
         }

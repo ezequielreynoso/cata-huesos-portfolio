@@ -21,8 +21,8 @@
   "cover": {
     "src": "../../assets/projects/jijiji/portada.png",
     "alt": {
-      "es": "Fotograma de la animación.",
-      "en": "Frame from the animation."
+      "es": "Una figura con remera «Ji Ji Ji» levanta los brazos entre círculos blancos y banderas.",
+      "en": "A figure in a “Ji Ji Ji” T-shirt raises both arms among white circles and flags."
     }
   },
   "video": {
@@ -32,6 +32,10 @@
     "maxWidth": 650
   },
   "previewVideo": "/previews/web/jijiji.mp4",
+  "previewDescription": {
+    "es": "El personaje levanta los brazos y baila mientras se aleja entre círculos y banderas.",
+    "en": "The character raises both arms and dances away among circles and flags."
+  },
   "process": [
     {
       "title": {
@@ -42,24 +46,24 @@
         {
           "src": "../../assets/projects/jijiji/concept-01.png",
           "alt": {
-            "es": "Primer estudio conceptual del proyecto.",
-            "en": "First concept study for the project."
+            "es": "Bocetos de rostros y gestos con distintas expresiones sobre fondo lila.",
+            "en": "Sketches of faces and gestures with different expressions against lilac."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/jijiji/concept-02.jpg",
           "alt": {
-            "es": "Segundo estudio conceptual del proyecto.",
-            "en": "Second concept study for the project."
+            "es": "Dos vistas del personaje con remera «Ji Ji Ji», de frente y de perfil.",
+            "en": "Front and side views of the character in a “Ji Ji Ji” T-shirt."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/jijiji/concept-03.jpg",
           "alt": {
-            "es": "Tercer estudio conceptual del proyecto.",
-            "en": "Third concept study for the project."
+            "es": "Personaje sonriente de pelo oscuro con remera «Ji Ji Ji» sobre un fondo gris y blanco.",
+            "en": "Smiling dark-haired character in a “Ji Ji Ji” T-shirt against a gray and white background."
           },
           "span": "half"
         }
@@ -73,6 +77,14 @@
       "video": {
         "src": "/videos/jijiji-animatic.mp4",
         "poster": "/videos/jijiji-animatic.webp",
+        "captions": {
+          "es": "/videos/jijiji-animatic-es.vtt",
+          "en": "/videos/jijiji-animatic-en.vtt"
+        },
+        "transcript": {
+          "es": "Suena música instrumental rítmica, sin diálogo. En dibujos en blanco y negro, una chica dibuja en una mesa junto a una radio. De pronto levanta la cabeza y el pelo le vuela sobre la cara.",
+          "en": "Rhythmic instrumental music plays without dialogue. In black-and-white sketches, a girl draws at a table beside a radio. Suddenly she lifts her head and her hair flies across her face."
+        },
         "maxWidth": 550
       }
     }

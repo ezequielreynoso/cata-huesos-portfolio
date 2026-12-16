@@ -25,8 +25,8 @@
   "cover": {
     "src": "../../assets/projects/ninas/portada.png",
     "alt": {
-      "es": "Fotograma del cortometraje.",
-      "en": "Frame from the short film."
+      "es": "Primer plano en blanco y negro de un rostro con pelo oscuro, ojos redondos y una oreja visible.",
+      "en": "Black-and-white close-up of a face with dark hair, round eyes and one visible ear."
     }
   },
   "video": {
@@ -36,6 +36,10 @@
     "maxWidth": 1000
   },
   "previewVideo": "/previews/web/ninas.mp4",
+  "previewDescription": {
+    "es": "En blanco y negro, cambian las facciones, las proporciones del cuerpo y el peinado del personaje.",
+    "en": "In black and white, the character’s facial features, body proportions and hairstyle change."
+  },
   "process": [
     {
       "title": {
@@ -46,32 +50,32 @@
         {
           "src": "../../assets/projects/ninas/concept-01.jpg",
           "alt": {
-            "es": "Primer estudio conceptual del proyecto.",
-            "en": "First concept study for the project."
+            "es": "Dos bocetos de una figura sentada de pelo largo con distintas posturas de las piernas.",
+            "en": "Two sketches of a seated long-haired figure with different leg positions."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/ninas/concept-02.jpg",
           "alt": {
-            "es": "Segundo estudio conceptual del proyecto.",
-            "en": "Second concept study for the project."
+            "es": "Dos diseños de ropa sobre maniquíes y un personaje pequeño a un lado.",
+            "en": "Two outfits on dress forms with a small character to one side."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/ninas/concept-03.jpg",
           "alt": {
-            "es": "Tercer estudio conceptual del proyecto.",
-            "en": "Third concept study for the project."
+            "es": "Tres diseños de personaje de menor a mayor altura, sobre fondo blanco.",
+            "en": "Three character designs arranged from shortest to tallest on a white background."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/ninas/concept-04.jpg",
           "alt": {
-            "es": "Cuarto estudio conceptual del proyecto.",
-            "en": "Fourth concept study for the project."
+            "es": "Una figura en un sillón y, en detalle, un teléfono con imágenes y corazones.",
+            "en": "A figure in an armchair and a close-up of a phone showing images and hearts."
           },
           "span": "half"
         }

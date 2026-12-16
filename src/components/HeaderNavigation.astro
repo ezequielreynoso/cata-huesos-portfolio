@@ -23,7 +23,7 @@ const links = ['illustrations', 'animation', 'about', 'contact'] as const;
       aria-current={language === locale ? 'page' : undefined}
       lang={language}
       hreflang={language}
-      aria-label={languageNames[language]}
+      aria-label={`${language.toUpperCase()} — ${languageNames[language]}`}
     >{language.toUpperCase()}</a>
   ))}
 </nav>

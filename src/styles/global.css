@@ -11,6 +11,7 @@
   --color-terracotta: #390f24;
 
   --color-olive: #838b70;
+  --color-control-border: #8f727d;
   --color-rule: #dbcec0;
 
   --font-serif: "Fraunces Variable", Georgia, serif;
@@ -40,7 +41,14 @@ body {
   flex-direction: column;
 }
 
-main { flex: 1; }
+main { flex: 1; overflow-wrap: anywhere; }
+main :is(a, button, input, textarea):focus-visible {
+  z-index: 3;
+}
+main :is(a, input, textarea):focus-visible {
+  position: relative;
+}
+main:focus-visible { outline-offset: -3px; }
 
 .shell {
   width: min(calc(100% - 2 * var(--gutter)), var(--page-width));
@@ -54,12 +62,13 @@ main { flex: 1; }
 
 .skip-link {
   position: fixed;
-  z-index: 10;
+  z-index: 11;
   inset: 0.65rem auto auto 0.65rem;
   padding: 0.65rem 0.9rem;
   color: var(--color-cream);
   background: var(--color-chocolate);
   transform: translateY(-160%);
+  transition-property: none;
 }
 
 .skip-link:focus { transform: none; }
@@ -232,6 +241,9 @@ span.icon-link { color: inherit; }
 .languages a[aria-current] {
   color: var(--color-chocolate);
   background: var(--color-sand);
+  box-shadow: inset 0 0 0 2px currentColor;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .languages a:hover { color: var(--color-accent); }
@@ -262,6 +274,11 @@ span.icon-link { color: inherit; }
     display: grid;
     gap: 0.55rem;
     width: min(100%, 17.5rem);
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100% - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 7px;
     padding: 0.5rem 1rem 0.9rem;
     border: 1px solid var(--color-rule);
     background: var(--color-cream);
@@ -279,6 +296,15 @@ span.icon-link { color: inherit; }
   .header-contacts .social-profile { display: none; }
   .menu-panel .menu-socials { display: flex; flex-wrap: wrap; }
   .menu-panel .languages a { min-width: 44px; min-height: 44px; }
+}
+
+/* With scripting disabled the native disclosure stays in the reading flow. */
+@media (scripting: none) and (width < 80rem) {
+  .site-header:has(.header-menu[open]) { position: relative; }
+  .header-inner:has(.header-menu[open]) { height: auto; }
+  .header-menu[open] { grid-column: 1 / -1; width: 100%; }
+  .header-menu[open] summary { position: absolute; inset: 0.5rem 0 auto auto; }
+  .menu-panel { position: static; width: 100%; max-height: none; }
 }
 
 .home { padding-block-start: clamp(0.85rem, 1.7vw, 1.5rem); }
@@ -538,6 +564,7 @@ span.icon-link { color: inherit; }
 /* The control sits over the original badge but outside the project link. */
 .project-item[data-category="animation"] { position: relative; }
 .preview-control {
+  z-index: 4;
   position: absolute;
   inset: 0 0 auto;
   pointer-events: none;
@@ -545,12 +572,13 @@ span.icon-link { color: inherit; }
 .project-card:has(+ .preview-control:not([hidden])) .project-preview-indicator { display: none; }
 .preview-control button {
   pointer-events: auto;
+  box-shadow: 0 0 0 1px var(--color-cream);
   cursor: pointer;
 }
 .preview-control button::after {
   content: '';
   position: absolute;
-  inset: -7px;
+  inset: -8px;
 }
 .preview-control button[data-active]::before {
   width: 8px;
@@ -678,6 +706,8 @@ span.icon-link { color: inherit; }
 .arrow-back { transform: rotate(-135deg); }
 
 .text-link {
+  min-height: 24px;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   gap: 0.36em;
@@ -692,6 +722,7 @@ span.icon-link { color: inherit; }
 
 .invitation {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
@@ -826,7 +857,7 @@ span.icon-link { color: inherit; }
   width: 44px;
   height: 44px;
   place-items: center;
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--color-control-border);
   border-radius: 50%;
   color: var(--color-chocolate);
   background: var(--color-cream);
@@ -856,6 +887,7 @@ span.icon-link { color: inherit; }
 
 html {
   scroll-padding-top: 100px;
+  scroll-padding-bottom: 8px;
 }
 
 
@@ -908,7 +940,7 @@ html {
   height: 7px;
   border-radius: 999px;
   background: var(--color-muted);
-  opacity: 0.35;
+  opacity: 0.55;
 
   transition:
     width var(--motion-brief) ease,

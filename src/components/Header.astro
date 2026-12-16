@@ -35,6 +35,20 @@ const { locale, page, slug } = Astro.props;
 
 <script>
   for (const menu of document.querySelectorAll<HTMLDetailsElement>('.header-menu')) {
+    const closeOutside = (event: Event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    };
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('click', closeOutside);
+    window.addEventListener('pagehide', () => {
+      if (menu.open && menu.contains(document.activeElement)) {
+        menu.querySelector('summary')?.focus({ preventScroll: true });
+      }
+      menu.open = false;
+    });
+
     menu.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && menu.open) {
         menu.open = false;
@@ -42,4 +56,20 @@ const { locale, page, slug } = Astro.props;
       }
     });
   }
+
+  // Browsers can consider an element behind a sticky header already visible.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  document.addEventListener('focusin', ({ target }) => {
+    if (!header || !(target instanceof HTMLElement) ||
+        !target.matches('main :focus-visible, footer :focus-visible') ||
+        target.closest('dialog')) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== target) return;
+      const top = header.getBoundingClientRect().bottom + 7;
+      const rect = target.getBoundingClientRect();
+      if (rect.top < top && (rect.height <= innerHeight - top || rect.bottom <= top)) {
+        window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+      }
+    });
+  });
 </script>

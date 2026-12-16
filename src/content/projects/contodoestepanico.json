@@ -21,15 +21,15 @@
   "cover": {
   "src": "../../assets/projects/contodoestepanico/frame.png",
   "alt": {
-    "es": "Fotograma de la animación.",
-    "en": "Frame from the animation."
+    "es": "Un chico de pelo verde sostiene una hoja amarilla y mira hacia un lado con los ojos muy abiertos.",
+    "en": "A wide-eyed boy with green hair holds a yellow sheet of paper and looks to one side."
   }
     },
     "homeCover": {
     "src": "../../assets/projects/contodoestepanico/poster.jpg",
     "alt": {
-        "es": "Portada del cortometraje Con todo este pánico, Atte.",
-        "en": "Cover artwork for With All This Panic."
+        "es": "Póster de «Con todo este pánico, Atte.» con un chico rodeado de trazos negros.",
+        "en": "Poster for “With All This Panic” showing a boy surrounded by black strokes."
     }
     },
   "video": {
@@ -39,6 +39,10 @@
     "maxWidth": 1000
   },
   "previewVideo": "/previews/web/contodoestepanico.mp4",
+  "previewDescription": {
+    "es": "El chico mueve las manos, arruga la hoja amarilla y abre la boca. Se ve al público.",
+    "en": "The boy moves his hands, crumples the yellow sheet and opens his mouth. The audience comes into view."
+  },
   "process": [
     {
       "title": {
@@ -49,8 +53,8 @@
         {
           "src": "../../assets/projects/contodoestepanico/poster.jpg",
           "alt": {
-            "es": "Póster del cortometraje.",
-            "en": "Short film poster."
+            "es": "Un chico con una hoja bajo el título «Con todo este pánico, Atte.», enmarcado por trazos negros.",
+            "en": "A boy holding a sheet of paper below the Spanish title of “With All This Panic”, framed by black strokes."
           },
           "span": "half"
         }
@@ -65,56 +69,56 @@
         {
           "src": "../../assets/projects/contodoestepanico/concept-01.png",
           "alt": {
-            "es": "Estudio conceptual del proyecto.",
-            "en": "Concept study for the project."
+            "es": "Desde el público se ve un escenario con guirnaldas y una mano que sostiene un teléfono.",
+            "en": "View from the audience of a stage with bunting and a hand holding a phone."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/concept-02.png",
           "alt": {
-            "es": "Estudio conceptual del proyecto.",
-            "en": "Concept study for the project."
+            "es": "Un chico mira hacia el micrófono que cuelga sobre él en un escenario naranja.",
+            "en": "A boy looks up at a microphone hanging above him on an orange stage."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/concept-03.png",
           "alt": {
-            "es": "Estudio conceptual del proyecto.",
-            "en": "Concept study for the project."
+            "es": "Vista desde arriba de un chico sobre una cama en un cuarto iluminado en azul y violeta.",
+            "en": "Overhead view of a boy on a bed in a room lit in blue and purple."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/concept-04.jpg",
           "alt": {
-            "es": "Estudio conceptual del proyecto.",
-            "en": "Concept study for the project."
+            "es": "De la boca del chico sale una forma negra que termina en una mano sobre un fondo rojo.",
+            "en": "A black shape ending in a hand emerges from the boy’s mouth against a red background."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/concept-07.jpg",
           "alt": {
-            "es": "Estudio conceptual del proyecto.",
-            "en": "Concept study for the project."
+            "es": "Un chico con una hoja en la mano frente a una gran forma violeta de la que asoman dedos.",
+            "en": "A boy holding a sheet of paper stands before a large purple shape with fingers poking out."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/concept-05.jpg",
           "alt": {
-            "es": "Estudio conceptual del proyecto.",
-            "en": "Concept study for the project."
+            "es": "Rostros negros de ojos amarillos rodean al chico sobre un fondo rojo.",
+            "en": "Black faces with yellow eyes surround the boy against a red background."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/concept-06.jpg",
           "alt": {
-            "es": "Estudio conceptual del proyecto.",
-            "en": "Concept study for the project."
+            "es": "Al chico se le escapan los papeles entre formas negras y amarillas.",
+            "en": "Papers fly out of the boy’s hands amid black and yellow shapes."
           },
           "span": "half"
         }
@@ -129,56 +133,56 @@
         {
           "src": "../../assets/projects/contodoestepanico/character-01.jpg",
           "alt": {
-            "es": "Diseño de personajes del cortometraje.",
-            "en": "Character design for the short film."
+            "es": "Bocetos a lápiz del chico en distintas poses y de figuras oscuras que lo rodean.",
+            "en": "Pencil sketches of the boy in different poses and of dark figures surrounding him."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/character-02.jpg",
           "alt": {
-            "es": "Diseño de personajes del cortometraje.",
-            "en": "Character design for the short film."
+            "es": "Dos poses del chico sobre fondo rojo, de pie y subiendo escaleras a grandes pasos.",
+            "en": "Two poses against red, the boy standing still and bounding up stairs."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/character-03.jpg",
           "alt": {
-            "es": "Diseño de personajes del cortometraje.",
-            "en": "Character design for the short film."
+            "es": "Bocetos en azul y violeta de una figura encorvada sobre un personaje pequeño.",
+            "en": "Blue and purple sketches of a figure bending over a small character."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/character-04.jpg",
           "alt": {
-            "es": "Diseño de personajes del cortometraje.",
-            "en": "Character design for the short film."
+            "es": "Una figura negra con ojos amarillos y un personaje del que brota una mancha negra.",
+            "en": "A black figure with yellow eyes and a character with a black shape spilling from its mouth."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/character-05.png",
           "alt": {
-            "es": "Diseño de personajes del cortometraje.",
-            "en": "Character design for the short film."
+            "es": "Cinco diseños de personajes de frente, de distintas alturas y proporciones.",
+            "en": "Five front-facing character designs with different heights and proportions."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/character-06.jpg",
           "alt": {
-            "es": "Diseño de personajes del cortometraje.",
-            "en": "Character design for the short film."
+            "es": "Variaciones a lápiz de la cabeza, el torso y las piernas del chico.",
+            "en": "Pencil variations on the boy’s head, torso and legs."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/character-07.png",
           "alt": {
-            "es": "Diseño de personajes del cortometraje.",
-            "en": "Character design for the short film."
+            "es": "Cinco vistas en color del chico de pelo verde, de frente, de perfil y de espaldas.",
+            "en": "Five color views of the green-haired boy from the front, side and back."
           },
           "span": "half"
         }
@@ -193,24 +197,24 @@
         {
           "src": "../../assets/projects/contodoestepanico/background-01.png",
           "alt": {
-            "es": "Diseño de fondo del cortometraje.",
-            "en": "Background design for the short film."
+            "es": "Escenario con cortinas, micrófono y filas de bancos en tonos amarillos.",
+            "en": "A stage with curtains, a microphone and rows of benches in shades of yellow."
           },
           "span": "full"
         },
         {
           "src": "../../assets/projects/contodoestepanico/background-02.png",
           "alt": {
-            "es": "Diseño de fondo del cortometraje.",
-            "en": "Background design for the short film."
+            "es": "Mesa y sillas en una cocina de piso cuadriculado en tonos verdes.",
+            "en": "A table and chairs in a green kitchen with a checkerboard floor."
           },
           "span": "half"
         },
         {
           "src": "../../assets/projects/contodoestepanico/background-03.png",
           "alt": {
-            "es": "Diseño de fondo del cortometraje.",
-            "en": "Background design for the short film."
+            "es": "Dormitorio azul visto desde arriba, con una cama bajo la ventana.",
+            "en": "Overhead view of a blue bedroom with a bed beneath the window."
           },
           "span": "half"
         }
@@ -225,16 +229,16 @@
         {
           "src": "../../assets/projects/contodoestepanico/storyboard-01.jpg",
           "alt": {
-            "es": "Storyboard del cortometraje.",
-            "en": "Storyboard for the short film."
+            "es": "Storyboard en filas de viñetas, con escenas del escenario que pasan de amarillo a rojo y negro.",
+            "en": "Storyboard in rows of panels showing stage scenes shifting from yellow to red and black."
           },
           "span": "full"
         },
         {
           "src": "../../assets/projects/contodoestepanico/storyboard-02.jpg",
           "alt": {
-            "es": "Storyboard del cortometraje.",
-            "en": "Storyboard for the short film."
+            "es": "Storyboard con siluetas negras en secuencias rojas, verdes y azules.",
+            "en": "Storyboard with black silhouettes in red, green and blue sequences."
           },
           "span": "full"
         }

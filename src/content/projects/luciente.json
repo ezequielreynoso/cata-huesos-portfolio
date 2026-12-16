@@ -14,15 +14,15 @@
   "cover": {
     "src": "../../assets/projects/luciente/portada-01.jpg",
     "alt": {
-      "es": "Une niñe mirando a las estrellas.",
-      "en": "A small kid gazing at the stars."
+      "es": "Portada de Luciente. Una figura pequeña se sienta entre árboles bajo luces verdes.",
+      "en": "Cover of Luciente. A small figure sits among trees beneath green lights."
     }
   },
   "heroImage": {
   "src": "../../assets/projects/luciente/portada.jpg",
   "alt": {
-    "es": "Ilustración principal del libro Luciente.",
-    "en": "Main illustration from the book Luciente."
+    "es": "Cubierta desplegada de Luciente con luna, árboles, una montaña y luces verdes.",
+    "en": "Full wraparound cover of Luciente with the moon, trees, a mountain and green lights."
   },
   "span": "full"
 },
@@ -31,24 +31,24 @@
   {
     "src": "../../assets/projects/luciente/ilustracion-01.jpg",
     "alt": {
-      "es": "Primera ilustración del libro Luciente.",
-      "en": "First illustration from the book Luciente."
+      "es": "Dos figuras al pie de una montaña y una vista de un camión junto a una casa.",
+      "en": "Two figures at the foot of a mountain and a view of a truck beside a house."
     },
     "span": "full"
   },
   {
     "src": "../../assets/projects/luciente/ilustracion-02.jpg",
     "alt": {
-      "es": "Segunda ilustración del libro Luciente.",
-      "en": "Second illustration from the book Luciente."
+      "es": "Personajes alrededor de una mesa y una figura de pelo rizado rodeada de luces verdes.",
+      "en": "Characters around a table and a curly-haired figure surrounded by green lights."
     },
     "span": "half"
   },
   {
     "src": "../../assets/projects/luciente/ilustracion-03.jpg",
     "alt": {
-      "es": "Tercera ilustración del libro Luciente.",
-      "en": "Third illustration from the book Luciente."
+      "es": "Una figura pequeña envuelta en luz verde y luego acurrucada dentro de una gran forma naranja.",
+      "en": "A small figure bathed in green light and then curled up inside a large orange shape."
     },
     "span": "half"
   }
@@ -64,32 +64,32 @@
       {
         "src": "../../assets/projects/luciente/concept-01.jpg",
         "alt": {
-          "es": "Estudio conceptual de los personajes",
-          "en": "Concept study for the characters."
+          "es": "Bocetos y versión en color del personaje de pelo rizado con botas y bufanda.",
+          "en": "Sketches and color design of the curly-haired character with boots and a scarf."
         },
         "span": "half"
       },
       {
         "src": "../../assets/projects/luciente/concept-02.jpg",
         "alt": {
-          "es": "Estudio conceptual de los personajes",
-          "en": "Concept study for the characters."
+          "es": "Estudio del «Tío cuida bosques» con dos vistas de pie y un gesto con el puño en alto.",
+          "en": "Character study labeled “Tío cuida bosques”, with two standing views and a raised fist."
         },
         "span": "half"
       },
       {
         "src": "../../assets/projects/luciente/concept-03.jpg",
         "alt": {
-          "es": "Estudio conceptual de los personajes",
-          "en": "Concept study for the characters."
+          "es": "Diseños de los abuelos, ambos con anteojos, él con sombrero y ella con vestido estampado.",
+          "en": "Designs for the grandparents, both wearing glasses, he in a hat and she in a patterned dress."
         },
         "span": "half"
       },
       {
         "src": "../../assets/projects/luciente/concept-04.jpg",
         "alt": {
-          "es": "Estudio conceptual de los personajes",
-          "en": "Concept study for the characters."
+          "es": "Bocetos de «La Quimera» con dos figuras enfrentadas que sostienen megáfonos.",
+          "en": "Sketches labeled “La Quimera” showing two figures facing each other with megaphones."
         },
         "span": "half"
       }

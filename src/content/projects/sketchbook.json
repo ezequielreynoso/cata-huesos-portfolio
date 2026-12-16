@@ -20,16 +20,16 @@
   "cover": {
     "src": "../../assets/projects/sketchbook/portada.png",
     "alt": {
-      "es": "Un personaje.",
-      "en": "A character."
+      "es": "Personaje de perfil con pelo rosa, mangas verdes y grandes botas negras.",
+      "en": "Character in profile with pink hair, green sleeves and oversized black boots."
     }
   },
   "gallery": [
   {
     "src": "../../assets/projects/sketchbook/dibujo1.jpg",
     "alt": {
-      "es": "Primera imagen de la serie.",
-      "en": "First image of the series."
+      "es": "Dos dibujos en violeta de un personaje de orejas largas, rodeado de estrellas.",
+      "en": "Two purple drawings of a long-eared character surrounded by stars."
     },
     "span": "half",
     "maxWidth": 720
@@ -37,8 +37,8 @@
   {
     "src": "../../assets/projects/sketchbook/dibujo4.jpg",
     "alt": {
-      "es": "Segunda imagen de la serie.",
-      "en": "Second image of the series."
+      "es": "Dos personajes de pelo rojo y azul en puntas, con remeras a rayas.",
+      "en": "Two characters with spiky red and blue hair and striped shirts."
     },
     "span": "half",
     "maxWidth": 720
@@ -46,8 +46,8 @@
   {
     "src": "../../assets/projects/sketchbook/dibujo3.png",
     "alt": {
-      "es": "Tercera imagen de la serie.",
-      "en": "Third image of the series."
+      "es": "Doble página con figuras de cuerpo entero y un retrato violeta sobre el texto «Dee Dee King».",
+      "en": "Two-page spread with full-length figures and a purple portrait above the words “Dee Dee King”."
     },
     "span": "half",
     "maxWidth": 720
@@ -55,8 +55,8 @@
   {
     "src": "../../assets/projects/sketchbook/dibujo2.png",
     "alt": {
-      "es": "Cuarta imagen de la serie.",
-      "en": "Fourth image of the series."
+      "es": "Perfil violeta con dos coronas junto a un collage de recortes de colores.",
+      "en": "Purple profile with two crowns beside a collage of colored paper."
     },
     "span": "half",
     "maxWidth": 720

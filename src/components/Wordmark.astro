@@ -6,7 +6,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 ---
 
-<a class="wordmark" href={pageUrl(locale, 'home')}>
+<a class="wordmark" aria-label={locale === 'es' ? 'Cata Huesos — Inicio' : 'Cata Huesos — Home'} href={pageUrl(locale, 'home')}>
   <picture>
     <source type="image/webp" srcset="/logo-480.webp 480w, /logo-934.webp 934w" sizes="220px" />
     <img

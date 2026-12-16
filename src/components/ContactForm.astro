@@ -30,7 +30,7 @@ const inputs = [
     data-error={t.formError}
   >
     <fieldset class="contact-fields" disabled={!formEndpoint}>
-      <legend class="sr-only">{t.formRequiredFields}</legend>
+      <legend>{t.formRequiredFields}</legend>
       {inputs.map(({ name, label, type, autocomplete, maxLength }) => (
         <div class:list={['contact-field', { 'contact-field--wide': name === 'subject' }]}>
           <label for={`contact-${name}`}>{label}</label>
