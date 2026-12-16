@@ -39,7 +39,7 @@ const edge = deferred && carousel.index === carousel.count - 1
 const Cover = deferred ? 'picture' : Fragment;
 const widths = (carousel
   ? [400, 480, 560, 650, 768, 900, 1024, 1200, 1400]
-  : [400, 650, 900, 1200])
+  : previewVideo ? [400, 650, 768, 900, 1200] : [400, 650, 900, 1200])
   .filter((width) => width < maxWidth)
   .concat(maxWidth);
 ---
@@ -87,5 +87,16 @@ const widths = (carousel
     <span class="arrow-icon project-arrow" aria-hidden="true"></span>
   </div>
 </a>
+{previewVideo && (
+  <div class="preview-control" style={{ aspectRatio: `${source.width} / ${source.height}` }} hidden>
+    <button
+      type="button"
+      class="project-preview-indicator"
+      data-play={`${t.playPreview}: ${project.title[locale]}`}
+      data-pause={t.pausePreviews}
+      aria-label={`${t.playPreview}: ${project.title[locale]}`}
+    ></button>
+  </div>
+)}
 
 <script src="../scripts/project-previews.ts"></script>

@@ -35,7 +35,7 @@
 - **Galerías y proceso.** Agrega imágenes a `gallery` con los mismos campos básicos que `cover`. `span: "full"` hace que una imagen ocupe ambas columnas en escritorio y `span: "half"` le asigna una columna. En una ficha Single, `cover.span: "full"` extiende la portada. Usa `gallery` para los fotogramas o imágenes principales. Para separar diseño de personajes, storyboard o bocetos, crea entradas en `process` con títulos bilingües como «Storyboard» o «Bocetos». Cada sección puede incluir `description`, `images`, `video` o cualquier combinación. `title` es opcional y el orden de `process` se conserva en la ficha. El lightbox admite imágenes de la galería y del proceso.
 - **Vimeo.** Cuando tengas el video oficial de la obra, agrega `video.url` con la URL HTTPS que te dio Vimeo. Se admiten enlaces públicos, enlaces no listados con su hash y enlaces de `player.vimeo.com`. Si el video tiene otra proporción, indica `video.width` y `video.height` como enteros positivos. El reproductor usa 16:9 por defecto. En Vimeo, verifica que el dominio del portfolio esté habilitado para insertar el video.
 - **Video local completo.** Coloca el MP4 en `public/videos/`. Usa `video.src` con una ruta como `/videos/mi-obra.mp4` y `video.captions` con las rutas a subtítulos WebVTT para `es` y `en` (por ejemplo, `/videos/mi-obra-es.vtt` y `/videos/mi-obra-en.vtt`).
-- **Previsualizaciones.** Coloca un MP4 (H.264) o WebM (VP8 o VP9) en `public/previews/` y agrega `"previewVideo": "/previews/mi-obra.webm"`, con la extensión del archivo que exportaste. Como referencia, una duración de 2 a 6 segundos, 480 a 720 px de ancho y un peso inferior a 2 MB ayudan a que arranque rápido. Exporta el clip sin pista de audio y conserva una portada estática para la tarjeta. El clip se carga en tarjetas de animación cuando el visitante pasa el mouse con un dispositivo compatible. La portada estática sigue disponible al quitar el puntero, con movimiento reducido o si falla la reproducción.
+- **Previsualizaciones.** Conserva los originales en `public/previews/` y coloca los derivados MP4 (H.264) o WebM (VP8 o VP9) en `public/previews/web/`. Apunta `previewVideo` al archivo de distribución, por ejemplo `"/previews/web/mi-obra.mp4"`. Como referencia, una duración de 2 a 6 segundos, 480 a 720 px de ancho y un peso inferior a 2 MB ayudan a que arranque rápido. Exporta el clip sin pista de audio y conserva una portada estática para la tarjeta. Se activa una sola vista previa por vez, al pasar el mouse o al centrar una tarjeta en pantallas táctiles. El botón de cada tarjeta permite reproducirla o pausar las vistas previas en esa pestaña. Con movimiento reducido o ahorro de datos detectado se requiere inicio manual. La portada sigue disponible durante la carga y si falla la reproducción.
 - **Rol y créditos.** Usa `role: { "es": "…", "en": "…" }` para indicar qué hizo Cata en esa pieza. `client` y `studio` son los nombres confirmados del cliente y el estudio. `tools` es la lista de herramientas utilizadas. `credits` es una lista de personas o equipos con `name` y un `role` bilingüe. Los campos sin información pueden omitirse. `placeholder: true` identifica material provisional.
 
 ## Ejemplos completos
@@ -126,7 +126,7 @@ Los siguientes bloques son ejemplos documentales con imágenes provisionales que
 
 ### Video
 
-Este ejemplo usa identificadores ficticios de Vimeo. Sustituye ambas URLs por las de tus videos autorizados y coloca el preview en `public/previews/ritmo-de-papel.mp4` antes de publicar. Mientras preparas el material puedes omitir el video principal, el clip o las secciones sin contenido. Cada video de proceso admite los mismos campos que el video principal.
+Este ejemplo usa identificadores ficticios de Vimeo. Sustituye ambas URLs por las de tus videos autorizados y coloca el preview en `public/previews/web/ritmo-de-papel.mp4` antes de publicar. Mientras preparas el material puedes omitir el video principal, el clip o las secciones sin contenido. Cada video de proceso admite los mismos campos que el video principal.
 
 ```json
 {
@@ -149,7 +149,7 @@ Este ejemplo usa identificadores ficticios de Vimeo. Sustituye ambas URLs por la
       "en": "Two cut-paper figures dance beneath the stars."
     }
   },
-  "previewVideo": "/previews/ritmo-de-papel.mp4",
+  "previewVideo": "/previews/web/ritmo-de-papel.mp4",
   "video": {
     "url": "https://vimeo.com/000000000"
   },

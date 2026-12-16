@@ -535,8 +535,33 @@ span.icon-link { color: inherit; }
   border-inline-start: 6px solid currentColor;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-preview-playing] .project-preview { opacity: 0; }
+/* The control sits over the original badge but outside the project link. */
+.project-item[data-category="animation"] { position: relative; }
+.preview-control {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.project-card:has(+ .preview-control:not([hidden])) .project-preview-indicator { display: none; }
+.preview-control button {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.preview-control button::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+.preview-control button[data-active]::before {
+  width: 8px;
+  height: 10px;
+  margin: 0;
+  border: 0;
+  border-inline: 3px solid currentColor;
+}
+.preview-control button:focus-visible {
+  outline-color: var(--color-cream);
+  box-shadow: 0 0 0 5px var(--color-chocolate);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -719,7 +744,10 @@ span.icon-link { color: inherit; }
   justify-self: center;
 }
 
+.wordmark picture { display: block; width: 100%; }
+
 .brand-logo { /* Ajustar logo*/
+  aspect-ratio: 934 / 283;
   display: block;
   width: 220px;
   height: auto;
