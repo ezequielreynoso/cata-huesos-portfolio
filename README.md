@@ -124,6 +124,12 @@ El proyecto está preparado para Cloudflare Pages con la siguiente configuració
 | Directorio de salida | `dist` |
 | Node.js | 24 |
 
+### Activar la indexación
+
+Por defecto el sitio genera HTML con `noindex`, bloquea el rastreo en `robots.txt` y omite el sitemap. En Cloudflare Pages, configura **solo en Production** la rama `main`, `SITE_ENV=production` y `SITE_URL` con el origen HTTPS definitivo, sin rutas ni parámetros. En Preview usa `SITE_ENV=preview` y deja `SITE_URL` vacío. Reconstruye después de cambiar variables.
+
+Cada proyecto recibe automáticamente metadatos bilingües y una imagen social. Consulta la [configuración, validaciones y lista de publicación](docs/seo-6.2.md) antes de habilitar la indexación y la [guía editorial](docs/gestion-de-contenido.md#metadatos-opcionales-de-una-obra) para personalizar una ficha.
+
 El formulario utiliza un endpoint público de Formspree. Puede sustituirse mediante la variable de entorno opcional `PUBLIC_FORMSPREE_ENDPOINT`. Para reutilizar el sitio, configurar un formulario propio antes de realizar envíos de prueba.
 
 ## Autoría

@@ -9,6 +9,16 @@
     "es": "Ilustración digital para la revista 'Rebélate' de Espreb.",
     "en": "Digital illustration for 'Rebélate' magazine by Espreb."
   },
+  "seo": {
+    "description": {
+      "es": "Ilustración digital para la revista Rebélate de Espreb. Descubrí la obra terminada y el boceto de dos chicas en una marcha.",
+      "en": "Digital illustration for Rebélate magazine by Espreb. Explore the finished artwork and sketch for this illustration of two girls at a protest."
+    },
+    "title": {
+      "es": "Ilustración para la revista Rebélate",
+      "en": "Illustration for Rebélate magazine"
+    }
+  },
   "category": "illustration",
   "year": 2026,
   "layout": "single",

@@ -9,6 +9,12 @@
     "es": "Proyecto de animación 2D musicalizado con Jijiji.",
     "en": "A 2D animation project set to Jijiji."
   },
+  "seo": {
+    "description": {
+      "es": "Animación 2D musicalizada con Jijiji. Mirá la historia de febrero del 96, el animatic y los estudios conceptuales del proyecto.",
+      "en": "A story from February 1996 set to Jijiji. Watch the 2D animation and animatic and explore concept art for the project."
+    }
+  },
   "category": "animation",
   "year": 2026,
   "layout": "video",

@@ -8,6 +8,16 @@
     "es": "Contraportada para el libro 'HOY - Historieta argentina independiente'.",
     "en": "Back cover for the book 'HOY - Independent Argentine comics'."
   },
+  "seo": {
+    "description": {
+      "es": "Contraportada ilustrada para HOY, libro de historieta argentina independiente. Explorá la ilustración completa y las imágenes de la serie.",
+      "en": "Back cover for HOY, a book of independent Argentine comics. Explore the full illustration and images from the series."
+    },
+    "title": {
+      "es": "HOY · Ilustración de contraportada",
+      "en": "HOY · Back cover illustration"
+    }
+  },
   "category": "illustration",
   "year": 2020,
   "layout": "single",
@@ -15,7 +25,7 @@
     "src": "../../assets/projects/hoy/imagen1.jpg",
     "alt": {
       "es": "Ilustración completa.",
-      "en": "Full ilustration."
+      "en": "Full illustration."
     }
   },
   "gallery": [

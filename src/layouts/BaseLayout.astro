@@ -6,35 +6,29 @@ import PageTransitions from '../components/PageTransitions.astro';
 import Header from '../components/Header.astro';
 import BackToTop from "../components/BackToTop.astro";
 import Footer from '../components/Footer.astro';
-import { copy, locales, pageUrl, type Locale, type Page } from '../lib/i18n';
+import Metadata from '../components/Metadata.astro';
+import type { Project } from '../lib/projects';
+import { copy, type Locale, type Page } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
   page: Page;
   title: string;
   description: string;
-  slug?: string;
+  project?: Project['data'];
 }
 
-const { locale, page, title, description, slug } = Astro.props;
-const siteName = 'Cata Huesos';
-const urlFor = (language: Locale) => {
-  const path = pageUrl(language, page, slug);
-  return Astro.site ? new URL(path, Astro.site).href : path;
-};
+const { locale, page, project } = Astro.props;
+const slug = project?.slug;
 ---
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{siteName} | {title}</title>
-    <meta name="description" content={description} />
+    <Metadata {...Astro.props} />
     <meta name="theme-color" content="#F8F3E9" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    {Astro.site && <link rel="canonical" href={urlFor(locale)} />}
-    {locales.map((language) => <link rel="alternate" hreflang={language} href={urlFor(language)} />)}
-    <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
     <PageTransitions {page} />
   </head>
   <body>
