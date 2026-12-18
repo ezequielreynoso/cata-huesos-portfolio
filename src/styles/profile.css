@@ -295,8 +295,18 @@ a.profile-button:hover {
   .about-story { grid-column: 2; grid-row: 1; align-self: center; }
 
 @media (max-width: 767px) {
-.about-story .profile-copy {
+  .about-story .profile-copy {
     text-align: left;
+    font-size: 1rem;
+    line-height: 1.65;
+    max-inline-size: 100%;
+  }
+
+  .about-introduction {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    max-inline-size: 100%;
+    margin-block-end: 1.25rem;
   }
 }
 }
