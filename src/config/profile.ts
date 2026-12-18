@@ -38,15 +38,15 @@ export const profile: ArtistProfile = {
   },
   biography: {
     es: {
-      introduction: 'Soy Cata, una ilustradora y animadora 2D de Argentina.',
-      experience: 'Con 3 años de experiencia en la industria de la animación, trabajé en varios proyectos para marcas como Popmart y Radio Disney, y colaboré con estudios como BITT Animation y Drasik Studio.',
+      introduction: '¡Hola! Soy Cata Huesos, una ilustradora y animadora 2D oriunda de Berisso, Buenos Aires, Argentina.',
+      experience: 'Soy Licenciada en Artes Audiovisuales y Realizadora de Cine Animado. \n Trabajo como animadora freelance hace más de 4 años en todo tipo de proyectos, yendo desde videoclips a publicidades. \n En los últimos años, me adentré en el increíble mundo de la ilustración, con el cual estoy obsesionada y quiero seguir recorriendo. \nComo crecí viendo dibujos animados, busco dar vida a historias y personajes tanto animando como ilustrando. Me divierte crear personajes excéntricos y coloridos, explorando estilos artísticos que se adapten a la necesidad de cada proyecto, potenciando la narrativa visual del mismo. \n Cuando no estoy dibujando, estoy leyendo historietas, escuchando bandas indies o viendo pelis con mi gata, Hachi.',
       invitation: '¡Trabajemos juntxs!',
     },
     en: {
-      introduction: "Hi everyone! I'm Cata, an illustrator and 2D animator from Argentina.",
-      experience: 'With 3 years of experience in the animation industry, I have worked on various projects for brands like Popmart and Radio Disney, and have collaborated with studios like BITT Animation and Drasik Studio.',
+      introduction: "Hi! I'm Cata Huesos, a 2D animator and illustrator from Berisso, Buenos Aires, Argentina.",
+      experience: "I hold a Bachelor's degree in Audiovisual Arts and a degree in Animated Filmmaking. \n I've been working as a freelance animator for over four years on all kinds of projects, ranging from music videos to commercials. \n Over the past few years, I've ventured into the wonderful world of illustration, which I've become obsessed with and can't wait to keep exploring. \n Having grown up watching cartoons, I love bringing stories and characters to life through both animation and illustration. I enjoy creating quirky, colorful characters and exploring different artistic styles to suit each project's needs and enhance its visual storytelling. \n When I'm not drawing, you'll find me reading comics, listening to indie bands, or watching movies with my cat, Hachi.",
       invitation: "Let's work together!",
-    },
+},
   },
   specialties: [
     { es: 'Ilustración', en: 'Illustration' },

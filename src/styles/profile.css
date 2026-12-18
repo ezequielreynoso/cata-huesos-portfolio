@@ -17,6 +17,12 @@
   line-height: 1.65;
 }
 
+.about-story .profile-copy {
+  white-space: pre-line;
+  max-inline-size: 60ch;
+  text-align: justify;
+}
+
 .about-lead h1 {
   margin-block-end: clamp(0.9rem, 2.4vw, 1.65rem);
   font-size: clamp(2.25rem, 3.8vw, 3.65rem);
@@ -261,4 +267,10 @@ a.profile-button:hover {
   .profile-columns { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); }
   .about-portrait { grid-column: 1; grid-row: 1; }
   .about-story { grid-column: 2; grid-row: 1; align-self: center; }
+
+@media (max-width: 767px) {
+.about-story .profile-copy {
+    text-align: left;
+  }
+}
 }
