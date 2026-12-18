@@ -2,6 +2,26 @@ import type { ImageMetadata } from 'astro';
 import autorretrato from '../assets/about/autorretrato.jpg';
 import type { Locale } from '../lib/i18n';
 
+import peachRiot from '../assets/about/logos/peach-riot.png';
+import radioDisney from '../assets/about/logos/radio-disney.png';
+import bittAnimation from '../assets/about/logos/bitt-animation.png';
+import drasikStudio from '../assets/about/logos/drasik-studio.png';
+import bellolandia from '../assets/about/logos/bellolandia.png';
+import bizarrap from '../assets/about/logos/bzrp.png';
+import chowJuan from '../assets/about/logos/chow-juan.png';
+import elektroAndes from '../assets/about/logos/elektro-andes.png';
+import emilia from '../assets/about/logos/emilia.png';
+import estrella from '../assets/about/logos/estrella-damm.png';
+import flamboyantParadise from '../assets/about/logos/flamboyant-paradise.png';
+import notCo from '../assets/about/logos/notco.png';
+import raregotchi from '../assets/about/logos/raregotchi.png';
+import rubinEditorial from '../assets/about/logos/rubin-editorial.png';
+import takenchi from '../assets/about/logos/takenchi.png';
+import toyota from '../assets/about/logos/toyota.png';
+import z from '../assets/about/logos/z.png';
+
+
+
 type LocalizedText = Record<Locale, string>;
 
 interface ProfileImage {
@@ -53,12 +73,76 @@ export const profile: ArtistProfile = {
     { es: 'Animación 2D', en: '2D Animation' },
   ],
   brands: [
-    { name: { es: 'Popmart', en: 'Popmart' } },
-    { name: { es: 'Radio Disney', en: 'Radio Disney' } },
+  {
+    name: { es: 'Peach Riot', en: 'Peach Riot' },
+    logo: peachRiot,
+  },
+  {
+    name: { es: 'Radio Disney', en: 'Radio Disney' },
+    logo: radioDisney,
+  },
+  {
+    name: { es: 'Bellolandia', en: 'Bellolandia' },
+    logo: bellolandia,
+  },
+  {
+    name: { es: 'Bizarrap', en: 'Bizarrap' },
+    logo: bizarrap,
+  },
+  {
+    name: { es: 'Chow Juan', en: 'Chow Juan' },
+    logo: chowJuan,
+  },
+  {
+    name: { es: 'Elektro Andes', en: 'Elektro Andes' },
+    logo: elektroAndes,
+  },
+  {
+    name: { es: 'Emilia', en: 'Emilia' },
+    logo: emilia,
+  },
+  {
+    name: { es: 'Estrella Damm', en: 'Estrella Damm' },
+    logo: estrella,
+  },
+  {
+    name: { es: 'NotCo', en: 'NotCo' },
+    logo: notCo,
+  },
+  {
+    name: { es: 'Raregotchi', en: 'Raregotchi' },
+    logo: raregotchi,
+  },
+  {
+    name: { es: 'Rubin Editorial', en: 'Rubin Editorial' },
+    logo: rubinEditorial,
+  },
+  {
+    name: { es: 'Takenchi', en: 'Takenchi' },
+    logo: takenchi,
+  },
+  {
+    name: { es: 'Toyota', en: 'Toyota' },
+    logo: toyota,
+  },
+  {
+    name: { es: 'Z', en: 'Z' },
+    logo: z,
+  },
   ],
   studios: [
-    { name: { es: 'BITT Animation', en: 'BITT Animation' } },
-    { name: { es: 'Drasik Studio', en: 'Drasik Studio' } },
+    {
+      name: { es: 'BITT Animation', en: 'BITT Animation' },
+      logo: bittAnimation,
+    },
+    {
+      name: { es: 'Drasik Studio', en: 'Drasik Studio' },
+      logo: drasikStudio,
+    },
+    {
+      name: { es: 'Flamboyant Paradise', en: 'Flamboyant Paradise' },
+      logo: flamboyantParadise,
+    },
   ],
   software: [
   { es: 'Adobe Photoshop', en: 'Adobe Photoshop' },
@@ -78,6 +162,16 @@ export const profile: ArtistProfile = {
   {
     es: 'Bachiller en Artes Visuales (2015 — UNLP)',
     en: 'High School Diploma in Visual Arts (2015 — UNLP)',
+  },
+],
+awards: [
+  {
+    es: 'Nombre del premio — Festival (2025)',
+    en: 'Award name — Festival (2025)',
+  },
+  {
+    es: 'Nombre del reconocimiento (2024)',
+    en: 'Recognition name (2024)',
   },
 ],
 };

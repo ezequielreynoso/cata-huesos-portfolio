@@ -20,7 +20,7 @@ export const copy = {
   es: {
     aboutPortraitPlaceholder: 'Ilustración provisional · Espacio de trabajo',
     aboutSpecialties: 'Especialidades',
-    aboutAffiliations: 'Clientes y colaboraciones',
+    aboutAffiliations: 'Trabajé para',
     aboutBrands: 'Marcas',
     aboutStudios: 'Estudios',
     aboutSoftware: 'Software y herramientas',
@@ -115,7 +115,7 @@ export const copy = {
   en: {
     aboutPortraitPlaceholder: 'Temporary artwork · Workspace',
     aboutSpecialties: 'Specialties',
-    aboutAffiliations: 'Clients and collaborations',
+    aboutAffiliations: "I've worked for",
     aboutBrands: 'Brands',
     aboutStudios: 'Studios',
     aboutSoftware: 'Software and tools',
