@@ -58,8 +58,8 @@ export const profile: ArtistProfile = {
   },
   biography: {
     es: {
-      introduction: '¡Hola! Soy Cata Huesos, una ilustradora y animadora 2D oriunda de Berisso, Buenos Aires, Argentina.',
-      experience: 'Soy Licenciada en Artes Audiovisuales y Realizadora de Cine Animado. \n Trabajo como animadora freelance hace más de 4 años en todo tipo de proyectos, yendo desde videoclips a publicidades. \n En los últimos años, me adentré en el increíble mundo de la ilustración, con el cual estoy obsesionada y quiero seguir recorriendo. \nComo crecí viendo dibujos animados, busco dar vida a historias y personajes tanto animando como ilustrando. Me divierte crear personajes excéntricos y coloridos, explorando estilos artísticos que se adapten a la necesidad de cada proyecto, potenciando la narrativa visual del mismo. \n Cuando no estoy dibujando, estoy leyendo historietas, escuchando bandas indies o viendo pelis con mi gata, Hachi.',
+      introduction: '¡Hola! ',
+      experience: 'Soy Cata Huesos, una ilustradora y animadora 2D oriunda de Berisso, Buenos Aires, Argentina. \n Trabajo como animadora freelance hace más de 4 años en todo tipo de proyectos, yendo desde videoclips a publicidades. \n En los últimos años, me adentré en el increíble mundo de la ilustración, con el cual estoy obsesionada y quiero seguir recorriendo. \nComo crecí viendo dibujos animados, busco dar vida a historias y personajes tanto animando como ilustrando. Me divierte crear personajes excéntricos y coloridos, explorando estilos artísticos que se adapten a la necesidad de cada proyecto, potenciando la narrativa visual del mismo. \n Cuando no estoy dibujando, estoy leyendo historietas, escuchando bandas indies o viendo pelis con mi gata, Hachi.',
       invitation: '¡Trabajemos juntxs!',
     },
     en: {
@@ -166,7 +166,7 @@ export const profile: ArtistProfile = {
 ],
 awards: [
   {
-    es: 'ANIMA LATINA - VIII Festival de Cine de Animación Latinoamericano Premio a Mejor Cortometraje de Escuela Argentina, a "Con todo este Pánico, Atte." (2025)',
+    es: 'ANIMA LATINA - VIII Festival de Cine de Animación Latinoamericano: Premio a Mejor Cortometraje de Escuela Argentina, a "Con todo este Pánico, Atte." (2025)',
     en: 'ANIMA LATINA – 8th Latin American Animated Film Festival: Award for Best Argentine Student Short Film, presented to "Con todo este Pánico, Atte." (2025)',
   },
 ],
