@@ -166,8 +166,8 @@ export const profile: ArtistProfile = {
 ],
 awards: [
   {
-    es: 'Nombre del premio — Festival (2025)',
-    en: 'Award name — Festival (2025)',
+    es: 'ANIMA LATINA - VIII Festival de Cine de Animación Latinoamericano Premio a Mejor Cortometraje de Escuela Argentina, a "Con todo este Pánico, Atte." (2025)',
+    en: 'ANIMA LATINA – 8th Latin American Animated Film Festival: Award for Best Argentine Student Short Film, presented to "Con todo este Pánico, Atte." (2025)',
   },
   {
     es: 'Nombre del reconocimiento (2024)',
