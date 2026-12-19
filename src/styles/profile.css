@@ -387,12 +387,12 @@ a.profile-button:hover {
 
   /* Indicadores */
 
-    .about-bio.is-ready .about-bio-dots {
+  .about-bio.is-ready .about-bio-dots {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
-    margin-block-start: 0;
-  }
+    flex-wrap: nowrap;
+    margin: 0;
+  } 
 
   .about-bio.is-ready .about-bio-hint {
     display: block;
@@ -405,7 +405,7 @@ a.profile-button:hover {
   .about-bio-dot {
     display: grid;
     place-items: center;
-    width: 44px;
+    width: 24px;
     height: 44px;
     padding: 0;
     border: none;
@@ -519,6 +519,40 @@ a.profile-button:hover {
   row-gap: 0.2rem;
 }
 
+.about-bio.is-ready .about-bio-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block-end: 0.75rem;
+}
+
+/* Flechas */
+
+.about-bio-arrow {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: #390F24;
+  font-size: 1.6rem;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.about-bio-arrow:disabled {
+  visibility: hidden;
+  cursor: default;
+}
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -527,3 +561,6 @@ a.profile-button:hover {
   }
 }
 
+.about-bio-navigation {
+  display: none;
+}

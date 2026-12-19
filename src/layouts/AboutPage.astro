@@ -55,13 +55,27 @@ const details = [
 
         <!-- Indicadores de posición -->
 
-        <div
-          class="about-bio-dots"
-          role="group"
+      <div
+        class="about-bio-navigation"
+        role="group"
+        aria-label={locale === 'es'
+          ? 'Navegación de biografía'
+          : 'Biography navigation'}
+      >
+
+        <button
+          type="button"
+          class="about-bio-arrow about-bio-prev"
           aria-label={locale === 'es'
-            ? 'Navegación de biografía'
-            : 'Biography navigation'}
+            ? 'Párrafo anterior'
+            : 'Previous paragraph'}
+          aria-controls="bio-paragraphs"
+          disabled
         >
+          <span aria-hidden="true">←</span>
+        </button>
+
+        <div class="about-bio-dots">
           {paragraphs.map((_, index) => (
             <button
               type="button"
@@ -75,13 +89,18 @@ const details = [
           ))}
         </div>
 
-        <!-- Instrucción de navegación -->
+        <button
+          type="button"
+          class="about-bio-arrow about-bio-next"
+          aria-label={locale === 'es'
+            ? 'Párrafo siguiente'
+            : 'Next paragraph'}
+          aria-controls="bio-paragraphs"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
 
-        <p class="about-bio-hint">
-          {locale === 'es'
-            ? 'Deslizá para seguir leyendo'
-            : 'Swipe to keep reading'}
-        </p>
+      </div>
 
         <!-- Globo de diálogo -->
 
@@ -255,7 +274,6 @@ const details = [
 </BaseLayout>
 
 <script>
-
   const carousel =
     document.querySelector<HTMLElement>('.about-bio');
 
@@ -272,30 +290,67 @@ const details = [
       carousel.querySelectorAll<HTMLButtonElement>('.about-bio-dot')
     );
 
+    const prev = carousel.querySelector<HTMLButtonElement>(
+      '.about-bio-prev'
+    );
+
+    const next = carousel.querySelector<HTMLButtonElement>(
+      '.about-bio-next'
+    );
+
     if (cards.length > 1 && cards.length === dots.length) {
+
+      let current = 0;
 
       const getOffset = (card: HTMLElement) =>
         card.offsetLeft - cards[0].offsetLeft;
 
-      // Actualizar los indicadores y la altura de la tarjeta.
+      const goToCard = (index: number) => {
+
+        if (index >= 0 && index < cards.length) {
+
+          track.scrollTo({
+            left: getOffset(cards[index]),
+            behavior: window.matchMedia(
+              '(prefers-reduced-motion: reduce)'
+            ).matches
+              ? 'auto'
+              : 'smooth'
+          });
+
+        }
+
+      };
 
       const updateDots = () => {
 
-        const current = cards.reduce((best, card, index) =>
+        current = cards.reduce((best, card, index) =>
           Math.abs(getOffset(card) - track.scrollLeft) <
           Math.abs(getOffset(cards[best]) - track.scrollLeft)
             ? index
             : best, 0);
 
         dots.forEach((dot, index) => {
+
           if (index === current) {
             dot.setAttribute('aria-current', 'true');
           } else {
             dot.removeAttribute('aria-current');
           }
+
         });
 
-        // Ajustar la altura únicamente en mobile.
+        // Actualizar las flechas.
+
+        if (prev) {
+          prev.disabled = current === 0;
+        }
+
+        if (next) {
+          next.disabled = current === cards.length - 1;
+        }
+
+        // Ajustar la altura en mobile.
 
         if (window.matchMedia('(max-width: 767px)').matches) {
 
@@ -319,20 +374,19 @@ const details = [
       // Navegación mediante los puntos.
 
       dots.forEach((dot, index) => {
-
         dot.addEventListener('click', () => {
-
-          track.scrollTo({
-            left: getOffset(cards[index]),
-            behavior: window.matchMedia(
-              '(prefers-reduced-motion: reduce)'
-            ).matches
-              ? 'auto'
-              : 'smooth'
-          });
-
+          goToCard(index);
         });
+      });
 
+      // Navegación mediante las flechas.
+
+      prev?.addEventListener('click', () => {
+        goToCard(current - 1);
+      });
+
+      next?.addEventListener('click', () => {
+        goToCard(current + 1);
       });
 
       // Activar el carrusel.
@@ -347,8 +401,6 @@ const details = [
 
       window.addEventListener('resize', updateDots);
 
-      // Recalcular la altura si cambia el tamaño de las tarjetas.
-
       const resizeObserver = new ResizeObserver(updateDots);
 
       cards.forEach((card) => {
@@ -360,5 +412,4 @@ const details = [
     }
 
   }
-
 </script>
