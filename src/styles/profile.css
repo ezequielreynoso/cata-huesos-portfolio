@@ -284,54 +284,135 @@ a.profile-button:hover {
   .contact-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Escritorio */
+
 @media (min-width: 768px) {
-  .profile-columns { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); }
-  .about-portrait { grid-column: 1; grid-row: 1; }
-  .about-story { grid-column: 2; grid-row: 1; align-self: center; }
+  .profile-columns {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  }
+
+  .about-portrait {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .about-story {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+}
+
+/* Biografía */
+
+.about-bio {
+  min-inline-size: 0;
+}
+
+.about-bio-card {
+  margin: 0;
+}
+
+.about-bio-dots,
+.about-bio-hint {
+  display: none;
+}
+
+/* Mobile */
 
 @media (max-width: 767px) {
-
-  .profile-page {
-    width: calc(100% - 48px);
-  }
-
-  .about-story .profile-copy {
-    font-size: 1rem;
-    line-height: 1.75;
-    text-align: left;
-    max-inline-size: 100%;
-    font-weight: 400;
-  }
-
-  .about-story .profile-copy p + p {
-    margin-block-start: 1rem;
-  }
 
   .about-introduction {
     font-size: 1.4rem;
     line-height: 1.35;
-    font-weight: 500;
-    max-inline-size: 100%;
-    margin-block-end: 1.5rem;
+    margin-block-end: 1rem;
   }
 
-}
+  .about-story .profile-copy {
+    font-size: 1rem;
+    line-height: 1.65;
+    text-align: left;
+    max-inline-size: 100%;
+    white-space: normal;
+  }
 
-.about-bio.is-ready .about-bio-track {
-  position: relative;
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
+  /* Lectura convencional si JavaScript no está disponible */
 
-  height: var(--bio-card-height, auto);
+  .about-bio:not(.is-ready) .about-bio-card + .about-bio-card {
+    margin-block-start: 1rem;
+  }
 
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
+  /* Carrusel de lectura */
 
-  transition: height 200ms ease;
+  .about-bio.is-ready .about-bio-track {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    transition: height 200ms ease;
+  }
+
+  .about-bio.is-ready .about-bio-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .about-bio.is-ready .about-bio-card {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    min-width: 0;
+
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-rule);
+    background: rgba(255, 255, 255, 0.35);
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* Indicadores */
+
+  .about-bio.is-ready .about-bio-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-block-start: 0.5rem;
+  }
+
+  .about-bio-dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .about-bio-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #390F24;
+    opacity: 0.3;
+  }
+
+  .about-bio-dot[aria-current="true"]::before {
+    opacity: 1;
+  }
+
+  .about-bio.is-ready .about-bio-hint {
+    display: block;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -340,4 +421,3 @@ a.profile-button:hover {
   }
 }
 
-}
