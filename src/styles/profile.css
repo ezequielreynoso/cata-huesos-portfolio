@@ -371,9 +371,9 @@ a.profile-button:hover {
     min-width: 0;
 
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: 28px;
     border: 1px solid var(--color-rule);
-    background: rgba(255, 255, 255, 0.35);
+    background: var(--bio-bubble-bg);
 
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -385,7 +385,7 @@ a.profile-button:hover {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    margin-block-start: 0.5rem;
+    margin-block-start: 0.75rem;
   }
 
   .about-bio-dot {
@@ -418,6 +418,65 @@ a.profile-button:hover {
     font-size: 0.75rem;
     color: var(--color-muted);
   }
+
+ .about-bio.is-ready {
+  --bio-bubble-bg: color-mix(
+    in srgb, var(--color-cream) 65%, white
+  );
+
+  --bio-tail-length: 85px;
+}
+
+.about-bio.is-ready .about-bio-bubble {
+  position: relative;
+}
+
+.about-bio.is-ready .about-bio-bubble::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  bottom: calc(2px - var(--bio-tail-length));
+  width: 26px;
+  height: var(--bio-tail-length);
+  background: var(--color-rule);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.about-bio.is-ready .about-bio-bubble::after {
+  content: '';
+  position: absolute;
+  left: 25px;
+  bottom: calc(5px - var(--bio-tail-length));
+  width: 23px;
+  height: calc(var(--bio-tail-length) - 3px);
+  background: var(--bio-bubble-bg);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  z-index: 3;
+  pointer-events: none;
+} 
+
+.collaborator-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.collaborator-logos li {
+  flex: 0 0 calc((100% - 1.5rem) / 3);
+  width: auto;
+  min-width: 0;
+  height: 64px;
+}
+
+.collaborator-logos img {
+  width: min(100%, 104px);
+  height: 50px;
+  object-fit: contain;
+}
+
 }
 
 @media (prefers-reduced-motion: reduce) {
