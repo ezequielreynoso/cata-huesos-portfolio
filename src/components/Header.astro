@@ -13,7 +13,7 @@ interface Props {
 
 const { locale, page, slug } = Astro.props;
 ---
-<header class="site-header">
+<header id="inicio" class="site-header" tabindex="-1">
   <div class="shell header-inner">
     <SocialLinks {locale} class="header-contacts" showContact />
     <Wordmark {locale} />

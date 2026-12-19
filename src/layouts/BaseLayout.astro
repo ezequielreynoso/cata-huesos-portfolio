@@ -32,7 +32,7 @@ const slug = project?.slug;
     <PageTransitions {page} />
   </head>
   <body>
-    <a id="inicio" class="skip-link" href="#contenido">{copy[locale].skip}</a>
+    <a class="skip-link" href="#contenido">{copy[locale].skip}</a>
     <Header {locale} {page} {slug} />
     <main id="contenido" tabindex="-1">
       <slot />
