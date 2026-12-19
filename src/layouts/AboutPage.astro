@@ -53,51 +53,54 @@ const details = [
 
         <div class="about-bio">
 
-         <div class="about-bio-bubble">
+        <!-- Indicadores de posición -->
 
         <div
-          class="profile-copy about-bio-track"
-          id="bio-paragraphs"
+          class="about-bio-dots"
+          role="group"
+          aria-label={locale === 'es'
+            ? 'Navegación de biografía'
+            : 'Biography navigation'}
         >
-          {paragraphs.map((paragraph) => (
-            <p class="about-bio-card">
-              {paragraph}
-            </p>
+          {paragraphs.map((_, index) => (
+            <button
+              type="button"
+              class="about-bio-dot"
+              aria-controls="bio-paragraphs"
+              aria-label={locale === 'es'
+                ? `Párrafo ${index + 1} de ${paragraphs.length}`
+                : `Paragraph ${index + 1} of ${paragraphs.length}`}
+              aria-current={index === 0 ? 'true' : undefined}
+            ></button>
           ))}
         </div>
 
-      </div>
+        <!-- Instrucción de navegación -->
 
-          <!-- Indicadores de posición -->
+        <p class="about-bio-hint">
+          {locale === 'es'
+            ? 'Deslizá para seguir leyendo'
+            : 'Swipe to keep reading'}
+        </p>
+
+        <!-- Globo de diálogo -->
+
+        <div class="about-bio-bubble">
 
           <div
-            class="about-bio-dots"
-            role="group"
-            aria-label={locale === 'es'
-              ? 'Navegación de biografía'
-              : 'Biography navigation'}
+            class="profile-copy about-bio-track"
+            id="bio-paragraphs"
           >
-            {paragraphs.map((_, index) => (
-              <button
-                type="button"
-                class="about-bio-dot"
-                aria-controls="bio-paragraphs"
-                aria-label={locale === 'es'
-                  ? `Párrafo ${index + 1} de ${paragraphs.length}`
-                  : `Paragraph ${index + 1} of ${paragraphs.length}`}
-                aria-current={index === 0 ? 'true' : undefined}
-              ></button>
+            {paragraphs.map((paragraph) => (
+              <p class="about-bio-card">
+                {paragraph}
+              </p>
             ))}
           </div>
 
-          <p class="about-bio-hint">
-            {locale === 'es'
-              ? 'Deslizá para seguir leyendo'
-              : 'Swipe to keep reading'}
-          </p>
-
         </div>
 
+      </div>
         {cv && (
           <a class="text-link" href={cv} download>
             {t.aboutCV}

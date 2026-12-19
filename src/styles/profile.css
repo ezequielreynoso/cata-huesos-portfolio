@@ -348,9 +348,14 @@ a.profile-button:hover {
     position: relative;
     display: flex;
     gap: 0.75rem;
-
     align-items: flex-start;
-    height: var(--bio-card-height, auto);
+    box-sizing: border-box;
+
+    height: calc(
+      var(--bio-card-height, 0px) + var(--bio-tail-length)
+    );
+
+    padding-bottom: var(--bio-tail-length);
 
     overflow-x: auto;
     overflow-y: hidden;
@@ -369,6 +374,7 @@ a.profile-button:hover {
     flex: 0 0 100%;
     box-sizing: border-box;
     min-width: 0;
+    position: relative;
 
     padding: 1.25rem;
     border-radius: 28px;
@@ -381,11 +387,19 @@ a.profile-button:hover {
 
   /* Indicadores */
 
-  .about-bio.is-ready .about-bio-dots {
+    .about-bio.is-ready .about-bio-dots {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    margin-block-start: 0.75rem;
+    margin-block-start: 0;
+  }
+
+  .about-bio.is-ready .about-bio-hint {
+    display: block;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    margin-block-end: 0.8rem;
   }
 
   .about-bio-dot {
@@ -412,50 +426,68 @@ a.profile-button:hover {
     opacity: 1;
   }
 
-  .about-bio.is-ready .about-bio-hint {
-    display: block;
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--color-muted);
-  }
-
  .about-bio.is-ready {
   --bio-bubble-bg: color-mix(
     in srgb, var(--color-cream) 65%, white
   );
 
-  --bio-tail-length: 85px;
+  --bio-tail-length: 50px;
+  --bio-tail-width: 25;
+  --bio-tail-border-left: 1;
+  --bio-tail-border-right: 2;
+
+  --bio-tail-inset: calc(
+    var(--bio-tail-length) *
+    (var(--bio-tail-border-left) + var(--bio-tail-border-right))
+    / var(--bio-tail-width)
+  );
 }
 
 .about-bio.is-ready .about-bio-bubble {
   position: relative;
 }
 
-.about-bio.is-ready .about-bio-bubble::before {
+.about-bio.is-ready .about-bio-card::before {
   content: '';
   position: absolute;
   left: 24px;
   bottom: calc(2px - var(--bio-tail-length));
-  width: 26px;
+
+  width: calc(var(--bio-tail-width) * 1px);
   height: var(--bio-tail-length);
+
   background: var(--color-rule);
   clip-path: polygon(0 0, 100% 0, 0 100%);
-  z-index: 2;
+
   pointer-events: none;
 }
 
-.about-bio.is-ready .about-bio-bubble::after {
+.about-bio.is-ready .about-bio-card::after {
   content: '';
   position: absolute;
-  left: 25px;
-  bottom: calc(5px - var(--bio-tail-length));
-  width: 23px;
-  height: calc(var(--bio-tail-length) - 3px);
+
+  left: calc(24px + var(--bio-tail-border-left) * 1px);
+
+  bottom: calc(
+    2px - var(--bio-tail-length)
+    + var(--bio-tail-inset)
+  );
+
+  width: calc(
+    (var(--bio-tail-width)
+    - var(--bio-tail-border-left)
+    - var(--bio-tail-border-right)) * 1px
+  );
+
+  height: calc(
+    var(--bio-tail-length) - var(--bio-tail-inset)
+  );
+
   background: var(--bio-bubble-bg);
   clip-path: polygon(0 0, 100% 0, 0 100%);
-  z-index: 3;
+
   pointer-events: none;
-} 
+}
 
 .collaborator-logos {
   display: flex;
@@ -475,6 +507,16 @@ a.profile-button:hover {
   width: min(100%, 104px);
   height: 50px;
   object-fit: contain;
+}
+
+.about-bio.is-ready .about-bio-dots,
+.about-bio.is-ready .about-bio-hint {
+  position: relative;
+  z-index: 3;
+}
+
+.about-lead.profile-columns {
+  row-gap: 0.2rem;
 }
 
 }
