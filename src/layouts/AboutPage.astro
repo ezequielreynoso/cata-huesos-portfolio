@@ -128,3 +128,74 @@ const details = [
     </section>
   </article>
 </BaseLayout>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('.about-bio');
+  const track = carousel?.querySelector<HTMLElement>('.about-bio-track');
+
+  if (carousel && track) {
+    const cards = Array.from(
+      track.querySelectorAll<HTMLElement>('.about-bio-card')
+    );
+
+    const dots = Array.from(
+      carousel.querySelectorAll<HTMLButtonElement>('.about-bio-dot')
+    );
+
+    if (cards.length > 1) {
+      const getOffset = (card: HTMLElement) =>
+        card.offsetLeft - cards[0].offsetLeft;
+
+      const updateDots = () => {
+        const current = cards.reduce((best, card, index) =>
+          Math.abs(getOffset(card) - track.scrollLeft) <
+          Math.abs(getOffset(cards[best]) - track.scrollLeft)
+            ? index
+            : best, 0);
+
+        dots.forEach((dot, index) => {
+          if (index === current) {
+            dot.setAttribute('aria-current', 'true');
+          } else {
+            dot.removeAttribute('aria-current');
+          }
+        });
+
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          const height = Math.ceil(
+            cards[current].getBoundingClientRect().height
+          );
+
+          track.style.setProperty('--bio-card-height', `${height}px`);
+        } else {
+          track.style.removeProperty('--bio-card-height');
+        }
+      };
+      };
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          track.scrollTo({
+            left: getOffset(cards[index]),
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? 'auto'
+              : 'smooth'
+          });
+        });
+      });
+
+      carousel.classList.add('is-ready');
+
+      track.addEventListener('scroll', updateDots, { passive: true });
+      window.addEventListener('resize', updateDots);
+
+      const resizeObserver = new ResizeObserver(updateDots);
+
+      cards.forEach((card) => {
+        resizeObserver.observe(card);
+      });
+
+      updateDots();
+    }
+  }
+</script>

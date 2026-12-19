@@ -316,4 +316,28 @@ a.profile-button:hover {
   }
 
 }
+
+.about-bio.is-ready .about-bio-track {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+
+  height: var(--bio-card-height, auto);
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+
+  transition: height 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-bio.is-ready .about-bio-track {
+    transition: none;
+  }
+}
+
 }
