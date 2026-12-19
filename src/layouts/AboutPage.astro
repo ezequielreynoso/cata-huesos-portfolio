@@ -147,25 +147,41 @@ const details = [
       <!-- Retrato -->
 
       <figure class="about-portrait">
-        <Image
-          src={portrait.src}
-          alt={portrait.alt[locale]}
-          widths={[350, 600, 900]
-            .filter((width) => width < portrait.src.width)
-            .concat(portrait.src.width)}
-          sizes="(min-width: 1200px) 470px, (min-width: 768px) 43vw, (min-width: 550px) 516px, 92vw"
-          format="webp"
-          loading="eager"
-          fetchpriority="high"
-        />
+
+        {portrait.video ? (
+          <video
+            src={portrait.video}
+            poster={portrait.src.src}
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            aria-label={portrait.alt[locale]}
+          ></video>
+        ) : (
+          <Image
+            src={portrait.src}
+            alt={portrait.alt[locale]}
+            widths={[350, 600, 900]
+              .filter((width) => width < portrait.src.width)
+              .concat(portrait.src.width)}
+            sizes="(min-width: 1200px) 470px, (min-width: 768px) 43vw, (min-width: 550px) 516px, 92vw"
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+          />
+        )}
 
         {portrait.provisional && (
           <figcaption>
             {t.aboutPortraitPlaceholder}
           </figcaption>
         )}
+
       </figure>
-    </div>
+
+      </div>
 
     <!-- Información profesional -->
 

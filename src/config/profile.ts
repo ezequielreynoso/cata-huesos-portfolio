@@ -35,7 +35,10 @@ interface Affiliation {
 }
 
 interface ArtistProfile {
-  portrait: ProfileImage & { provisional: boolean };
+  portrait: ProfileImage & {
+    provisional: boolean;
+    video?: string;
+  };
   biography: Record<Locale, { introduction: string; experience: string; invitation: string }>;
   specialties: LocalizedText[];
   brands: Affiliation[];
@@ -50,6 +53,7 @@ interface ArtistProfile {
 export const profile: ArtistProfile = {
   portrait: {
     src: autorretrato,
+    video: '/videos/autorretrato.mp4',
     alt: {
       es: 'Autorretrato de Cata Huesos.',
       en: 'Cata Huesos self-portrait.',
