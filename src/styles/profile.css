@@ -443,6 +443,10 @@ a.profile-button:hover {
   );
 }
 
+.about-bio .about-bio-desktop-only {
+  display: none;
+}
+
 .about-bio.is-ready .about-bio-bubble {
   position: relative;
 }
@@ -546,6 +550,8 @@ a.profile-button:hover {
   line-height: 1;
 
   cursor: pointer;
+
+  
 }
 
 .about-bio-arrow:disabled {
