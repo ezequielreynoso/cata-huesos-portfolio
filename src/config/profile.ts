@@ -67,8 +67,8 @@ export const profile: ArtistProfile = {
       invitation: '¡Trabajemos juntxs!',
     },
     en: {
-      introduction: "Hi! I'm Cata Huesos, a 2D animator and illustrator from Berisso, Buenos Aires, Argentina.",
-      experience: "I hold a Bachelor's degree in Audiovisual Arts and a degree in Animated Filmmaking. \n I've been working as a freelance animator for over four years on all kinds of projects, ranging from music videos to commercials. \n Over the past few years, I've ventured into the wonderful world of illustration, which I've become obsessed with and can't wait to keep exploring. \n Having grown up watching cartoons, I love bringing stories and characters to life through both animation and illustration. \n I enjoy creating quirky, colorful characters and exploring different artistic styles to suit each project's needs and enhance its visual storytelling. \n When I'm not drawing, you'll find me reading comics, listening to indie bands, or watching movies with my cat, Hachi.",
+      introduction: "Hi!",
+      experience: " I'm Cata, a 2D animator and illustrator from Berisso, Buenos Aires, Argentina. \n I've been working as a freelance animator for over four years on all kinds of projects, ranging from music videos to commercials. \n Over the past few years, I've ventured into the wonderful world of illustration, which I've become obsessed with and can't wait to keep exploring. \n Having grown up watching cartoons, I love bringing stories and characters to life through both animation and illustration. \n I enjoy creating quirky, colorful characters and exploring different artistic styles to suit each project's needs and enhance its visual storytelling. \n When I'm not drawing, you'll find me reading comics, listening to indie bands, or watching movies with my cat, Hachi. \n Let's work together!",
       invitation: "Let's work together!",
 },
   },
