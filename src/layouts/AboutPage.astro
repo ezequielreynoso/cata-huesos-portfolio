@@ -5,43 +5,128 @@ import { profile } from '../config/profile';
 import { copy, pageUrl, type Locale } from '../lib/i18n';
 import '../styles/profile.css';
 
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 
 const { locale } = Astro.props;
 const t = copy[locale];
 const { biography, portrait } = profile;
 const bio = biography[locale];
+
+const paragraphs = bio.experience
+  .split(/\n+/)
+  .map((paragraph) => paragraph.trim())
+  .filter(Boolean);
+
 const cv = profile.cv?.[locale];
+
 const affiliations = [
   ...profile.brands,
   ...profile.studios,
 ];
+
 const details = [
   { title: t.aboutEducation, items: profile.education },
   { title: t.aboutAwards, items: profile.awards },
 ].filter(({ items }) => items?.length);
 ---
-<BaseLayout {locale} page="about" title={t.about} description={t.aboutDescription}>
+
+<BaseLayout
+  {locale}
+  page="about"
+  title={t.about}
+  description={t.aboutDescription}
+>
   <article class="shell interior profile-page">
+
+    <!-- Biografía y retrato -->
+
     <div class="about-lead profile-columns">
       <div class="about-story">
-        <h1 class="about-introduction">{bio.introduction}</h1>
-        <p class="profile-copy">{bio.experience}</p>
-        {cv && <a class="text-link" href={cv} download>{t.aboutCV} <span class="arrow-icon" aria-hidden="true"></span></a>}
+
+        <h1 class="about-introduction">
+          {bio.introduction}
+        </h1>
+
+        <!-- Biografía / Carrusel mobile -->
+
+        <div class="about-bio">
+
+          <div
+            class="profile-copy about-bio-track"
+            id="bio-paragraphs"
+          >
+            {paragraphs.map((paragraph) => (
+              <p class="about-bio-card">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <!-- Indicadores de posición -->
+
+          <div
+            class="about-bio-dots"
+            role="group"
+            aria-label={locale === 'es'
+              ? 'Navegación de biografía'
+              : 'Biography navigation'}
+          >
+            {paragraphs.map((_, index) => (
+              <button
+                type="button"
+                class="about-bio-dot"
+                aria-controls="bio-paragraphs"
+                aria-label={locale === 'es'
+                  ? `Párrafo ${index + 1} de ${paragraphs.length}`
+                  : `Paragraph ${index + 1} of ${paragraphs.length}`}
+                aria-current={index === 0 ? 'true' : undefined}
+              ></button>
+            ))}
+          </div>
+
+          <p class="about-bio-hint">
+            {locale === 'es'
+              ? 'Deslizá para seguir leyendo'
+              : 'Swipe to keep reading'}
+          </p>
+
+        </div>
+
+        {cv && (
+          <a class="text-link" href={cv} download>
+            {t.aboutCV}
+            <span class="arrow-icon" aria-hidden="true"></span>
+          </a>
+        )}
+
       </div>
+
+      <!-- Retrato -->
+
       <figure class="about-portrait">
         <Image
           src={portrait.src}
           alt={portrait.alt[locale]}
-          widths={[350, 600, 900].filter((width) => width < portrait.src.width).concat(portrait.src.width)}
+          widths={[350, 600, 900]
+            .filter((width) => width < portrait.src.width)
+            .concat(portrait.src.width)}
           sizes="(min-width: 1200px) 470px, (min-width: 768px) 43vw, (min-width: 550px) 516px, 92vw"
           format="webp"
           loading="eager"
           fetchpriority="high"
         />
-        {portrait.provisional && <figcaption>{t.aboutPortraitPlaceholder}</figcaption>}
+
+        {portrait.provisional && (
+          <figcaption>
+            {t.aboutPortraitPlaceholder}
+          </figcaption>
+        )}
       </figure>
     </div>
+
+    <!-- Información profesional -->
 
     {(profile.specialties.length > 0 ||
       profile.software?.length ||
@@ -51,37 +136,49 @@ const details = [
       <div class="about-professional profile-columns">
 
         <!-- 1. Especialidades -->
+
         {profile.specialties.length > 0 && (
           <section aria-labelledby="profile-specialties">
-            <h2 id="profile-specialties">{t.aboutSpecialties}</h2>
+
+            <h2 id="profile-specialties">
+              {t.aboutSpecialties}
+            </h2>
 
             <ul class="about-specialties" role="list">
               {profile.specialties.map((item) => (
                 <li>{item[locale]}</li>
               ))}
             </ul>
+
           </section>
         )}
 
         <!-- 2. Software -->
+
         {profile.software && profile.software.length > 0 && (
           <section aria-labelledby="profile-software">
-            <h2 id="profile-software">{t.aboutSoftware}</h2>
+
+            <h2 id="profile-software">
+              {t.aboutSoftware}
+            </h2>
 
             <ul class="about-specialties" role="list">
               {profile.software.map((item) => (
                 <li>{item[locale]}</li>
               ))}
             </ul>
+
           </section>
         )}
 
         <!-- 3. Colaboradores -->
+
         {affiliations.length > 0 && (
           <section
             class="about-collaborators"
             aria-labelledby="profile-affiliations"
           >
+
             <h2 id="profile-affiliations">
               {t.aboutAffiliations}
             </h2>
@@ -103,12 +200,15 @@ const details = [
                 </li>
               ))}
             </ul>
+
           </section>
         )}
 
-        <!-- 4 y 5. Formación y premios -->
+        <!-- 4 y 5. Formación académica y premios -->
+
         {details.map(({ title, items }) => (
           <section>
+
             <h2>{title}</h2>
 
             <ul class="about-specialties" role="list">
@@ -116,24 +216,47 @@ const details = [
                 <li>{item[locale]}</li>
               ))}
             </ul>
+
           </section>
         ))}
 
       </div>
     )}
 
-    <section class="about-invitation" aria-labelledby="profile-invitation">
-      <h2 id="profile-invitation">{bio.invitation}</h2>
-      <a class="profile-button" href={pageUrl(locale, 'contact')}>{t.contactLink} <span class="arrow-icon" aria-hidden="true"></span></a>
+    <!-- Invitación a contactar -->
+
+    <section
+      class="about-invitation"
+      aria-labelledby="profile-invitation"
+    >
+
+      <h2 id="profile-invitation">
+        {bio.invitation}
+      </h2>
+
+      <a
+        class="profile-button"
+        href={pageUrl(locale, 'contact')}
+      >
+        {t.contactLink}
+        <span class="arrow-icon" aria-hidden="true"></span>
+      </a>
+
     </section>
+
   </article>
 </BaseLayout>
 
 <script>
-  const carousel = document.querySelector<HTMLElement>('.about-bio');
-  const track = carousel?.querySelector<HTMLElement>('.about-bio-track');
+
+  const carousel =
+    document.querySelector<HTMLElement>('.about-bio');
+
+  const track =
+    carousel?.querySelector<HTMLElement>('.about-bio-track');
 
   if (carousel && track) {
+
     const cards = Array.from(
       track.querySelectorAll<HTMLElement>('.about-bio-card')
     );
@@ -142,11 +265,15 @@ const details = [
       carousel.querySelectorAll<HTMLButtonElement>('.about-bio-dot')
     );
 
-    if (cards.length > 1) {
+    if (cards.length > 1 && cards.length === dots.length) {
+
       const getOffset = (card: HTMLElement) =>
         card.offsetLeft - cards[0].offsetLeft;
 
+      // Actualizar los indicadores y la altura de la tarjeta.
+
       const updateDots = () => {
+
         const current = cards.reduce((best, card, index) =>
           Math.abs(getOffset(card) - track.scrollLeft) <
           Math.abs(getOffset(cards[best]) - track.scrollLeft)
@@ -161,33 +288,59 @@ const details = [
           }
         });
 
+        // Ajustar la altura únicamente en mobile.
+
         if (window.matchMedia('(max-width: 767px)').matches) {
+
           const height = Math.ceil(
             cards[current].getBoundingClientRect().height
           );
 
-          track.style.setProperty('--bio-card-height', `${height}px`);
+          track.style.setProperty(
+            '--bio-card-height',
+            `${height}px`
+          );
+
         } else {
+
           track.style.removeProperty('--bio-card-height');
+
         }
-      };
+
       };
 
+      // Navegación mediante los puntos.
+
       dots.forEach((dot, index) => {
+
         dot.addEventListener('click', () => {
+
           track.scrollTo({
             left: getOffset(cards[index]),
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            behavior: window.matchMedia(
+              '(prefers-reduced-motion: reduce)'
+            ).matches
               ? 'auto'
               : 'smooth'
           });
+
         });
+
       });
+
+      // Activar el carrusel.
 
       carousel.classList.add('is-ready');
 
-      track.addEventListener('scroll', updateDots, { passive: true });
+      track.addEventListener(
+        'scroll',
+        updateDots,
+        { passive: true }
+      );
+
       window.addEventListener('resize', updateDots);
+
+      // Recalcular la altura si cambia el tamaño de las tarjetas.
 
       const resizeObserver = new ResizeObserver(updateDots);
 
@@ -196,6 +349,9 @@ const details = [
       });
 
       updateDots();
+
     }
+
   }
+
 </script>
