@@ -98,6 +98,59 @@ const directions = ['left', 'up', 'down', 'right'] as const;
     });
     new ResizeObserver(images.schedule).observe(stage);
     let index = 0;
+
+    // Posicionar las flechas junto a la imagen.
+
+    const updateArrowPosition = () => {
+
+      if (!dialog.open || stage.hidden) return;
+
+      const rect = preview.getBoundingClientRect();
+      const buttonSize = 44;
+
+      const gap = parseFloat(
+        getComputedStyle(dialog)
+          .getPropertyValue('--lightbox-arrow-gap')
+      ) || 12;
+
+      const left = Math.max(
+        8,
+        rect.left - buttonSize - gap
+      );
+
+      const right = Math.min(
+        window.innerWidth - buttonSize - 8,
+        rect.right + gap
+      );
+
+      dialog.style.setProperty(
+        '--lightbox-arrow-left',
+        `${left}px`
+      );
+
+      dialog.style.setProperty(
+        '--lightbox-arrow-right',
+        `${right}px`
+      );
+
+      dialog.style.setProperty(
+        '--lightbox-arrow-y',
+        `${rect.top + rect.height / 2}px`
+      );
+
+    };
+
+    const arrowObserver = new ResizeObserver(
+      updateArrowPosition
+    );
+
+    arrowObserver.observe(preview);
+    arrowObserver.observe(stage);
+
+    preview.addEventListener('load', updateArrowPosition);
+
+    window.addEventListener('resize', updateArrowPosition);
+
     let trigger: HTMLAnchorElement | undefined;
 
     const level = dialog.querySelector<HTMLElement>('[data-zoom-level]')!;
@@ -426,6 +479,8 @@ const directions = ['left', 'up', 'down', 'right'] as const;
       zoom.hidden = false;
       resetView();
       images.show(index);
+
+      requestAnimationFrame(updateArrowPosition);
 
       if (links.length > 1) {
         counter.textContent = (dialog.dataset.position ?? '')

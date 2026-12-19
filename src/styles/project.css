@@ -493,3 +493,31 @@ html:has(.project-lightbox[open]) { overflow: hidden; }
   }
 }
 
+/* Flechas laterales del lightbox */
+
+.project-lightbox:not([data-zoomed]) {
+  --lightbox-arrow-gap: 12px;
+}
+
+.project-lightbox:not([data-zoomed])
+:is([data-lightbox-previous], [data-lightbox-next]) {
+  position: fixed;
+  z-index: 5;
+
+  top: var(--lightbox-arrow-y, 50%);
+  transform: translateY(-50%);
+
+  background: color-mix(
+    in srgb, var(--color-chocolate) 85%, transparent
+  );
+}
+
+.project-lightbox:not([data-zoomed])
+[data-lightbox-previous] {
+  left: var(--lightbox-arrow-left, 12px);
+}
+
+.project-lightbox:not([data-zoomed])
+[data-lightbox-next] {
+  left: var(--lightbox-arrow-right, calc(100% - 56px));
+}
