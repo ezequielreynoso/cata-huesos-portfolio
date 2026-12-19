@@ -379,7 +379,7 @@ a.profile-button:hover {
 
     padding: 1.25rem;
     border-radius: 28px;
-    border: 1px solid var(--color-rule);
+    border: 2px solid var(--color-rule);
     background: var(--bio-bubble-bg);
 
     scroll-snap-align: start;
@@ -434,7 +434,7 @@ a.profile-button:hover {
 
   --bio-tail-length: 50px;
   --bio-tail-width: 32px;
-  --bio-tail-border: 2px;
+  --bio-tail-border: 2.5px;
 
   --bio-tail-inset: calc(
     var(--bio-tail-length) *
