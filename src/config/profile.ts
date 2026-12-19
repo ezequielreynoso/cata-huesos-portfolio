@@ -59,7 +59,7 @@ export const profile: ArtistProfile = {
   biography: {
     es: {
       introduction: '¡Hola! ',
-      experience: 'Soy Cata, una ilustradora y animadora 2D de Berisso, Buenos Aires, Argentina. \n Trabajo como animadora freelance hace más de 4 años en todo tipo de proyectos, desde videoclips hasta publicidades. \n En los últimos años, me adentré en el increíble mundo de la ilustración, con el cual estoy obsesionada y quiero seguir recorriendo. \nCrecí viendo dibujos animados, así que busco dar vida a historias y personajes tanto animando como ilustrando. Me divierte crear personajes excéntricos y coloridos, explorando estilos artísticos que se adapten a la necesidad de cada proyecto y potenciando la narrativa visual del mismo. \n Cuando no estoy dibujando, estoy leyendo historietas, escuchando bandas indies o viendo pelis con mi gata, Hachi.',
+      experience: 'Soy Cata, una ilustradora y animadora 2D de Berisso, Buenos Aires, Argentina. \n Trabajo como animadora freelance hace más de 4 años en todo tipo de proyectos, desde videoclips hasta publicidades. \n En los últimos años, me adentré en el increíble mundo de la ilustración, con el cual estoy obsesionada y quiero seguir recorriendo. \nCrecí viendo dibujos animados, así que busco dar vida a historias y personajes tanto animando como ilustrando. Me divierte crear personajes excéntricos y coloridos, explorando estilos artísticos que se adapten a la necesidad de cada proyecto y potenciando la narrativa visual del mismo. \n Cuando no estoy dibujando, estoy leyendo historietas, escuchando bandas indies o viendo pelis con mi gata, Hachi. \n ¡Trabajemos juntxs!',
       invitation: '¡Trabajemos juntxs!',
     },
     en: {
